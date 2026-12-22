@@ -48,43 +48,6 @@ How **SAN I Setup UI (`SANIUI2.EFI`)** solves Landscape ergonomics cleanly on po
 
 ---
 
-## Customizing the Boot Splash Logo (`SANILOGO` v1)
-
-During startup, `SanISplashLib` loads the UEFI boot splash logo from the Firmware Volume RAW asset with GUID **`782E3744-E743-4EAB-9E2A-999D9DFA4D71`** (`SAN_UEFI/core/SanCorePkg/Resources/rennsproject_logo_a8.bin`), automatically rotates it into landscape on portrait panels, centers it cleanly (`<= 75%` logical width and `<= 33%` logical height), and renders a compact 2-digit hex stage code in the bottom-right corner.
-
-### Binary Format (`SANILOGO` v1)
-
-| Offset | Size | Field | Description |
-|---|---|---|---|
-| `0x00` | `8 B` | `Magic` | ASCII `"SANILOGO"` |
-| `0x08` | `4 B` | `Version` | `uint32_le = 1` |
-| `0x0C` | `4 B` | `Width` | `uint32_le` (`1..4096`) |
-| `0x10` | `4 B` | `Height` | `uint32_le` (`1..4096`) |
-| `0x14` | `W × H` B | `Pixels` | 8-bit luminance (`0x00` = black, `0xFF` = white) |
-
-### Replacing the Splash Logo (PNG/BMP or Raw RGB565 `.bin`)
-
-Use the built-in **`SAN_UEFI/tools/san_make_splash.py`** converter (supports both standard PNG/BMP images and raw little-endian RGB565 `.bin` assets):
-
-```bash
-# Option A: Convert a raw RGB565 binary (e.g. 851x225)
-python3 SAN_UEFI/tools/san_make_splash.py \
-    SAN_851x225_rgb565.bin \
-    SAN_UEFI/core/SanCorePkg/Resources/rennsproject_logo_a8.bin \
-    --rgb565 851x225 \
-    --preview-png splash_preview.png
-
-# Option B: Convert a transparent or black-background PNG image
-python3 SAN_UEFI/tools/san_make_splash.py \
-    my_logo.png \
-    SAN_UEFI/core/SanCorePkg/Resources/rennsproject_logo_a8.bin \
-    --preview-png splash_preview.png
-```
-
-After replacing the asset, rebuild your firmware with `python3 SAN_UEFI/san.py build-uefi --revision <rev>` so `GenFv` packs the updated splash into `FVMAIN_COMPACT`.
-
----
-
 ## Common Display Issues & Fixes
 
 | Symptom | Likely Root Cause | Fix |
