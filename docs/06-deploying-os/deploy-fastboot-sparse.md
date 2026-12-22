@@ -24,7 +24,42 @@ flowchart TD
 
 ---
 
-## Step-by-Step Workflow
+## Recommended Linear Workflow Using `SAN_I_Tools`
+
+[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) includes a **pure-Python `[MS-VHDX]` Fixed VHDX generator (`4096 B` `4Kn` & `512 B`, zero Hyper-V required)** and a streaming **Android Sparse (`.simg`) encoder + verifier**, turning the entire offline staging and fastboot flash into 2 commands from **Administrator PowerShell**:
+
+### Step 1: Dry-Run & Verify Drivers / Plan
+```powershell
+cd SAN_I_Tools
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --dry-run
+```
+
+### Step 2: Build Offline Image, Convert to `.simg` & Flash via Fastboot
+Reboot your device into **LK Fastboot**, connect USB, and run:
+
+```powershell
+# Builds 16 GiB 4Kn/512B VHDX -> DISM Apply + Drivers + Target-Only Test Mode
+# -> Converts to Android Sparse .simg -> Verifies integrity -> Flashes userdata & boot_a
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --flash --flash-boot
+```
+
+> [!TIP]
+> Want to build and inspect the `.simg` offline first without flashing immediately? Omit `--flash --flash-boot`, then verify or convert images manually with the standalone subcommands:
+> ```powershell
+> # Convert an existing Fixed VHDX or raw image -> Android Sparse .simg
+> .\san-tools.cmd raw-to-sparse win11_4kn.vhdx win11_userdata.simg --block-size 4096
+>
+> # Verify Android Sparse .simg header, chunks, and logical size
+> .\san-tools.cmd verify-sparse win11_userdata.simg
+> ```
+
+On first boot into Windows 11 ARM64, the embedded first-boot script automatically extends `C:` to occupy 100% of your `userdata` partition!
+
+---
+
+## Under the Hood: Manual Equivalent (Step-by-Step Reference)
 
 ### 1. Create & Mount a Sector-Matched Fixed VHDX (Admin PowerShell)
 - **On Windows Pro/Enterprise with Hyper-V enabled:**

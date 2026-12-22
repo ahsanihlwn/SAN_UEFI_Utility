@@ -38,3 +38,10 @@ hero:
 | SoC | Architecture | Reference Tested Device | Common ACPI Source | Guide |
 |---|---|---|---|---|
 | **MediaTek MT6789** *(Helio G99)* | `ARMv8-A` (`6× A55 + 2× A76`) | itel VistaTab 30 Pro *(minor adjustments may be needed on other boards)* | [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) | [MT6789 Docs →](/08-supported-socs/mt6789) |
+
+## Official Companion Repositories
+
+| Repository | Purpose | Source |
+|---|---|---|
+| **`SAN_I_Tools`** | PC Windows 11 ARM64 deployer (Nested GPT `4Kn`/`512B`, Virtual Disk UMS, Fastboot Sparse `.simg`, Target-Only Test Mode) | [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) |
+| **`MT6789_ACPI`** | Common MediaTek MT6789 ARM64 ACPI source code (`.asl` & EDK II DXE installers) | [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) |

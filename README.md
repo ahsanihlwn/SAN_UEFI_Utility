@@ -3,7 +3,8 @@
 Official documentation for building your own **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, understanding & building **Windows ARM64 drivers**, and deploying **Windows 11 ARM64** or **Linux ARM64** cleanly onto MediaTek ARM64 Android devices.
 
 - **Live Documentation Website:** [https://ahsanihlwn.github.io/SAN_UEFI_Utility/](https://ahsanihlwn.github.io/SAN_UEFI_Utility/)
-- **Common MT6789 ACPI Source Repository:** [https://github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
+- **Official PC Deployment Toolkit (`SAN_I_Tools`):** [https://github.com/ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools)
+- **Common MT6789 ACPI Source Repository (`MT6789_ACPI`):** [https://github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
 
 > [!IMPORTANT]
 > **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (Helio / Dimensity families using Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.

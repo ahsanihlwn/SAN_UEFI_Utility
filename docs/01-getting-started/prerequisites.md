@@ -10,7 +10,27 @@ Before touching a bootloader or writing your first `.sancfg` file, make sure eve
 
 ---
 
-## 1. Target Device Requirements (ARM64 Phone / Tablet)
+## 1. Required Official Repositories & Materials
+
+Gather these core repositories and assets up front — you will use them linearly across Chapters 3 through 6:
+
+| Material / Repository | Purpose in This Guide | Download / Clone |
+|---|---|---|
+| **`SAN_UEFI`** *(Firmware Core)* | Common UEFI firmware core + `device/<vendor>/<codename>/` Device Tree & `boot.img` builder | Used in **Chapters 3 & 5** |
+| **`SAN_I_Tools`** *(Official PC Deployer)* | Formats `userdata` (Nested GPT `4Kn`/`512B`), builds Fixed VHDX (no Hyper-V) & Android Sparse `.simg`, deploys Windows 11 ARM64 via USB UMS or Fastboot, and automates Target-Only Test Mode | [GitHub](https://github.com/ahsanihlwn/SAN_I_Tools) · [ZIP](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip) *(Chapter 6)* |
+| **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (`.asl` + EDK II DXE installers) for **MediaTek MT6789 (Helio G99)** — tested on **itel VistaTab 30 Pro** *(minor board-specific adjustments may be needed on other MT6789 devices)* | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
+| **Windows 11 ARM64 `.iso`** *(or Linux ARM64)* | Official OS installation image (always mounted **Read-Only**) | Official Microsoft / UUP Dump *(Chapter 6)* |
+| **Stock Device Firmware & DTB** | Ground-truth `boot.img`, `vendor_boot.img`, `/sys/firmware/fdt`, and kernel source for your board | Extracted from your device *(Chapter 2)* |
+
+```bash
+# Quick clone of the official public tools & MT6789 SoC ACPI sources
+git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
+git clone https://github.com/ahsanihlwn/MT6789_ACPI.git
+```
+
+---
+
+## 2. Target Device Requirements (ARM64 Phone / Tablet)
 
 | Component | Minimum Requirement | Notes |
 |---|---|---|
@@ -24,7 +44,7 @@ Before touching a bootloader or writing your first `.sancfg` file, make sure eve
 
 ---
 
-## 2. Host PC Requirements
+## 3. Host PC Requirements
 
 ### For Building `SAN_UEFI` Firmware
 - **Linux or WSL2 Ubuntu 22.04 / 24.04** (required for full EDK II FV compilation and `boot.img` assembly):
@@ -40,7 +60,7 @@ Before touching a bootloader or writing your first `.sancfg` file, make sure eve
 
 ---
 
-## 3. Stock Assets to Gather First (New Board Porters)
+## 4. Stock Assets to Gather First (New Board Porters)
 
 If you are creating a **brand-new Device Tree** under `SAN_UEFI/device/<vendor>/<codename>/`, gather these assets **before** writing any config:
 

@@ -54,6 +54,29 @@ flowchart TD
 
 ---
 
+## Preparing `SAN_I_Tools` (Official PC Deployer)
+
+You do **not** have to calculate GPT LBAs, build `4Kn` VHDX headers, encode Android Sparse images, or configure offline Test Mode by hand — the official **`SAN_I_Tools`** repository automates every step with built-in partition and host-disk safety guards:
+
+- **Repository:** [github.com/ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) ([Download `.zip`](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip))
+
+```powershell
+# 1. Clone SAN_I_Tools next to your SAN_UEFI checkout
+git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
+cd SAN_I_Tools
+
+# 2. Verify active board config, logical sector size (4096 B UFS vs 512 B eMMC), and drivers
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers info
+
+# 3. Preview and CRC32-verify the exact Nested GPT layout before touching any disk
+.\san-tools.cmd --san-uefi ..\SAN_UEFI plan-gpt --disk-gib 128
+
+# Optional: preview a split C: (Windows) + D: (64 GiB Data) layout
+.\san-tools.cmd --san-uefi ..\SAN_UEFI plan-gpt --disk-gib 128 --data-gib 64
+```
+
+---
+
 ## Choosing Your High-Speed USB Deployment Path
 
 Both methods below work from an **unformatted Android `userdata`**, require **zero WinPE**, and need **zero physical USB flash drive**:

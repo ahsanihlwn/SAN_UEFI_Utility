@@ -17,7 +17,25 @@ Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEV
 
 ---
 
-## Step-by-Step Target-Only Test Mode Commands (Admin PowerShell)
+## Automated Audit & Target-Only Application via `SAN_I_Tools`
+
+When you deploy using [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) (`deploy-virtual-disk` or `deploy-fastboot`), **all 4 target-only Test Mode layers above are applied automatically** with zero changes to your host PC.
+
+Before deploying, you can run a standalone read-only audit of all `.sys` and `.cat` files in your driver folder (and optionally export only the **public `.cer`** certificates — private `.pfx` keys are never touched):
+
+```powershell
+cd SAN_I_Tools
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    audit-drivers --export-certs .\exported-certs
+```
+
+Check the summary output:
+- **`UNSIGNED: 0`** — Every `.sys` and `.cat` is test-signed (or WHQL-signed) and ready for Windows 11 ARM64.
+- **`UNSIGNED > 0`** — Test-sign those drivers first using [Packaging & Signing Drivers](../04-acpi-and-drivers/winpe-driver-manifest.md) before deploying.
+
+---
+
+## Manual Target-Only Test Mode Commands (Under the Hood)
 
 Assuming `S:` is your target **`SAN_ESP`** partition and `W:` is your target **`SAN_Windows`** partition:
 

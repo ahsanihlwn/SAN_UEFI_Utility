@@ -50,10 +50,16 @@ DefinitionBlock ("", "SSDT", 2, "SANI  ", "TOUCH01 ", 0x00000001)
 
 ## 2. Compiling & Disassembling with `iasl`
 
-Always test compilation **and** round-trip disassembly before adding a table to your build:
+Always test compilation **and** round-trip disassembly before adding a table to your build. For **MediaTek MT6789** boards, you can clone the official common SoC ACPI sources directly from [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) and compile any needed module right into your Device Tree:
 
 ```bash
-# Compile ASL -> AML (fail on any warning!)
+# Optional (MediaTek MT6789): clone official common SoC ACPI sources
+git clone https://github.com/ahsanihlwn/MT6789_ACPI.git
+
+# Compile an MT6789 SoC SSDT (or your own board SSDT) — fail on any warning!
+iasl -we -tc -p device/<vendor>/<codename>/Acpi/MtkUfshci MT6789_ACPI/MT6789_UFSHCI_Storage/MtkUfshci.asl
+
+# Or compile a custom board peripheral SSDT:
 iasl -we -tc Acpi/Touch.asl
 
 # Disassemble AML back to DSL to confirm exact compiled output
@@ -61,7 +67,7 @@ iasl -d Acpi/Touch.aml
 ```
 
 > [!TIP]
-> If `iasl` reports `Remark` or `Warning` about `_CRS` resource descriptors, missing `External (\_SB, DeviceObj)`, or integer width mismatches, **fix every warning** — Windows `acpi.sys` is far stricter than Linux and will bugcheck with **`0xA5 (ACPI_BIOS_ERROR)`** on malformed AML!
+> For the full list of all 13 common MT6789 ACPI modules (`_HID`s, DXE installers, and board-adaptation checks), see [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md). If `iasl` reports `Remark` or `Warning` about `_CRS` resource descriptors, missing `External (\_SB, DeviceObj)`, or integer width mismatches, **fix every warning** — Windows `acpi.sys` is far stricter than Linux and will bugcheck with **`0xA5 (ACPI_BIOS_ERROR)`** on malformed AML!
 
 ---
 

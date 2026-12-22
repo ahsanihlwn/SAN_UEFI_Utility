@@ -38,4 +38,20 @@ Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera
 
 ---
 
+## 4. Official Common SoC ACPI Source Code (MediaTek MT6789)
+
+You do **not** have to write common MediaTek SoC tables from scratch if you are porting a **MediaTek MT6789 (Helio G99)** device — and even if you are porting a different MediaTek SoC, the official **`MT6789_ACPI`** repository serves as the complete working reference layout:
+
+- **Repository:** [github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) ([Download `.zip`](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip))
+- **Full SoC Module Breakdown:** [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md)
+
+```bash
+git clone https://github.com/ahsanihlwn/MT6789_ACPI.git
+```
+
+> [!NOTE]
+> **`MT6789_ACPI`** contains pure source code (`.asl`, `.c`, `.h`, `.inf` — zero prebuilt binaries) covering 13 shared MT6789 silicon blocks (`DSDT`/`MADT`/`FADT`/`GTDT`/`PPTT` CPU topology, `CPUFreq`, `Mali-G57 MC2`, `LVTS Thermal`, `UFSHCI`, `MUSB 2.0`, `Display PWM`, `MT6631 Wi-Fi & Bluetooth`, `Gen97 Modem`, `ISP6s CamSys`, `JpgEnc`, and `TrustKernel fTPM`). It has been **tested on the itel VistaTab 30 Pro**; **minor board-specific adjustments** (GPIOs, IRQs, PMIC rails, board checks, or disabling absent subsystems) may be needed on other MT6789 boards.
+
+---
+
 **Previous:** [← EFI Modules & LIFO Ordering](../03-building-device-tree/efi-modules-and-lifo.md) | **Next:** [Writing Modular SSDTs & AML Audits →](writing-modular-ssdt.md)

@@ -12,7 +12,65 @@ flowchart LR
 
 ---
 
-## Step 1: Expose ONLY `userdata` Over USB ConfigFS (Android Recovery)
+## Recommended Linear Workflow Using `SAN_I_Tools`
+
+If you have cloned [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools), run these 5 linear steps from an **Administrator PowerShell** window on Windows:
+
+### Step 1: Expose ONLY `userdata` Over USB ConfigFS (Android Recovery)
+`SAN_I_Tools` includes a guarded Recovery helper (`scripts/Setup-RecoveryUms.sh`) that resolves `/dev/block/by-name/userdata` and refuses to expose whole disks (`/dev/block/sda` or `/dev/block/mmcblk0`):
+
+```powershell
+adb push SAN_I_Tools\scripts\Setup-RecoveryUms.sh /tmp/
+adb shell sh /tmp/Setup-RecoveryUms.sh start
+```
+
+### Step 2: Identify the Safe USB Virtual Disk Number
+`list-disks` automatically hides all host PC NVMe/SATA/system drives and shows only safe removable USB candidates:
+
+```powershell
+cd SAN_I_Tools
+.\san-tools.cmd list-disks
+```
+
+Confirm that the reported **`Size`** and **`Sector`** (`4096B` for UFS or `512B` for eMMC) match your device's `userdata` partition, and note its `Disk #<N>`.
+
+### Step 3: Dry-Run & Audit Driver Signatures First
+Run `--dry-run` before writing anything to disk — this verifies the Nested GPT plan, audits every `.sys` and `.cat` signature, and exports **only public `.cer`** certificates:
+
+```powershell
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --dry-run
+```
+
+### Step 4: Execute Full Deploy to the USB Virtual Disk
+Replace `<N>` with the disk number from Step 2. `SAN_I_Tools` automatically creates the Nested GPT (`SAN_ESP` + `MSR` + `SAN_Windows`), applies Windows 11 ARM64 via `DISM` (ISO mounted **Read-Only**), injects your drivers, writes `bcdboot`, and configures all 4 Target-Only Test Mode layers without touching your host PC:
+
+```powershell
+# Single Windows C: partition filling userdata:
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --disk <N>
+
+# Optional: split userdata into Windows (C:) + Data (D:, 64 GiB NTFS):
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --disk <N> --data-gib 64
+```
+
+### Step 5: Eject, Guarded Flash of `boot_a` & Boot Windows
+Eject the virtual drive cleanly (or stop UMS in Recovery with `adb shell sh /tmp/Setup-RecoveryUms.sh stop`), reboot to Fastboot, and flash your SAN I UEFI `boot.img` with the built-in partition guard:
+
+```powershell
+.\san-tools.cmd --san-uefi ..\SAN_UEFI flash-uefi --slot boot_a --reboot
+```
+
+Keep Secure Boot **Disabled** in SAN I Setup UI, and your device will boot straight into **Windows 11 ARM64 OOBE**!
+
+---
+
+## Under the Hood: Manual Equivalent (Step-by-Step Reference)
+
+If you want to understand every command `SAN_I_Tools` executes internally — or run a manual recovery pass without the tool — here is the exact low-level equivalent:
+
+### Manual Step 1: Expose ONLY `userdata` Over USB ConfigFS (Android Recovery)
 
 From a Recovery with ADB root (never expose `/dev/block/sda` or `/dev/block/mmcblk0` whole disks — **ONLY `by-name/userdata`**!):
 
@@ -44,7 +102,7 @@ echo "UMS ACTIVE (userdata only)"
 
 ---
 
-## Step 2: Identify the USB Virtual Disk Safely on Windows (Admin PowerShell)
+### Manual Step 2: Identify the USB Virtual Disk Safely on Windows (Admin PowerShell)
 
 ```powershell
 Get-Disk | Where-Object { $_.BusType -eq 'USB' -and -not $_.IsSystem -and -not $_.IsBoot } |
@@ -55,7 +113,7 @@ Confirm that **`SizeGiB`** and **`LogicalSectorSize`** (`4096` for UFS, `512` fo
 
 ---
 
-## Step 3: Create the Nested GPT Layout (`ESP` + `MSR` + `Windows` [+ Optional `Data`])
+### Manual Step 3: Create the Nested GPT Layout (`ESP` + `MSR` + `Windows` [+ Optional `Data`])
 
 ```powershell
 $DiskNum = <N>   # Double-check from Step 2!
@@ -77,7 +135,7 @@ Format-Volume -Partition $win -FileSystem NTFS -NewFileSystemLabel "SAN_Windows"
 
 ---
 
-## Step 4: Apply Windows 11 ARM64, Inject Your Drivers & Write UEFI Bootloader
+### Manual Step 4: Apply Windows 11 ARM64, Inject Your Drivers & Write UEFI Bootloader
 
 ```powershell
 # 1. Mount your official Windows 11 ARM64 ISO READ-ONLY (never modifies the ISO)
@@ -102,7 +160,7 @@ Dismount-DiskImage -ImagePath $iso.ImagePath
 
 ---
 
-## Step 5: Configure Target-Only Test Mode & Reboot
+### Manual Step 5: Configure Target-Only Test Mode & Reboot
 
 Before ejecting the virtual disk, complete the 3 short commands on [Test Mode & Offline Cert Trust](test-mode-and-driver-signing.md) (enable `testsigning on` on `S:\EFI\Microsoft\Boot\BCD`, trust your public `.cer` in `W:\Windows\System32\config\SOFTWARE`, and set `HVCI=0` in `W:\Windows\System32\config\SYSTEM`).
 
