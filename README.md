@@ -1,0 +1,79 @@
+# SAN UEFI Utility — RennsProject SAN I Porting & Build Guide
+
+Official documentation for building your own **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, understanding & building **Windows ARM64 drivers**, and deploying **Windows 11 ARM64** or **Linux ARM64** cleanly onto MediaTek ARM64 Android devices.
+
+- **Live Documentation Website:** [https://ahsanihlwn.github.io/SAN_UEFI_Utility/](https://ahsanihlwn.github.io/SAN_UEFI_Utility/)
+- **Common MT6789 ACPI Source Repository:** [https://github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
+
+> [!IMPORTANT]
+> **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (Helio / Dimensity families using Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
+
+| SoC Family | Support Status | Notes |
+|---|---|---|
+| **MediaTek ARM64 (Helio / Dimensity)** | **Currently Supported** | Common Device Tree (`SAN_UEFI`) + Preloader/LK BootShim + ACPI + OS Deployment |
+| **Qualcomm Snapdragon** | **Not Supported Yet** | Not implemented yet |
+| **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
+
+---
+
+## Documentation Map
+
+### Section 1 — Getting Started
+1. [What is RennsProject SAN I?](docs/01-getting-started/what-is-san-i.md)
+2. [Prerequisites](docs/01-getting-started/prerequisites.md)
+3. [Hardware Limitations & Architectural Honesty](docs/01-getting-started/hardware-limitations.md)
+4. [Mandatory Backups & Anti-Brick Safety](docs/01-getting-started/backup-and-safety.md)
+
+### Section 2 — Gathering Hardware Info
+5. [Extracting Stock Firmware & DTB](docs/02-gathering-hardware-info/extracting-stock-firmware.md)
+6. [Reading the DTB & Memory Map](docs/02-gathering-hardware-info/reading-dtb-and-memory-map.md)
+7. [Identifying Real Hardware Controllers](docs/02-gathering-hardware-info/identifying-controllers.md)
+8. [Boot Chain, EL2 & Multi-Core SMP](docs/02-gathering-hardware-info/boot-chain-el2-and-smp.md)
+
+### Section 3 — Building Your Own Device Tree
+9. [Anatomy of a `SAN_UEFI` Device Tree](docs/03-building-device-tree/device-tree-anatomy.md)
+10. [Configuring `board.sancfg`](docs/03-building-device-tree/configuring-board-sancfg.md)
+11. [Creating a Reusable SoC Profile (`soc.sancfg`)](docs/03-building-device-tree/creating-soc-profile.md)
+12. [Writing the Memory Map (`MemoryMap.sancfg`)](docs/03-building-device-tree/memory-map-guide.md)
+13. [Display, Framebuffer & GOP](docs/03-building-device-tree/display-and-gop-guide.md)
+14. [BootShim & Android `boot.img` Packaging](docs/03-building-device-tree/bootshim-and-bootimg.md)
+15. [EFI Module Manifest & LIFO Ordering (`efi_modules.sancfg`)](docs/03-building-device-tree/efi-modules-and-lifo.md)
+
+### Section 4 — ACPI Tables & Windows ARM64 Driver Architecture
+16. [ARM64 ACPI Fundamentals](docs/04-acpi-and-drivers/acpi-fundamentals.md)
+17. [Writing Modular SSDTs & AML Audits](docs/04-acpi-and-drivers/writing-modular-ssdt.md)
+18. [Windows ARM64 Driver Architecture & Subsystem Porting](docs/04-acpi-and-drivers/windows-driver-architecture.md)
+19. [Packaging, Signing & Declaring Drivers (`winpe_drivers.sancfg`)](docs/04-acpi-and-drivers/winpe-driver-manifest.md)
+
+### Section 5 — Building, Auditing & First Boot
+20. [Build Environment Setup](docs/05-building-and-testing/build-environment-setup.md)
+21. [Compiling `SAN_UEFI`](docs/05-building-and-testing/compiling-san-uefi.md)
+22. [Offline Audits & QEMU AAVMF Testing](docs/05-building-and-testing/offline-audits-and-qemu.md)
+23. [First Boot on Hardware & Serial/USB Debugging](docs/05-building-and-testing/first-boot-and-serial-debug.md)
+
+### Section 6 — Deploying Windows 11 ARM64 & Linux
+24. [Nested GPT Storage Layout (`userdata`)](docs/06-deploying-os/storage-layout-nested-gpt.md)
+25. [Deploy Path 1: High-Speed Virtual Disk / UMS](docs/06-deploying-os/deploy-virtual-disk-ums.md)
+26. [Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)](docs/06-deploying-os/deploy-fastboot-sparse.md)
+27. [Windows 11 ARM64 Test Mode & Offline Certificate Trust](docs/06-deploying-os/test-mode-and-driver-signing.md)
+28. [Booting Linux ARM64 & Other Operating Systems](docs/06-deploying-os/booting-linux-and-other-os.md)
+
+### Section 7 — Troubleshooting & Reference
+29. [Troubleshooting Boot & Firmware](docs/07-troubleshooting-and-reference/troubleshooting-boot.md)
+30. [Troubleshooting Storage & USB](docs/07-troubleshooting-and-reference/troubleshooting-storage-usb.md)
+31. [Troubleshooting Windows ARM64 BSODs](docs/07-troubleshooting-and-reference/troubleshooting-windows-bsod.md)
+32. [Glossary](docs/07-troubleshooting-and-reference/glossary.md)
+33. [Device Tree Release Checklist](docs/07-troubleshooting-and-reference/porting-checklist.md)
+
+### Section 8 — Officially Supported SoCs
+34. [MediaTek MT6789 (Helio G99)](docs/08-supported-socs/mt6789.md) — Common ACPI source code: [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
+
+---
+
+## Previewing Locally
+
+```bash
+npm install
+npm run docs:dev
+```
+Open `http://localhost:5173`. Production static bundle: `npm run docs:build`.

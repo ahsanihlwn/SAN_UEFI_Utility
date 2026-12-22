@@ -1,0 +1,230 @@
+/* Documentation theme styling for SAN UEFI Utility */
+
+:root {
+  --vp-c-brand-1: #3eaf7c;
+  --vp-c-brand-2: #33996b;
+  --vp-c-brand-3: #2c865d;
+  --vp-c-brand-soft: rgba(62, 175, 124, 0.14);
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #3eaf7c 20%, #2b7de9 100%);
+}
+
+.dark {
+  --vp-c-brand-1: #4abf8a;
+  --vp-c-brand-2: #3eaf7c;
+  --vp-c-brand-3: #33996b;
+  --vp-c-brand-soft: rgba(74, 191, 138, 0.16);
+}
+
+/* Crisp proportions for the wide SAN wordmark logo in navbar & hero */
+.VPNavBarTitle .logo {
+  height: 18px !important;
+  width: auto !important;
+  margin-right: 10px;
+}
+
+.VPHero .image-src {
+  max-width: 320px !important;
+  max-height: 96px !important;
+  width: auto !important;
+  height: auto !important;
+}
+
+/* Auto-rendered bordered, striped Markdown tables */
+.vp-doc table {
+  display: table;
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.vp-doc th {
+  background-color: var(--vp-c-bg-soft);
+  font-weight: 600;
+  text-align: left;
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--vp-c-divider);
+}
+
+.vp-doc td {
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--vp-c-divider);
+  vertical-align: top;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--vp-c-bg-alt);
+}
+
+.VPSidebarItem.is-active > .item > .link {
+  font-weight: 600;
+}
+
+.vp-doc h2 {
+  border-top: 1px solid var(--vp-c-divider);
+  padding-top: 1.4rem;
+}
+
+/* ==========================================================================
+   Parsed Visual Folder Tree Component (```tree blocks)
+   ========================================================================== */
+.san-tree {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1rem;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  font-family: var(--vp-font-family-mono);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  overflow-x: auto;
+}
+
+.san-tree-spacer {
+  height: 0.45rem;
+}
+
+.san-tree-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.16rem 0.45rem;
+  border-radius: 5px;
+  transition: background-color 0.12s ease;
+}
+
+.san-tree-row:hover {
+  background-color: var(--vp-c-bg-elv);
+}
+
+.san-tree-node {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.san-tree-rail {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.35rem;
+  border-left: 1px solid var(--vp-c-divider);
+  margin-left: 0.45rem;
+  flex-shrink: 0;
+}
+
+.san-tree-ico {
+  width: 0.95rem;
+  height: 0.95rem;
+  margin-right: 0.45rem;
+  flex-shrink: 0;
+}
+
+.san-tree-ico-dir {
+  color: #d99b26;
+}
+
+.dark .san-tree-ico-dir {
+  color: #e5b55c;
+}
+
+.san-tree-ico-file {
+  color: var(--vp-c-text-3);
+}
+
+.san-tree-name {
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 0.86rem !important;
+  color: var(--vp-c-text-1);
+}
+
+.san-tree-row.is-dir .san-tree-name {
+  font-weight: 600;
+  color: var(--vp-c-brand-1);
+}
+
+.san-tree-row.ext-cfg .san-tree-name {
+  color: #2b7de9;
+}
+.dark .san-tree-row.ext-cfg .san-tree-name {
+  color: #6cb0ff;
+}
+
+.san-tree-row.ext-acpi .san-tree-name {
+  color: #9b51e0;
+}
+.dark .san-tree-row.ext-acpi .san-tree-name {
+  color: #c594f5;
+}
+
+.san-tree-row.ext-bin .san-tree-name {
+  color: #d9534f;
+}
+.dark .san-tree-row.ext-bin .san-tree-name {
+  color: #f28b82;
+}
+
+.san-tree-row.ext-script .san-tree-name {
+  color: #2e8b57;
+}
+.dark .san-tree-row.ext-script .san-tree-name {
+  color: #68d391;
+}
+
+.san-tree-desc {
+  font-family: var(--vp-font-family-base);
+  font-size: 0.82rem;
+  color: var(--vp-c-text-2);
+  text-align: right;
+  white-space: normal;
+}
+
+/* ==========================================================================
+   Mermaid Flowchart Container Polish
+   ========================================================================== */
+.san-mermaid-wrap {
+  margin: 1.25rem 0;
+  padding: 1rem;
+  background-color: var(--vp-c-bg-soft);
+  border: 1px solid var(--vp-c-divider);
+  border-radius: 8px;
+  overflow-x: auto;
+}
+
+.san-mermaid-svg {
+  display: flex;
+  justify-content: center;
+}
+
+.san-mermaid-svg svg {
+  max-width: 100%;
+  height: auto;
+}
+
+.san-mermaid-loading {
+  font-size: 0.85rem;
+  color: var(--vp-c-text-2);
+  text-align: center;
+  padding: 1rem 0;
+}
+
+@media (max-width: 768px) {
+  .vp-doc table {
+    display: block;
+    overflow-x: auto;
+  }
+  .san-tree-row {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .san-tree-desc {
+    text-align: left;
+    padding-left: 1.5rem;
+  }
+}

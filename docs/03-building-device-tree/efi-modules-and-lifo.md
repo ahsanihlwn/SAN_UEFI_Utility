@@ -1,0 +1,68 @@
+# EFI Module Manifest & LIFO Ordering (`efi_modules.sancfg`)
+
+Instead of hand-editing sprawling EDK II `.dsc` and `.fdf` files, `SAN_UEFI` lets you declare every board driver, ACPI SSDT, and UEFI application in **`device/<vendor>/<codename>/efi_modules.sancfg`**. `san_codegen.py` validates all invariants and generates clean, portable `SanTarget.dsc` & `SanTarget.fdf` automatically.
+
+---
+
+## Supported Module Kinds (`kind`)
+
+| `kind` | Source Type | Purpose |
+|---|---|---|
+| `dxe_inf` | EDK II `.inf` | DXE driver compiled from source (e.g., `SanSmbiosDxe`, storage/input/ACPI providers) |
+| `uefi_driver_inf` | EDK II `.inf` | UEFI Driver Model driver compiled from source |
+| `app_inf` | EDK II `.inf` | UEFI application compiled from source (e.g., `AutoBoot`, `Fastboot`, `RamLoad`) |
+| `dxe_efi` / `app_efi` | Prebuilt `.efi` | Precompiled PE32+ binary, auto-audited for `0xAA64` & `.reloc` |
+| `acpi_asl` | `.asl` source | Auto-compiled by `iasl` → `.aml`, audited for unique `_HID`, and loaded at boot by `SanAcpiLoaderDxe` |
+| `acpi_aml` | Compiled `.aml` | Precompiled ACPI table audited & loaded by `SanAcpiLoaderDxe` |
+| `freeform_raw` / `freeform_pe32` | Raw / PE32 file | Firmware/data blob located by drivers via FV GUID |
+
+---
+
+## Minimal Starter `efi_modules.sancfg`
+
+```toml
+[manifest]
+schema = 1
+target = "<vendor>/<codename>"
+
+# 1. Required: Publishes SMBIOS Type 0 & Type 1 (Board Name + Maintainer) from board.sancfg
+[[module]]
+name     = "SanSmbiosDxe"
+category = "Core"
+kind     = "dxe_inf"
+source   = "SanCorePkg/Drivers/SanSmbiosDxe/SanSmbiosDxe.inf"
+guid     = "9A5C2001-5A4E-4943-8002-52454E4E5350"
+
+# 2. Example modular ACPI SSDT (auto-compiled & installed by SanAcpiLoaderDxe)
+[[module]]
+name     = "StorageAcpi"
+category = "Storage"
+kind     = "acpi_asl"
+source   = "Acpi/Storage.asl"
+acpi_hid = "SANI0001"
+```
+
+---
+
+## Strict Invariants Enforced by `san_cfg.py`
+
+### 1. Built-in Setup UI Handling
+`SAN_UEFI` automatically embeds **`SANIUI2.EFI`** (with built-in Shell & `--agent-shell`) at GUID `862D7D92-A5D9-4E88-BF31-9179C3425C24` — you do **not** need to add a Setup UI or `UiApp.inf` entry inside `efi_modules.sancfg`.
+
+### 2. Unique FV GUIDs & Disjoint ACPI `_HID`s
+- Every prebuilt/ACPI/freeform module gets a unique GUID (omitting `guid` auto-generates a deterministic UUIDv5 from `<device_id>:<name>`).
+- Duplicate `acpi_hid` claims across modules fail validation immediately.
+
+### 3. Critical EDK II Trap: `ReadyToBoot` LIFO Ordering (`load_before` / `load_after`)
+
+> [!CAUTION]
+> **EDK II `EfiCreateEventReadyToBootEx` executes registered callbacks in LIFO (Last-In, First-Out) order!**
+> That means a driver dispatched **later** during DXE runs its `ReadyToBoot` callback **EARLIER** than a driver dispatched before it!
+
+If Driver **A**'s `ReadyToBoot` callback must run **before** Driver **B**'s `ReadyToBoot` callback:
+- Place Driver **B** *before* Driver **A** in FV dispatch order using `load_before = ["DriverA"]` on Driver B (or `load_after = ["DriverB"]` on Driver A).
+- `san_cfg.py` runs an automatic topological sort over all `load_before` / `load_after` constraints and catches cyclic dependencies before compilation even starts.
+
+---
+
+**Previous:** [← BootShim & Android `boot.img`](bootshim-and-bootimg.md) | **Next:** [4.1 ARM64 ACPI Fundamentals →](../04-acpi-and-drivers/acpi-fundamentals.md)

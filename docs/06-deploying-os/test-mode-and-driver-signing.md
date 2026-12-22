@@ -1,0 +1,68 @@
+# Windows 11 ARM64 Test Mode & Offline Certificate Trust
+
+Because custom ARM64 Windows drivers (storage, touch, battery, GPU, USB, audio, wireless) are **test-signed with a self-signed kernel certificate** rather than WHQL-signed by Microsoft, configuring **Test Mode** properly on the target Windows installation is mandatory.
+
+Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEVICE)`**, **`0xc0000428 (Invalid Image Hash)`**, or **Device Manager Code 39 / Code 52**!
+
+---
+
+## The 4 Mandatory Layers (Target-Only — ZERO Host PC Changes!)
+
+| Layer | Why Windows Requires It | Exact Target-Only Configuration |
+|---|---|---|
+| **1. UEFI Secure Boot = OFF** | Windows ignores `testsigning on` whenever UEFI Secure Boot is enabled | Keep Secure Boot **Disabled** in SAN I Setup UI (`SECURITY` tab) |
+| **2. Target ESP BCD `testsigning on`** | Allows `winload.efi` to load test-signed **boot-critical `.sys`** drivers (like UFS/eMMC storage) *before* the Windows Registry even mounts | Explicitly pass **`/store S:\EFI\Microsoft\Boot\BCD`** to `bcdedit` — **never** run bare `bcdedit` without `/store`! |
+| **3. Target Offline `Root` + `TrustedPublisher` Certs** | Required by Windows Code Integrity (`ci.dll`) and PnP during Specialize / OOBE to trust self-signed `.cat`/`.sys` packages | Load `W:\Windows\System32\config\SOFTWARE` offline and inject your **public `.cer`** into `ROOT` & `TrustedPublisher` (zero host PC cert pollution!) |
+| **4. Target Offline `HVCI = 0`** | Windows 11 24H2 (Build 26100+) turns Memory Integrity (HVCI) on automatically, which blocks test-signed kernel drivers with Code 39 / BSOD | Load `W:\Windows\System32\config\SYSTEM` offline and set `HypervisorEnforcedCodeIntegrity\Enabled = 0` |
+
+---
+
+## Step-by-Step Target-Only Test Mode Commands (Admin PowerShell)
+
+Assuming `S:` is your target **`SAN_ESP`** partition and `W:` is your target **`SAN_Windows`** partition:
+
+### 1. Configure Target ESP BCD (Never Touches Host PC!)
+```powershell
+$bcd = "S:\EFI\Microsoft\Boot\BCD"
+
+bcdedit /store $bcd /set "{default}" testsigning on
+bcdedit /store $bcd /set "{bootmgr}" testsigning on
+bcdedit /store $bcd /set "{default}" bootmenupolicy legacy
+bcdedit /store $bcd /set "{default}" recoveryenabled no
+```
+
+### 2. Disable HVCI on Target Offline `SYSTEM` Hive
+```powershell
+reg load HKLM\SAN_OFFLINE_SYS "W:\Windows\System32\config\SYSTEM"
+try {
+    reg add "HKLM\SAN_OFFLINE_SYS\ControlSet001\Control\DeviceGuard\Scenarios\HypervisorEnforcedCodeIntegrity" `
+        /v Enabled /t REG_DWORD /d 0 /f
+} finally {
+    [GC]::Collect(); [GC]::WaitForPendingFinalizers()
+    reg unload HKLM\SAN_OFFLINE_SYS
+}
+```
+
+### 3. Inject Public `.cer` Into Target Offline `SOFTWARE` Hive (`Root` + `TrustedPublisher`)
+Copy your public `.cer` (never `.pfx`!) into `W:\Windows\SAN_I\Certs\` and register it directly into the loaded offline `SOFTWARE` hive via Win32 `CertOpenStore(CERT_STORE_PROV_REG)` so Microsoft CryptoAPI writes the exact binary certificate store blob — without modifying your host PC's certificates:
+
+```powershell
+# Verify all .sys and .cat files in your driver folder are signed (0 unsigned!)
+Get-ChildItem "C:\path\to\your\arm64-drivers" -Recurse -Include *.sys,*.cat | ForEach-Object {
+    $sig = Get-AuthenticodeSignature $_.FullName
+    [PSCustomObject]@{
+        File    = $_.Name
+        Signed  = ($null -ne $sig.SignerCertificate)
+        Subject = if ($sig.SignerCertificate) { $sig.SignerCertificate.Subject } else { "UNSIGNED!" }
+    }
+} | Format-Table -AutoSize
+```
+
+> [!CAUTION]
+> **Test-Signed vs Completely Unsigned on Windows 11 ARM64:**
+> - **Test-Signed** (`.sys` + `.cat` signed with a self-signed cert via `signtool`): Works reliably with `testsigning on` + offline `.cer` trust + `HVCI = 0`.
+> - **Completely Unsigned** (`Signed = False`): **Fails KMCS on ARM64 even with `testsigning on`!** Always test-sign every `.sys` and `.cat` first using [Packaging & Signing Drivers](../04-acpi-and-drivers/winpe-driver-manifest.md).
+
+---
+
+**Previous:** [← Deploy Path 2: Fastboot Sparse](deploy-fastboot-sparse.md) | **Next:** [Booting Linux & Other OSes →](booting-linux-and-other-os.md)

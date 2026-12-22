@@ -1,0 +1,64 @@
+# Prerequisites
+
+Before touching a bootloader or writing your first `.sancfg` file, make sure every requirement on this page is satisfied. Skipping prerequisites is the #1 cause of wasted debugging hours — and preventable bricks.
+
+> [!CAUTION]
+> **Never experiment on an irreplaceable daily-driver device without full verified backups and a tested hardware recovery path (Fastboot + MediaTek BROM/Preloader)!**
+
+> [!IMPORTANT]
+> **Current Support Scope:** Only **MediaTek ARM64 (`ARMv8-A`)** devices are supported right now. Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
+
+---
+
+## 1. Target Device Requirements (ARM64 Phone / Tablet)
+
+| Component | Minimum Requirement | Notes |
+|---|---|---|
+| **CPU Architecture** | **ARM64 / AArch64** (`ARMv8-A` or newer) | 32-bit `ARMv7` devices are not supported |
+| **Bootloader** | **Unlocked Bootloader** (`fastboot flashing unlock` / OEM unlock) | Required to boot or flash a custom `boot.img` |
+| **RAM** | **4 GiB** min (Linux / WinPE), **6–8 GiB+** recommended for Windows 11 ARM64 | Windows 11 ARM64 runs comfortably at 6–8 GiB+ |
+| **Internal Storage** | **64 GiB** min (128–256 GiB recommended) | Either **UFS** (`4096 B` logical sectors) or **eMMC** (`512 B` logical sectors) |
+| **SoC Platform** | **MediaTek ARM64 (`ARMv8-A`)** | Currently MediaTek-only (Helio / Dimensity); Qualcomm/Exynos are not supported yet |
+| **Unbrick Path** | Working **LK Fastboot** + MediaTek **BROM / Preloader** recovery (`mtkclient` / SP Flash Tool) | Your lifeline if a test `boot.img` fails to initialize display or keys |
+| **USB Cable** | Reliable **data-rated USB cable** connected to a motherboard USB port | Cheap charge-only cables or unpowered hubs cause dropouts during Fastboot/UMS |
+
+---
+
+## 2. Host PC Requirements
+
+### For Building `SAN_UEFI` Firmware
+- **Linux or WSL2 Ubuntu 22.04 / 24.04** (required for full EDK II FV compilation and `boot.img` assembly):
+  - `git`, `python3` (>= 3.11), `build-essential`, `uuid-dev`, `clang`, `llvm`, `lld`, `binutils-aarch64-linux-gnu`, `acpica-tools` (`iasl`), `device-tree-compiler` (`dtc`), and `qemu-system-aarch64` (for offline testing).
+- **Windows Host** (optional for fast native UI v2 & BootShim builds):
+  - **Python 3.11+**, **Visual Studio Build Tools (LLVM/Clang ARM64 + LLD)**, **Android Platform Tools (`adb` & `fastboot`)**.
+
+### For Deploying Windows 11 ARM64
+- **Windows 10 / 11 PC with Administrator privileges** (`dism.exe`, `bcdboot.exe`, `bcdedit.exe`, `diskpart.exe`, and built-in `vhdmp.sys` VHDX mounting — **Hyper-V is NOT required**).
+- **Official Windows 11 ARM64 `.iso`** (obtained officially from Microsoft or UUP Dump; always mount your ISO **Read-Only** so the original image is never modified).
+- **Windows Driver Kit (WDK) + Visual Studio** *(if you are writing or compiling custom ARM64 Windows drivers for your device's controllers)*.
+- **Free Host Disk Space:** at least **25–30 GiB** for offline staging and image preparation.
+
+---
+
+## 3. Stock Assets to Gather First (New Board Porters)
+
+If you are creating a **brand-new Device Tree** under `SAN_UEFI/device/<vendor>/<codename>/`, gather these assets **before** writing any config:
+
+1. **Exact Stock Firmware Package** for your exact hardware model & revision (`boot.img`, `vendor_boot.img`, `dtbo.img`, and `lk.img` if available).
+2. **Stock Runtime DTB / FDT** (extracted from `/sys/firmware/fdt` in Recovery/Android, or unpacked from `boot.img` / `vendor_boot.img`).
+3. **GPL Kernel Source Code** (from the vendor's open-source release or upstream SoC tree) — essential for accurate MMIO register layouts, clock IDs, resets, and PHY sequences.
+4. **Live Outer GPT Partition Table**, storage **logical sector size** (`4096 B` UFS vs `512 B` eMMC), and a complete list of protected identity/NV partitions.
+
+> [!TIP]
+> **Port incrementally — bring up one stage at a time instead of enabling every peripheral on day one:**
+
+```mermaid
+flowchart LR
+    M1["Stage 1<br/>Display GOP + Setup UI + Shell"] --> M2["Stage 2<br/>Read-Only Storage &amp; GPT Discovery"]
+    M2 --> M3["Stage 3<br/>Boot Linux / WinPE (CPU, GIC, SMP)"]
+    M3 --> M4["Stage 4<br/>Full ACPI SSDTs &amp; OS Drivers"]
+```
+
+---
+
+**Previous:** [← What is RennsProject SAN I?](what-is-san-i.md) | **Next:** [Hardware Limitations →](hardware-limitations.md)

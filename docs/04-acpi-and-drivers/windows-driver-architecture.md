@@ -1,0 +1,77 @@
+# Windows ARM64 Driver Architecture & Subsystem Porting
+
+Getting `SAN_UEFI` to boot is only half the journey if your goal is **Windows 11 ARM64**. Once `bootmgfw.efi` calls `ExitBootServices()`, firmware drivers stop running and Windows requires **native ARM64 kernel/user-mode drivers** bound to the ACPI devices you published.
+
+This page explains how every hardware subsystem on a MediaTek ARM64 board binds into Windows, which driver frameworks to use, and how to structure your own driver workspace cleanly without locking it to a single device model.
+
+---
+
+## How UEFI ACPI Connects to Windows Drivers
+
+```mermaid
+flowchart LR
+    A["UEFI Firmware (SAN_UEFI)<br/>Publishes Modular SSDT<br/>_HID + _CRS (MMIO + GSIV IRQ)"] --> B["Windows acpi.sys &amp; PnP Manager<br/>Enumerates ACPI\\&lt;HID&gt;\\0<br/>Checks Zero MMIO Overlap"]
+    B --> C["Matched ARM64 Driver (.inf + .sys)<br/>Receives Translated MMIO &amp; IRQ<br/>in EvtDevicePrepareHardware"]
+    C --> D["Windows Subsystem Stack<br/>StorPort / HID / BattC / WDDM /<br/>WaveRT / NetAdapterCx / AVStream"]
+```
+
+---
+
+## Complete Windows ARM64 Subsystem Porting Matrix
+
+Always bring up subsystems in **priority order** — never attempt GPU, audio, or wireless before storage, SMP, and basic input are rock-solid!
+
+| Bring-Up Priority | Subsystem | Windows Driver Model / Class | Engineering Requirements & Common Pitfalls |
+|---|---|---|---|
+| **1 (Critical)** | **Internal Storage (UFS / eMMC)** | **`StorPort` Miniport** (or **Bus + Bounded Child SCSI Disk** architecture) | Must translate virtual LBA 0 → physical `userdata` first LBA and **enforce strict range/overflow checks** on every `READ`/`WRITE` so Windows can never corrupt Outer GPT or NV partitions! Must handle cache coherency, DMA alignment, and `TEST UNIT READY` / `INQUIRY` / `READ CAPACITY(16)` / `SYNCHRONIZE CACHE`. |
+| **2 (Critical)** | **Touchscreen, Buttons & Keyboard** | **`KMDF` + `VHF`** (Virtual HID Framework) or **`HIDClass` Minidriver** | Reads packets over SPI, I2C, or UART and emits standard HID multi-touch/keyboard/consumer-control reports. Required to interact with WinPE and Windows OOBE without external USB peripherals. |
+| **3 (High)** | **Battery, Fuel Gauge & Charger** | **Windows `BattC` Miniclass** (`BATTERY_MINIPORT_INFO`) | Queries PMIC ADC / fuel gauge and I2C charger IC for real voltage, current, temperature, and charging state. Never publish fabricated static percentages; report unavailable fields honestly. |
+| **4 (High)** | **Display Backlight, Thermal & CPUFreq** | **`KMDF` / PEP / ACPI Thermal** | Controls PWM backlight & physical buttons, monitors SoC thermal zones, and manages big.LITTLE cluster frequencies safely within vendor OPP tables. |
+| **5 (Medium)** | **Display & 3D Graphics (GPU)** | Start with inbox **`BasicDisplay`** (GOP), later **`WDDM` KMD + UMD** | **Always reach Windows Desktop with Microsoft Basic Display first!** Only after storage, power, and stability are verified should you introduce a custom WDDM kernel/user graphics stack (Vulkan/OpenGL/D3D translation). |
+| **6 (Medium)** | **USB Host & Type-C OTG** | **`xHCI`** (inbox if standard) or custom **`KMDF`/`UCX` Host** + Type-C CC DRP | Must coordinate VBUS sourcing (`DRVVBUS`) with the Type-C CC controller and charger OTG boost path so plugging in flash drives works without power faults. |
+| **7 (Optional)** | **Audio (Speakers & Mic)** | **`PortCls` / `WaveRT`** | Drives SoC AFE/I2S DMA engine + PMIC codec + external I2C speaker amplifier(s). |
+| **8 (Optional)** | **Wi-Fi, Bluetooth, Camera & Modem** | **`NetAdapterCx`** (Wi-Fi), **`BthMini`/`BthX`** (BT), **`AVStream`** (Camera), **`MBBCx`** (Modem) | Most complex subsystems; rely on vendor firmware blobs loaded from disk/registry and strict power/reset sequencing. |
+
+---
+
+## Solving Shared-Bus Conflicts (Preventing Device Manager `Code 12`)
+
+On mobile ARM64 SoCs, two unrelated peripherals frequently sit behind the **exact same I2C controller or PMIC wrapper bus** (for example, an audio smart-amp and a Type-C CC controller sharing I2C bus N, or battery telemetry and audio codec sharing the same PMIC bus).
+
+> [!CAUTION]
+> **If two separate ACPI SSDTs declare the same `Memory32Fixed` MMIO block for a shared I2C/PMIC controller, Windows PnP will fail one of them with `Code 12 (CM_PROB_NORMAL_CONFLICT)`!**
+
+### The Clean Solution: Bus Owner + Lightweight Proxy Interface
+1. Assign the shared bus controller's `Memory32Fixed` MMIO resource to **exactly ONE owning ACPI device** (usually the primary bus or PMIC/battery/audio driver that already manages that bus).
+2. Expose a locked, serialized **device interface** (`WdfDeviceCreateDeviceInterface` + direct call or internal IOCTL) from the bus owner so secondary drivers issue bounded register reads/writes without ever mapping duplicate MMIO!
+3. Declare `_DEP` in ACPI if a secondary device should wait for the bus owner to start.
+
+---
+
+## Organizing Your Own Driver Workspace Cleanly
+
+Even when developing privately on your own PC, keep your driver workspace **separate from `SAN_UEFI`** and **named by real silicon controller** (never by a phone's marketing name) so any driver can be reused if you port a second device:
+
+```tree
+my-arm64-drivers/
+├── <SoC_Family>/                      # SoC-level blocks shared by all devices using this SoC
+│   ├── ACPI/
+│   │   ├── src/<Controller>/          # Modular .asl or ACPI DXE C sources
+│   │   └── build/<Controller>/        # Compiled .aml / .efi binaries
+│   └── Windows/
+│       ├── src/<Controller>/          # WDK KMDF / StorPort / WDDM C/C++ sources
+│       └── build/<Controller>/        # Clean test-signed .inf + .cat + .sys + .dll
+│
+└── <Board_Peripherals>/               # Discrete external ICs (touch, charger, audio amp, dock)
+    ├── ACPI/{src,build}/<Controller>/
+    └── Windows/{src,build}/<Controller>/
+```
+
+### Workspace Hygiene Rules
+- Keep `build/` free of compiler junk (`.pdb`, `.obj`, `.tlog`, `.log`) — only ship runtime deliverables (`.inf`, `.cat`, `.sys`, `.dll`).
+- **Never** commit private signing keys (`.pfx`/`.pvk`) or proprietary vendor firmware blobs without redistribution rights into public Git repositories.
+- Maintain a clear `README.md` per controller recording the exact DTB/kernel contract, driver version, SHA-256 hash, and hardware test status.
+
+---
+
+**Previous:** [← Writing Modular SSDTs](writing-modular-ssdt.md) | **Next:** [Packaging, Signing & Declaring Drivers →](winpe-driver-manifest.md)

@@ -1,0 +1,15 @@
+{
+  "name": "san-uefi-utility",
+  "version": "2.0.0",
+  "private": true,
+  "description": "RennsProject SAN I — ARM64 UEFI Porting & Install Documentation",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "mermaid": "^11.4.1",
+    "vitepress": "^1.6.3"
+  }
+}
