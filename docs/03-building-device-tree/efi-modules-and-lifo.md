@@ -81,6 +81,13 @@ If Driver **A**'s `ReadyToBoot` callback must run **before** Driver **B**'s `Rea
 > **Any `apriori = true` GIC handoff / interrupt cleanup driver MUST execute AFTER `ArmGicDxe` / `CpuDxe` and strictly BEFORE `ArmPkg/Drivers/TimerDxe/TimerDxe.inf`!**
 > If a GIC handoff driver runs *after* `TimerDxe`, clearing `cntp_ctl_el0` and masking the physical timer PPI (`ICENABLER0` bit 30) kills the active UEFI system timer — causing `BdsDxe`, `gBS->Stall()`, and USB CDC to hang silently at the vendor boot logo. `san_codegen.py` automatically places board `apriori` handoff drivers immediately before `TimerDxe`.
 
+### 5. Prebuilt `dxe_efi` Modules Must Include a `DXE_DEPEX` Section
+
+> [!WARNING]
+> Under the UEFI PI DXE Dispatcher (`CoreIsSchedulable`), a `FILE DRIVER` FFS with **no** `SECTION DXE_DEPEX` is treated as a legacy UEFI 2.0 Driver Model driver (`Depex == NULL`) and is **deferred until `CoreAllEfiServicesAvailable()`** (after `BdsDxe` and all other DEPEX drivers). For ACPI providers and core platform table drivers, this breaks `PlatformTablesDiag` ordering and `ReadyToBoot` LIFO chains.
+>
+> `san_codegen.py` automatically emits `SECTION DXE_DEPEX_EXP = {gEfiAcpiTableProtocolGuid}` for `category = "ACPI"` prebuilt `dxe_efi` modules and `{TRUE}` for non-ACPI `dxe_efi` modules. Whenever source `.inf` is available (especially for your core `PlatformTablesDxe`), prefer `kind = "dxe_inf"` so EDK II generates the exact `[Depex]` bytecode from source.
+
 ---
 
 **Previous:** [← BootShim & Android `boot.img`](bootshim-and-bootimg.md) | **Next:** [4.1 ARM64 ACPI Fundamentals →](../04-acpi-and-drivers/acpi-fundamentals.md)
