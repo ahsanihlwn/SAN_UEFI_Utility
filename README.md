@@ -47,6 +47,7 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 17. [Writing Modular SSDTs & AML Audits](docs/04-acpi-and-drivers/writing-modular-ssdt.md)
 18. [Windows ARM64 Driver Architecture & Subsystem Porting](docs/04-acpi-and-drivers/windows-driver-architecture.md)
 19. [Packaging, Signing & Declaring Drivers (`winpe_drivers.sancfg`)](docs/04-acpi-and-drivers/winpe-driver-manifest.md)
+20. [UEFI Secure Boot & TPM 2.0 (`fTPM`)](docs/04-acpi-and-drivers/secure-boot-and-tpm2.md)
 
 ### Section 5 — Building, Auditing & First Boot
 20. [Build Environment Setup](docs/05-building-and-testing/build-environment-setup.md)

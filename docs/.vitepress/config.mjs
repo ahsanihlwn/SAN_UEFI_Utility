@@ -205,7 +205,8 @@ export default defineConfig({
           { text: 'ARM64 ACPI Fundamentals', link: '/04-acpi-and-drivers/acpi-fundamentals' },
           { text: 'Writing Modular SSDTs', link: '/04-acpi-and-drivers/writing-modular-ssdt' },
           { text: 'Windows Driver Architecture', link: '/04-acpi-and-drivers/windows-driver-architecture' },
-          { text: 'Packaging & Signing Drivers', link: '/04-acpi-and-drivers/winpe-driver-manifest' }
+          { text: 'Packaging & Signing Drivers', link: '/04-acpi-and-drivers/winpe-driver-manifest' },
+          { text: 'UEFI Secure Boot & TPM 2.0', link: '/04-acpi-and-drivers/secure-boot-and-tpm2' }
         ]
       },
       {

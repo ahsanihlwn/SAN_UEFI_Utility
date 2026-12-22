@@ -97,4 +97,4 @@ If you are porting **Linux ARM64 only** (or bringing up UEFI Shell before writin
 
 ---
 
-**Previous:** [← Windows ARM64 Driver Architecture](windows-driver-architecture.md) | **Next:** [5.1 Build Environment Setup →](../05-building-and-testing/build-environment-setup.md)
+**Previous:** [← Windows ARM64 Driver Architecture](windows-driver-architecture.md) | **Next:** [UEFI Secure Boot & TPM 2.0 →](secure-boot-and-tpm2.md)
