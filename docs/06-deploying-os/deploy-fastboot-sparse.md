@@ -24,9 +24,34 @@ flowchart TD
 
 ---
 
-## Recommended Linear Workflow Using `SAN_I_Tools`
+## Recommended Path A: Compact Virtual Installer Flashdisk (`deploy-installer`, Only ~5–9 GiB!)
 
-[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) uses Windows' built-in **`virtdisk.dll` `CreateVirtualDisk`** (works on Windows Home/Pro without Hyper-V) for native **`4096 B` (`4Kn`) / `512 B` Dynamic VHDX** creation, atomic `diskpart` Nested GPT formatting, and a **BAT-aware Android Sparse (`.simg`) encoder + verifier**:
+If you want the **smallest PC footprint** (~5–9 GiB total, **no 28 GiB VHDX unpack** on your PC) and the **real Windows 11 ARM64 Setup GUI** directly on your tablet/phone, use `san_tools.py deploy-installer`:
+
+```mermaid
+flowchart TD
+    A["1. Patch boot.wim &amp; WinPE BCD (~650 MiB)<br/>Injects all board drivers + public test .cer + post-Setup wrapper"] --> B["2. Stream Virtual Installer .simg (~5–8.5 GiB)<br/>Nested 4Kn/512B GPT: SAN_ESP (FAT32) + SAN_INSTALLER (exFAT)<br/>Streams install.wim directly from read-only ISO — ZERO double copy!"]
+    B --> C["3. Guarded fastboot flash userdata (~3–4 min)<br/>Leaves the rest of userdata (~218 GiB) unallocated"]
+    C --> D["4. Official Windows 11 Setup on Device<br/>Select Unallocated Space -> Setup installs locally on UFS"]
+    D --> E["5. Automatic Post-Setup Test Mode Handoff<br/>Wrapper injects all drivers + certs + HVCI=0 + BCD testsigning=on -> Reboots to OOBE"]
+```
+
+Run from **Administrator PowerShell** with your device in **LK Fastboot**:
+
+```powershell
+cd SAN_I_Tools
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir C:\SAN_I_Work --flash --flash-boot
+```
+
+> [!TIP]
+> Because `deploy-installer` streams `install.wim` directly from the read-only ISO into a single `.simg` file (without expanding Windows on your PC), it only needs **~10 GiB** free for a full retail ISO (or **~6 GiB** for an LTSC ISO) and automatically hands off all board drivers + Target-Only Test Mode right after Setup Phase 1 before rebooting into Phase 2!
+
+---
+
+## Recommended Path B: Full Pre-Installed Image (`deploy-fastboot`, Skips Setup GUI)
+
+[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) also includes a full offline DISM deployment path (`deploy-fastboot`) using Windows' built-in **`virtdisk.dll` `CreateVirtualDisk`** (works on Windows Home/Pro without Hyper-V) for native **`4096 B` (`4Kn`) / `512 B` Dynamic VHDX** creation, atomic `diskpart` Nested GPT formatting, and a **BAT-aware Android Sparse (`.simg`) encoder + verifier**:
 
 ### Step 1: Dry-Run & Verify Drivers / Plan
 ```powershell
