@@ -6,27 +6,27 @@ You can deploy Windows 11 ARM64 **offline into a compact local virtual disk on y
 
 ```mermaid
 flowchart TD
-    A["1. Create Fixed VHDX Offline (28 GiB)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) logical sectors"] --> B["2. Deploy Windows Locally on PC (~1–2 min)<br/>Mount VHDX -> Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
-    B --> C["3. Convert Raw Payload -> Android Sparse (.simg)<br/>0xED26FF3A format skips all zero blocks (~7–9 GiB wire)"]
-    C --> D["4. High-Speed Fastboot Flash (~3–4 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
+    A["1. Create Dynamic VHDX Offline (28 GiB virtual, 4 MiB on disk)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) via built-in virtdisk.dll"] --> B["2. Deploy Windows Locally on PC (~2–3 min)<br/>Mount VHDX -> diskpart Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
+    B --> C["3. Convert VHDX BAT -> Android Sparse (.simg)<br/>0xED26FF3A format skips unallocated &amp; zero blocks (~9–12 GiB wire)"]
+    C --> D["4. High-Speed Fastboot Flash (~4–6 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
     D --> E["5. First Boot into Windows 11 ARM64<br/>SetupComplete.cmd auto-extends C: to fill 100% of userdata"]
 ```
 
 ---
 
-## Why Stage a Compact 28 GiB Disk + First-Boot Auto-Extend?
+## Why Stage a Compact 28 GiB Dynamic VHDX + First-Boot Auto-Extend?
 
 | Design Choice | Reason |
 |---|---|
-| **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` (either via Hyper-V `New-VHD -LogicalSectorSizeBytes 4096` or a compliant `[MS-VHDX]` Fixed VHDX generator) so the Nested GPT lands at byte offset `4096`! |
-| **Compact 28 GiB Staging Size** | Modern Windows 11 ARM64 ISOs (Build 26100/26300+, 7–8 GiB `install.wim`) expand to ~18–22 GiB on NTFS plus drivers. `SAN_I_Tools` defaults to a **28 GiB** Fixed VHDX (`--vhdx-gib 28`), while Android Sparse skips all unused blocks so only written data (~9–12 GiB) crosses USB, and `SetupComplete.cmd` expands `C:` to fill 100% of `userdata` on first boot. |
-| **Android Sparse (`0xED26FF3A`)** | Empty/zero 4 KiB blocks are encoded as 12-byte `CHUNK_TYPE_DONT_CARE` records instead of raw zeros — cutting USB transfer size roughly in half! |
+| **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` (via Windows built-in `virtdisk.dll` `CreateVirtualDisk` Version 2 — zero Hyper-V feature needed!) so the Nested GPT lands at byte offset `4096`. |
+| **Dynamic 28 GiB Staging Size (`4 MiB` initial)** | Modern Windows 11 ARM64 ISOs (Build 26100/26300+, 7–8 GiB `install.wim`) expand to ~18–22 GiB on NTFS plus drivers. Using a **Dynamic VHDX** avoids multi-minute 28 GiB NTFS zero-fills on HDDs during `convert gpt` / Backup GPT writes, while `SetupComplete.cmd` expands `C:` to fill 100% of `userdata` on first boot. |
+| **BAT-Aware Android Sparse (`0xED26FF3A`)** | `SAN_I_Tools` walks the VHDX Block Allocation Table (BAT) directly — unallocated and zero 4 KiB blocks become instant 12-byte `CHUNK_TYPE_DONT_CARE` records without reading empty disk space! |
 
 ---
 
 ## Recommended Linear Workflow Using `SAN_I_Tools`
 
-[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) includes a **pure-Python `[MS-VHDX]` Fixed VHDX generator (`4096 B` `4Kn` & `512 B`, zero Hyper-V required)** and a streaming **Android Sparse (`.simg`) encoder + verifier**, turning the entire offline staging and fastboot flash into 2 commands from **Administrator PowerShell**:
+[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) uses Windows' built-in **`virtdisk.dll` `CreateVirtualDisk`** (works on Windows Home/Pro without Hyper-V) for native **`4096 B` (`4Kn`) / `512 B` Dynamic VHDX** creation, atomic `diskpart` Nested GPT formatting, and a **BAT-aware Android Sparse (`.simg`) encoder + verifier**:
 
 ### Step 1: Dry-Run & Verify Drivers / Plan
 ```powershell
@@ -36,14 +36,15 @@ cd SAN_I_Tools
 ```
 
 ### Step 2: Build Offline Image, Convert to `.simg` & Flash via Fastboot
-Reboot your device into **LK Fastboot**, connect USB, and run:
+Reboot your device into **LK Fastboot**, connect USB, and run (point `--work-dir` to a **healthy SSD** with at least **35–40 GiB free** for maximum speed):
 
 ```powershell
-# Builds 28 GiB 4Kn/512B VHDX -> DISM Apply + Drivers + Target-Only Test Mode
-# -> Converts to Android Sparse .simg -> Verifies integrity -> Flashes userdata & boot_a
+# Builds 28 GiB Dynamic 4Kn/512B VHDX -> diskpart Nested GPT -> DISM Apply + Drivers
+# -> Target-Only Test Mode -> BAT-aware Android Sparse .simg -> Verifies -> Flashes userdata & boot_a
 # NOTE: Must be run from an Elevated (Administrator) PowerShell window (required by DISM).
+# Tip: Use --index 3 for Pro or --index 1 for Home (check editions with dism /Get-WimInfo).
 .\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
-    deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --flash --flash-boot
+    deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 3 --flash --flash-boot
 ```
 
 > [!TIP]

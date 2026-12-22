@@ -21,8 +21,11 @@ If you have cloned [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_
 
 ```powershell
 adb push SAN_I_Tools\scripts\Setup-RecoveryUms.sh /tmp/
-adb shell sh /tmp/Setup-RecoveryUms.sh start
+adb shell "nohup sh /tmp/Setup-RecoveryUms.sh start >/tmp/ums.log 2>&1 </dev/null & sleep 1"
 ```
+
+> [!WARNING]
+> **Recovery Kernel SELinux Requirement:** Linux USB Mass Storage (`f_mass_storage`) reads and writes `/dev/block/by-name/userdata` from kernel thread context (`u:r:kernel:s0`). On **stock Android user-build kernels with SELinux Enforcing**, the kernel denies this with `avc: denied { read } for comm="file-storage"`, which Windows reports as `Data error (cyclic redundancy check)`. If `adb shell getenforce` returns `Enforcing` and `diskpart` reports a CRC error, use a permissive/custom recovery kernel — or switch to [Deploy Path 2: Fastboot Sparse (`.simg`)](deploy-fastboot-sparse.md) which works directly over stock LK Fastboot!
 
 ### Step 2: Identify the Safe USB Virtual Disk Number
 `list-disks` automatically hides all host PC NVMe/SATA/system drives and shows only safe removable USB candidates:
@@ -87,16 +90,19 @@ umount /sdcard 2>/dev/null || true
 
 G=/config/usb_gadget/g1
 [ -d "$G" ] || G=/sys/kernel/config/usb_gadget/g1
-UDC=$(ls /sys/class/udc | head -n 1)
+UDC=$(cat "$G/UDC" 2>/dev/null || true)
+[ -n "$UDC" ] || UDC=$(ls /sys/class/udc | grep -v '^dummy_udc' | head -n 1)
+FUNC=mass_storage.0
+[ -d "$G/functions/mass_storage.usb0" ] && FUNC=mass_storage.usb0
 
 echo "" > "$G/UDC"
-mkdir -p "$G/functions/mass_storage.0/lun.0"
-echo 0 > "$G/functions/mass_storage.0/lun.0/ro"
-echo 1 > "$G/functions/mass_storage.0/lun.0/removable"
-echo "$USERDATA" > "$G/functions/mass_storage.0/lun.0/file"
-ln -sf "$G/functions/mass_storage.0" "$G/configs/b.1/mass_storage.0"
+mkdir -p "$G/functions/$FUNC/lun.0"
+echo 0 > "$G/functions/$FUNC/lun.0/ro"
+echo 1 > "$G/functions/$FUNC/lun.0/removable"
+echo "$USERDATA" > "$G/functions/$FUNC/lun.0/file"
+ln -sf "$G/functions/$FUNC" "$G/configs/b.1/f_san_ums"
 echo "$UDC" > "$G/UDC"
-echo "UMS ACTIVE (userdata only)"
+echo "UMS ACTIVE (userdata only on $UDC)"
 '
 ```
 
@@ -115,22 +121,23 @@ Confirm that **`SizeGiB`** and **`LogicalSectorSize`** (`4096` for UFS, `512` fo
 
 ### Manual Step 3: Create the Nested GPT Layout (`ESP` + `MSR` + `Windows` [+ Optional `Data`])
 
-```powershell
-$DiskNum = <N>   # Double-check from Step 2!
+Use **`diskpart`** (rather than PowerShell `New-Partition -GptType ... -DriveLetter`), because Windows 11 `StorageWMI` rejects direct drive-letter assignment on EFI System Partitions, auto-creates a duplicate MSR on `Initialize-Disk`, and can throw `StorageWMI 5` when formatting `4Kn` (`4096 B`) partitions:
 
-Clear-Disk -Number $DiskNum -RemoveData -RemoveOEM -Confirm:$false
-Initialize-Disk -Number $DiskNum -PartitionStyle GPT
-
-# 1. EFI System Partition (512 MiB FAT32) -> S:
-$esp = New-Partition -DiskNumber $DiskNum -Size 512MB -GptType "{c12a7328-f81f-11d2-ba4b-00a0c93ec93b}" -DriveLetter S
-Format-Volume -Partition $esp -FileSystem FAT32 -NewFileSystemLabel "SAN_ESP" -Confirm:$false | Out-Null
-
-# 2. Microsoft Reserved Partition (16 MiB)
-New-Partition -DiskNumber $DiskNum -Size 16MB -GptType "{e3c9e316-0b5c-4db8-817d-f92df00215ae}" | Out-Null
-
-# 3. Windows NTFS Partition -> W: (use -Size to leave room for an optional Data D: partition!)
-$win = New-Partition -DiskNumber $DiskNum -UseMaximumSize -DriveLetter W
-Format-Volume -Partition $win -FileSystem NTFS -NewFileSystemLabel "SAN_Windows" -Confirm:$false | Out-Null
+```text
+diskpart
+  select disk <N>
+  attributes disk clear readonly noerr
+  online disk noerr
+  clean
+  convert gpt
+  create partition efi size=512
+  format quick fs=fat32 label="SAN_ESP"
+  assign letter=S
+  create partition msr size=16
+  create partition primary
+  format quick fs=ntfs label="SAN_Windows"
+  assign letter=W
+  exit
 ```
 
 ---
