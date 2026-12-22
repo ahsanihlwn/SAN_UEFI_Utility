@@ -6,7 +6,7 @@ You can deploy Windows 11 ARM64 **offline into a compact local virtual disk on y
 
 ```mermaid
 flowchart TD
-    A["1. Create Fixed VHDX Offline (16 GiB)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) logical sectors"] --> B["2. Deploy Windows Locally on PC (~1–2 min)<br/>Mount VHDX -> Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
+    A["1. Create Fixed VHDX Offline (28 GiB)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) logical sectors"] --> B["2. Deploy Windows Locally on PC (~1–2 min)<br/>Mount VHDX -> Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
     B --> C["3. Convert Raw Payload -> Android Sparse (.simg)<br/>0xED26FF3A format skips all zero blocks (~7–9 GiB wire)"]
     C --> D["4. High-Speed Fastboot Flash (~3–4 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
     D --> E["5. First Boot into Windows 11 ARM64<br/>SetupComplete.cmd auto-extends C: to fill 100% of userdata"]
@@ -14,7 +14,7 @@ flowchart TD
 
 ---
 
-## Why Stage a Compact 16 GiB Disk + First-Boot Auto-Extend?
+## Why Stage a Compact 28 GiB Disk + First-Boot Auto-Extend?
 
 | Design Choice | Reason |
 |---|---|
@@ -66,7 +66,7 @@ On first boot into Windows 11 ARM64, the embedded first-boot script automaticall
 - **On Windows Pro/Enterprise with Hyper-V enabled:**
   ```powershell
   # Use 4096 for UFS (4Kn), or 512 for eMMC!
-  New-VHD -Path "D:\stage\win11_4kn.vhdx" -SizeBytes 16GB -Fixed -LogicalSectorSizeBytes 4096 -PhysicalSectorSizeBytes 4096
+  New-VHD -Path "D:\stage\win11_4kn.vhdx" -SizeBytes 28GB -Fixed -LogicalSectorSizeBytes 4096 -PhysicalSectorSizeBytes 4096
   Mount-DiskImage -ImagePath "D:\stage\win11_4kn.vhdx"
   ```
 - **On Windows Home (without Hyper-V):** Windows' built-in `vhdmp.sys` still mounts `4Kn` Fixed VHDX natively via `Mount-DiskImage` — create the Fixed VHDX header with any `[MS-VHDX]`-compliant script (`LogicalSectorSize = 4096`, `LeaveBlocksAllocated = 1`), then mount it with `Mount-DiskImage`!

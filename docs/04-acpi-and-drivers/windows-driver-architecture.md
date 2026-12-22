@@ -94,4 +94,35 @@ git clone https://github.com/ahsanihlwn/mt6789-mali-winarm64.git
 
 ---
 
+## Building & Test-Signing ARM64 Drivers from Source
+
+Once you have Visual Studio (with **C++ ARM64 build tools**) and the **Windows Driver Kit (WDK 10.0.26100+)** installed, build and test-sign each driver module into your staging folder (`build/<DriverName>/`):
+
+```powershell
+# 1. Create a local self-signed Code Signing certificate ONCE (keep the .pfx private — never commit!)
+$cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=SAN I Experimental Driver Test" `
+    -KeyUsage DigitalSignature -FriendlyName "SAN I Test Cert" -CertStoreLocation "Cert:\CurrentUser\My"
+$pw = ConvertTo-SecureString -String "changeme" -Force -AsPlainText
+Export-PfxCertificate -Cert $cert -FilePath "LocalCerts\test.pfx" -Password $pw
+Export-Certificate    -Cert $cert -FilePath "LocalCerts\test.cer"
+
+# 2. Build an ARM64 KMDF/WDDM/Storport driver project (.vcxproj / .sln) from WDK Developer PowerShell
+msbuild MyDriver.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:DriverTargetPlatform=Desktop
+
+# 3. Generate the signed catalog (.cat) for ARM64 Windows 11 and sign both .sys and .cat
+inf2cat.exe /driver:"build\MyDriver" /os:10_VB_ARM64
+signtool.exe sign /fd SHA256 /f "LocalCerts\test.pfx" /p "changeme" "build\MyDriver\*.sys" "build\MyDriver\*.cat"
+
+# 4. Verify zero unsigned binaries before running SAN_I_Tools
+.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\FINAL_DRIVER\P13001L audit-drivers
+```
+
+> [!TIP]
+> For ACPI `.asl` compilation (including tables that use C preprocessor `#ifdef` directives like `Audio.asl` and `MaliGpuDisplay.asl`), run the bundled helper script inside your board tree:
+> ```bash
+> bash SAN_Device_Itel_P13001L/Acpi/build_acpi.sh /tmp/san_aml_out
+> ```
+
+---
+
 **Previous:** [← Writing Modular SSDTs](writing-modular-ssdt.md) | **Next:** [Packaging, Signing & Declaring Drivers →](winpe-driver-manifest.md)

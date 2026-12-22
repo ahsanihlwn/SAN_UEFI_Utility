@@ -64,20 +64,20 @@ Instead of modifying `preloader`, `tee_a` (TF-A), `gz_a`, or Windows executables
 
 ### Compiling & Verifying the Hook Payload (Offline)
 
-The generic AArch64 hook compiler requires LLVM (`clang`, `ld.lld`, `llvm-objcopy`) and Python's `pyelftools` (`pip install pyelftools`):
+The generic AArch64 hook compiler is included directly inside **`SAN_I_Tools/scripts/nogz/mtk_bl2_nogz_patcher.py`** (alongside `MtkBl2NoGzHooks.S`) and requires LLVM (`clang`, `ld.lld`, `llvm-objcopy`) plus Python's `pyelftools` (`pip install pyelftools`):
 
 ```bash
 # 1. Install pyelftools (needed to resolve linked hook symbol addresses from ELF)
 pip install pyelftools
 
 # 2. Dry-run compile the AArch64 hook payload against your board profile JSON
-python3 mtk_bl2_nogz_patcher.py \
+python3 SAN_I_Tools/scripts/nogz/mtk_bl2_nogz_patcher.py \
     --profile bl2_nogz_profile.json \
     --output-dir out/lk_nogz \
     --compile-only
 
 # 3. Apply strictly to a COPY of your verified local lk_a prefix backup (never modifies input!)
-python3 mtk_bl2_nogz_patcher.py \
+python3 SAN_I_Tools/scripts/nogz/mtk_bl2_nogz_patcher.py \
     --profile bl2_nogz_profile.json \
     --input backups/lk_a_prefix.img \
     --output-dir out/lk_nogz
