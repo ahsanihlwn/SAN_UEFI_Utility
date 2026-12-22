@@ -37,7 +37,7 @@ hero:
 
 | SoC | Architecture | Reference Tested Device | Common Sources | Guide |
 |---|---|---|---|---|
-| **MediaTek MT6789** *(Helio G99)* | `ARMv8-A` (`6× A55 + 2× A76`) | itel VistaTab 30 Pro *(minor adjustments may be needed on other boards)* | [MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) · [MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) | [MT6789 Docs →](/08-supported-socs/mt6789) |
+| **MediaTek MT6789** *(Helio G99)* | `ARMv8-A` (`6× A55 + 2× A76`) | itel VistaTab 30 Pro *(minor adjustments may be needed on other boards)* | [MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) · [MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) | [MT6789 Docs →](/08-supported-socs/mt6789) |
 
 ## Official Companion Repositories
 
@@ -45,4 +45,5 @@ hero:
 |---|---|---|
 | **`SAN_I_Tools`** | PC Windows 11 ARM64 deployer (Nested GPT `4Kn`/`512B`, Virtual Disk UMS, Fastboot Sparse `.simg`, Target-Only Test Mode) | [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) |
 | **`MT6789_ACPI`** | Common MediaTek MT6789 ARM64 ACPI source code (`.asl` & EDK II DXE installers) | [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) |
-| **`MT6789_Windows_Drivers`** | Common MediaTek MT6789 Windows 11 ARM64 driver sources (UFSHCI, Mali-G57, CPUFreq, Wi-Fi/BT, ISP6s, Modem, USB, PWM) | [ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) |
+| **`MT6789_Windows_Drivers`** | Common MediaTek MT6789 Windows 11 ARM64 driver sources (UFSHCI, CPUFreq, Wi-Fi/BT, ISP6s, Modem, USB, PWM, LVTS) | [ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) |
+| **`mt6789-mali-winarm64`** | Dedicated native ARM Mali-G57 MC2 WDDM 2.9, Direct3D 10/11 & Vulkan 1.3 GPU driver | [ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) |

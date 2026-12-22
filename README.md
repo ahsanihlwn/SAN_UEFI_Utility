@@ -6,6 +6,7 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 - **Official PC Deployment Toolkit (`SAN_I_Tools`):** [https://github.com/ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools)
 - **Common MT6789 ACPI Source Repository (`MT6789_ACPI`):** [https://github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
 - **Common MT6789 Windows 11 ARM64 Driver Sources (`MT6789_Windows_Drivers`):** [https://github.com/ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers)
+- **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
 
 > [!IMPORTANT]
 > **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (Helio / Dimensity families using Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
