@@ -35,10 +35,28 @@ Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera
 2. **Unique `_HID` per Device Class:** Give each custom controller driver a distinct 8-character ACPI `_HID` (e.g., `SANI0001`..`SANI00FF` or `<VEND>0001`) matching your driver's `.inf` `ACPI\<HID>` hardware ID.
 3. **Truthful `_STA`:** Only return `0x0F` (Present + Enabled + Shown + Functioning) when the hardware actually exists on this board. Never publish phantom devices!
 4. **Honest `_CRS`:** Every `Memory32Fixed` address and `Interrupt` GSIV (`GIC_SPI + 32`) must match verified stock DTB/kernel evidence.
+5. **Volatile Peripheral Firmware Before `ExitBootServices()`:** Publishing an ACPI `_HID` alone is **not** enough for controllers with volatile SRAM firmware (such as SPI touchscreens or integrated Wi-Fi/BT ConnSys chips that lose firmware on every cold boot). Their UEFI DXE provider must also load the matching **`freeform_raw`** firmware / ROM patch payload from `FVMAIN` (via `GetSectionFromAnyFv()`) and initialize the controller — otherwise the driver reports `Started` with dead input, or both Wi-Fi and Bluetooth appear `Disconnected` in Windows!
 
 ---
 
-## 4. Official Common SoC ACPI Source Code (MediaTek MT6789)
+## 4. Auditing Your Live Windows ACPI Tree
+
+After every firmware build, verify that **every expected ACPI node** actually enumerated and started cleanly inside Windows — never assume a build kept all modules intact:
+
+```powershell
+# List every ACPI device, its status (Started vs Disconnected), and bound driver (.inf)
+pnputil /enum-devices /bus ACPI
+```
+
+What to check in the output:
+- **All physical CPU cores (`0..N-1`)** show `Status: Started` (`cpu.inf`).
+- **Every enabled subsystem** (Storage, Touch, Battery, Audio, USB Host, Display PWM, GPU, Thermal, CPUFreq, Wi-Fi, Bluetooth, Camera, Modem, and `ACPI\MSFT0101` when fTPM is active) shows `Status: Started`.
+- If a device shows **`Status: Disconnected`**: its UEFI ACPI DXE provider either was omitted from `efi_modules.sancfg`, failed its FDT/board check, failed a `ReadyToBoot` LIFO dependency, or could not find its `freeform_raw` firmware payload GUID in `FVMAIN`.
+- If a touch/input device shows **`Status: Started` but does not respond**: verify your UEFI DXE actually ran volatile firmware initialization (not a passive ACPI-only stub) and that its `freeform_raw` payload GUID is embedded in `SanTarget.fdf`!
+
+---
+
+## 5. Official Common SoC ACPI Source Code (MediaTek MT6789)
 
 You do **not** have to write common MediaTek SoC tables from scratch if you are porting a **MediaTek MT6789 (Helio G99)** device — and even if you are porting a different MediaTek SoC, the official **`MT6789_ACPI`** repository serves as the complete working reference layout:
 

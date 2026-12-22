@@ -40,7 +40,19 @@ category = "Storage"
 kind     = "acpi_asl"
 source   = "Acpi/Storage.asl"
 acpi_hid = "SANI0001"
+
+# 3. Example volatile firmware / ROM patch payload read by a DXE via GetSectionFromAnyFv()
+#    Use `@WORKSPACE/...` to reference a local build artifact outside the device folder
+[[module]]
+name     = "TouchFirmwarePayload"
+category = "Touch"
+kind     = "freeform_raw"
+source   = "@WORKSPACE/Build/myboard/TouchFw.bin"
+guid     = "BDC5AF80-86A6-4A48-B40E-F713B1301A01"
 ```
+
+> [!WARNING]
+> **Always match `freeform_raw` GUIDs verbatim to the DXE driver's `GetSectionFromAnyFv()` GUID!** If a DXE driver (such as volatile touchscreen firmware recovery or a wireless ROM patch loader) cannot find its `freeform_raw` section in `FVMAIN`, the device will remain dead or `Disconnected` inside Windows even when the DXE driver itself is included.
 
 ---
 
