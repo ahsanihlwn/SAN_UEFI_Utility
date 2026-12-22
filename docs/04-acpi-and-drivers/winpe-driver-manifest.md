@@ -1,6 +1,6 @@
 # Packaging, Signing & Declaring Drivers (`winpe_drivers.sancfg`)
 
-Once you have built your Windows ARM64 `.sys` drivers with Visual Studio + the Windows Driver Kit (WDK), you must **generate a catalog (`.cat`)**, **test-sign every `.sys` and `.cat`**, separate **`boot_critical`** from **`full_os`** drivers, and optionally wire them into `winpe_drivers.sancfg` so `SAN_UEFI` can generate a ready-to-inject driver kit.
+Once you have built your Windows ARM64 `.sys` drivers with Visual Studio + the Windows Driver Kit (WDK) — for example from [ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) or your own controller sources — you must **generate a catalog (`.cat`)**, **test-sign every `.sys` and `.cat`**, separate **`boot_critical`** from **`full_os`** drivers, and optionally wire them into `winpe_drivers.sancfg` so `SAN_UEFI` and [`SAN_I_Tools`](https://github.com/ahsanihlwn/SAN_I_Tools) can audit, package, and inject them cleanly.
 
 ---
 

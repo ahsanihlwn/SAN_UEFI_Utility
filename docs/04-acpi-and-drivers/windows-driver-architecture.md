@@ -74,4 +74,20 @@ my-arm64-drivers/
 
 ---
 
+## Official Common SoC Windows Driver Source Code (MediaTek MT6789)
+
+If you are porting a **MediaTek MT6789 (Helio G99)** device — or want a real working ARM64 WDK/KMDF/WDDM reference for porting another MediaTek SoC — the official **`MT6789_Windows_Drivers`** repository provides the pure Windows 11 ARM64 driver source code matching [`MT6789_ACPI`](https://github.com/ahsanihlwn/MT6789_ACPI):
+
+- **Repository:** [github.com/ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) ([Download `.zip`](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip))
+- **Full MT6789 SoC Reference (ACPI + Windows Drivers):** [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md)
+
+```bash
+git clone https://github.com/ahsanihlwn/MT6789_Windows_Drivers.git
+```
+
+> [!NOTE]
+> **`MT6789_Windows_Drivers`** ships **pure source code only** (12 common MT6789 modules: `MT6789_UFSHCI_Storage`, `MT6789_CPUFreq`, `MT6789_LVTS_Thermal`, `MT6789_DISP_PWM_Buttons`, `MT6789_MUSB20_Host`, `ARM_Mali-G57_MC2`, `RennsProtocol_Display`, `MT6789_JpgEnc`, `MT6789_ISP6s_CamSys`, `MT6631_WiFi`, `MT6631_Bluetooth`, and `MT6789_Gen97_Modem` — zero prebuilt `.sys`/`.dll` binaries and zero `.pfx` keys). It has been **tested on the itel VistaTab 30 Pro** running Windows 11 ARM64; **minor board-specific adjustments** may be needed on other MT6789 devices, and discrete board peripherals (touchscreen, battery/charger IC, audio amp) remain board-specific.
+
+---
+
 **Previous:** [← Writing Modular SSDTs](writing-modular-ssdt.md) | **Next:** [Packaging, Signing & Declaring Drivers →](winpe-driver-manifest.md)

@@ -19,13 +19,15 @@ Gather these core repositories and assets up front — you will use them linearl
 | **`SAN_UEFI`** *(Firmware Core)* | Common UEFI firmware core + `device/<vendor>/<codename>/` Device Tree & `boot.img` builder | Used in **Chapters 3 & 5** |
 | **`SAN_I_Tools`** *(Official PC Deployer)* | Formats `userdata` (Nested GPT `4Kn`/`512B`), builds Fixed VHDX (no Hyper-V) & Android Sparse `.simg`, deploys Windows 11 ARM64 via USB UMS or Fastboot, and automates Target-Only Test Mode | [GitHub](https://github.com/ahsanihlwn/SAN_I_Tools) · [ZIP](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip) *(Chapter 6)* |
 | **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (`.asl` + EDK II DXE installers) for **MediaTek MT6789 (Helio G99)** — tested on **itel VistaTab 30 Pro** *(minor board-specific adjustments may be needed on other MT6789 devices)* | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
+| **`MT6789_Windows_Drivers`** *(Common SoC Windows Drivers)* | Pure Windows 11 ARM64 driver source code (UFSHCI, Mali-G57 WDDM/Vulkan, CPUFreq, LVTS, PWM, MUSB, Wi-Fi/BT, ISP6s, Modem, JpgEnc) for **MediaTek MT6789** — tested on **itel VistaTab 30 Pro** *(minor adjustments may be needed on other boards)* | [GitHub](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [ZIP](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip) *(Chapter 4)* |
 | **Windows 11 ARM64 `.iso`** *(or Linux ARM64)* | Official OS installation image (always mounted **Read-Only**) | Official Microsoft / UUP Dump *(Chapter 6)* |
 | **Stock Device Firmware & DTB** | Ground-truth `boot.img`, `vendor_boot.img`, `/sys/firmware/fdt`, and kernel source for your board | Extracted from your device *(Chapter 2)* |
 
 ```bash
-# Quick clone of the official public tools & MT6789 SoC ACPI sources
+# Quick clone of the official public tools, MT6789 ACPI sources & MT6789 Windows driver sources
 git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
 git clone https://github.com/ahsanihlwn/MT6789_ACPI.git
+git clone https://github.com/ahsanihlwn/MT6789_Windows_Drivers.git
 ```
 
 ---
