@@ -19,7 +19,7 @@ flowchart TD
 | Design Choice | Reason |
 |---|---|
 | **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` (either via Hyper-V `New-VHD -LogicalSectorSizeBytes 4096` or a compliant `[MS-VHDX]` Fixed VHDX generator) so the Nested GPT lands at byte offset `4096`! |
-| **Compact 16 GiB Staging Size** | Many Android LK fastboot builds mishandle sparse `CHUNK_TYPE_DONT_CARE` seeks past 32-bit offsets (> 4 GiB) or fail when trying to write a Backup GPT at the 228 GiB tail. A compact 16 GiB image flashes cleanly, and `SetupComplete.cmd` expands `C:` to fill all remaining `userdata` space on first boot. |
+| **Compact 28 GiB Staging Size** | Modern Windows 11 ARM64 ISOs (Build 26100/26300+, 7–8 GiB `install.wim`) expand to ~18–22 GiB on NTFS plus drivers. `SAN_I_Tools` defaults to a **28 GiB** Fixed VHDX (`--vhdx-gib 28`), while Android Sparse skips all unused blocks so only written data (~9–12 GiB) crosses USB, and `SetupComplete.cmd` expands `C:` to fill 100% of `userdata` on first boot. |
 | **Android Sparse (`0xED26FF3A`)** | Empty/zero 4 KiB blocks are encoded as 12-byte `CHUNK_TYPE_DONT_CARE` records instead of raw zeros — cutting USB transfer size roughly in half! |
 
 ---
@@ -39,8 +39,9 @@ cd SAN_I_Tools
 Reboot your device into **LK Fastboot**, connect USB, and run:
 
 ```powershell
-# Builds 16 GiB 4Kn/512B VHDX -> DISM Apply + Drivers + Target-Only Test Mode
+# Builds 28 GiB 4Kn/512B VHDX -> DISM Apply + Drivers + Target-Only Test Mode
 # -> Converts to Android Sparse .simg -> Verifies integrity -> Flashes userdata & boot_a
+# NOTE: Must be run from an Elevated (Administrator) PowerShell window (required by DISM).
 .\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
     deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --flash --flash-boot
 ```
