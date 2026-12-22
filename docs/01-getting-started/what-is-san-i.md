@@ -9,11 +9,11 @@
 
 ## How `SAN_UEFI` Is Organized
 
-When you clone `SAN_UEFI`, everything you need to bring up a board is split cleanly into three layers:
+When you work with `SAN_UEFI`, everything is split cleanly into three layers (the SAN I firmware core itself is provided as a **binary core**, while your board Device Tree, ACPI Tree, and OS drivers are fully editable):
 
 | Layer | Where It Lives | Responsibility |
 |---|---|---|
-| **UEFI Firmware Core** | `SAN_UEFI/core/` + `Common/edk2/` | EDK II DXE/BDS, Setup UI + Built-in Shell, SMBIOS, ACPI Loader, generic `BootShim` |
+| **UEFI Firmware Core** *(Binary Core)* | `SAN_UEFI/core/` *(binary distribution)* | Prebuilt SAN I DXE/BDS core, Setup UI + Built-in UEFI Shell, SMBIOS, ACPI Loader, BootShim |
 | **SoC & Board Device Tree** | `SAN_UEFI/socs/<soc>/` & `SAN_UEFI/device/<vendor>/<codename>/` | Your hardware contract: RAM map, GIC, Timer, Watchdog, Display/GOP, `boot.img` layout, EFI modules, and modular ACPI tables |
 | **OS Function Drivers** | Separate OS driver packages (built or sourced per controller) | Windows ARM64 `.inf`/`.sys` or Linux `.ko` drivers that take over hardware **after** `ExitBootServices()` |
 
@@ -21,16 +21,12 @@ When you clone `SAN_UEFI`, everything you need to bring up a board is split clea
 
 ## Key Features
 
-### 1. Graphical SAN I Setup UI & Built-in UEFI Shell
-Every `SAN_UEFI` build includes **SAN I Setup UI (`SANIUI2.EFI`)**, providing:
-- Anti-aliased graphical Setup BIOS with app-local Landscape/Portrait rotation (preserving the real physical GOP handed to operating systems).
-- **Built-in UEFI Shell** (`120×37` dense mode and `80×25` standard fallback, mirrored to Serial/USB CDC console).
-- **Boot Manager** (`Boot####` discovery & launch), **Reboot to Fastboot**, and A/B **NVRAM Settings**.
-- **Main & About Pages** displaying `BIOS Vendor` (`RennsProject SAN I`), `Firmware` (`SAN I - <SOC>`), your `Board Name`, `Maintainer`, `CurrentEL`, and TianoCore / EDK II credits.
+### 1. SAN I UEFI Setup Interface
+Every `SAN_UEFI` build includes the **SAN I Setup UI** (alongside Boot Manager `Boot####` discovery, Reboot to Fastboot, built-in UEFI Shell access, and A/B NVRAM configuration):
 
-| SAN I Setup UI v2 (Main Screen) | ESC Exit Confirmation Modal |
+| SAN I Setup UI (Main Screen) | ESC Exit Confirmation Modal |
 |---|---|
-| ![SAN I Setup UI v2](/screenshots/san_ui_v2_main.png) | ![ESC Exit Modal](/screenshots/san_ui_v2_exit_modal.png) |
+| ![SAN I Setup UI](/screenshots/san_ui_v2_main.png) | ![ESC Exit Modal](/screenshots/san_ui_v2_exit_modal.png) |
 
 ### 2. Clean Board Identity via `board.sancfg`
 Board metadata (`device_name`, `codename`, `manufacturer`, `soc`, and `maintainer`) is configured in the top-level `SAN_UEFI/board.sancfg` plus your Device Tree (`device/<vendor>/<codename>/board.sancfg`) and automatically populated into the Setup UI **Main/About** pages and **SMBIOS** tables.
