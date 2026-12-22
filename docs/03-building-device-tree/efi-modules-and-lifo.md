@@ -63,6 +63,12 @@ If Driver **A**'s `ReadyToBoot` callback must run **before** Driver **B**'s `Rea
 - Place Driver **B** *before* Driver **A** in FV dispatch order using `load_before = ["DriverA"]` on Driver B (or `load_after = ["DriverB"]` on Driver A).
 - `san_cfg.py` runs an automatic topological sort over all `load_before` / `load_after` constraints and catches cyclic dependencies before compilation even starts.
 
+### 4. Critical `APRIORI DXE` Ordering (`GicHandoffDxe` BEFORE `TimerDxe`)
+
+> [!CAUTION]
+> **Any `apriori = true` GIC handoff / interrupt cleanup driver MUST execute AFTER `ArmGicDxe` / `CpuDxe` and strictly BEFORE `ArmPkg/Drivers/TimerDxe/TimerDxe.inf`!**
+> If a GIC handoff driver runs *after* `TimerDxe`, clearing `cntp_ctl_el0` and masking the physical timer PPI (`ICENABLER0` bit 30) kills the active UEFI system timer — causing `BdsDxe`, `gBS->Stall()`, and USB CDC to hang silently at the vendor boot logo. `san_codegen.py` automatically places board `apriori` handoff drivers immediately before `TimerDxe`.
+
 ---
 
 **Previous:** [← BootShim & Android `boot.img`](bootshim-and-bootimg.md) | **Next:** [4.1 ARM64 ACPI Fundamentals →](../04-acpi-and-drivers/acpi-fundamentals.md)
