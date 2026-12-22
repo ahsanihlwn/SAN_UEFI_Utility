@@ -9,11 +9,11 @@
 
 ## How `SAN_UEFI` Is Organized
 
-When you work with `SAN_UEFI`, everything is split cleanly into three layers (the SAN I firmware core itself is provided as a **binary core**, while your board Device Tree, ACPI Tree, and OS drivers are fully editable):
+`SAN_UEFI` splits board bring-up cleanly into three layers:
 
 | Layer | Where It Lives | Responsibility |
 |---|---|---|
-| **UEFI Firmware Core** *(Binary Core)* | `SAN_UEFI/core/` *(binary distribution)* | Prebuilt SAN I DXE/BDS core, Setup UI + Built-in UEFI Shell, SMBIOS, ACPI Loader, BootShim |
+| **UEFI Firmware Core** | `SAN_UEFI/core/` | SAN I DXE/BDS core, Setup UI + Built-in UEFI Shell, SMBIOS, ACPI Loader, BootShim |
 | **SoC & Board Device Tree** | `SAN_UEFI/socs/<soc>/` & `SAN_UEFI/device/<vendor>/<codename>/` | Your hardware contract: RAM map, GIC, Timer, Watchdog, Display/GOP, `boot.img` layout, EFI modules, and modular ACPI tables |
 | **OS Function Drivers** | Separate OS driver packages (built or sourced per controller) | Windows ARM64 `.inf`/`.sys` or Linux `.ko` drivers that take over hardware **after** `ExitBootServices()` |
 
