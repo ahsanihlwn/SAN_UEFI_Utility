@@ -61,6 +61,20 @@ flowchart LR
 
 ---
 
+## Real-World Reference Example: `SAN_Device_Itel_P13001L`
+
+Want to inspect a **complete, native-verified Device Tree & Device ACPI Tree** before writing your own? Browse or clone our official reference board repository for the **itel VistaTab 30 Pro** (`itel/p13001l`, MediaTek MT6789):
+
+- **Repository:** [github.com/ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L)
+- **Full `\_SB` ACPI Tree Diagram & Disjoint MMIO/IRQ Map:** [Acpi/ACPI_TREE.md](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/blob/main/Acpi/ACPI_TREE.md)
+- **Includes:** `board.sancfg`, `efi_modules.sancfg` (31 modules with LIFO ordering & `DXE_DEPEX_EXP`), `winpe_drivers.sancfg` (15 Windows ARM64 drivers), `MemoryMap/README.md`, and all 16 `iasl`-verified `.asl` tables.
+
+```bash
+git clone https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l
+```
+
+---
+
 ## Creating Your New Device Tree (30 Seconds)
 
 Copy the starter template to `device/<vendor>/<codename>/` (lowercase, no spaces):
