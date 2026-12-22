@@ -3,7 +3,7 @@
 **RennsProject SAN I** is an OS-independent **ARM64 UEFI firmware platform** built on **TianoCore EDK II**, enabling standard UEFI booting, ACPI hardware description, SMBIOS tables, and modern OS deployment on ARM64 Android tablets and smartphones.
 
 > [!IMPORTANT]
-> **Currently Supported Silicon:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (Helio / Dimensity families using Preloader + TF-A + LK). The Device Tree structure is common across MediaTek ARM64 devices (never tied to a single phone model), and other ARM64 SoC families are not supported yet.
+> **Currently Supported Silicon:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (devices using MediaTek Preloader + TF-A + LK). The Device Tree structure is common across MediaTek ARM64 devices (never tied to a single phone model), and other ARM64 SoC families are not supported yet.
 
 ---
 
@@ -27,6 +27,10 @@ Every `SAN_UEFI` build includes **SAN I Setup UI (`SANIUI2.EFI`)**, providing:
 - **Built-in UEFI Shell** (`120×37` dense mode and `80×25` standard fallback, mirrored to Serial/USB CDC console).
 - **Boot Manager** (`Boot####` discovery & launch), **Reboot to Fastboot**, and A/B **NVRAM Settings**.
 - **Main & About Pages** displaying `BIOS Vendor` (`RennsProject SAN I`), `Firmware` (`SAN I - <SOC>`), your `Board Name`, `Maintainer`, `CurrentEL`, and TianoCore / EDK II credits.
+
+| SAN I Setup UI v2 (Main Screen) | ESC Exit Confirmation Modal |
+|---|---|
+| ![SAN I Setup UI v2](/screenshots/san_ui_v2_main.png) | ![ESC Exit Modal](/screenshots/san_ui_v2_exit_modal.png) |
 
 ### 2. Clean Board Identity via `board.sancfg`
 Board metadata (`device_name`, `codename`, `manufacturer`, `soc`, and `maintainer`) is configured in the top-level `SAN_UEFI/board.sancfg` plus your Device Tree (`device/<vendor>/<codename>/board.sancfg`) and automatically populated into the Setup UI **Main/About** pages and **SMBIOS** tables.

@@ -245,7 +245,7 @@ export default defineConfig({
         text: '8. Officially Supported SoCs',
         collapsed: false,
         items: [
-          { text: 'MediaTek MT6789 (Helio G99)', link: '/08-supported-socs/mt6789' }
+          { text: 'MediaTek MT6789', link: '/08-supported-socs/mt6789' }
         ]
       }
     ],

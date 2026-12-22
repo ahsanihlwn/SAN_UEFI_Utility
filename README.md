@@ -9,11 +9,11 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
 
 > [!IMPORTANT]
-> **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (Helio / Dimensity families using Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
+> **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (devices using MediaTek Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
 
 | SoC Family | Support Status | Notes |
 |---|---|---|
-| **MediaTek ARM64 (Helio / Dimensity)** | **Currently Supported** | Common Device Tree (`SAN_UEFI`) + Preloader/LK BootShim + ACPI + OS Deployment |
+| **MediaTek ARM64 (`ARMv8-A`)** | **Currently Supported** | Common Device Tree (`SAN_UEFI`) + Preloader/LK BootShim + ACPI + OS Deployment |
 | **Qualcomm Snapdragon** | **Not Supported Yet** | Not implemented yet |
 | **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
 
@@ -70,7 +70,7 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 33. [Device Tree Release Checklist](docs/07-troubleshooting-and-reference/porting-checklist.md)
 
 ### Section 8 — Officially Supported SoCs
-34. [MediaTek MT6789 (Helio G99)](docs/08-supported-socs/mt6789.md) — Common ACPI source code: [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
+34. [MediaTek MT6789](docs/08-supported-socs/mt6789.md) — Common ACPI source code: [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
 
 ---
 

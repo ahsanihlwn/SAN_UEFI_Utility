@@ -76,7 +76,9 @@ my-arm64-drivers/
 
 ## Official Common SoC Windows Driver Source Code (MediaTek MT6789)
 
-If you are porting a **MediaTek MT6789 (Helio G99)** device — or want a real working ARM64 WDK/KMDF/WDDM reference for porting another MediaTek SoC — the official **`MT6789_Windows_Drivers`** repository provides the pure Windows 11 ARM64 driver source code matching [`MT6789_ACPI`](https://github.com/ahsanihlwn/MT6789_ACPI):
+If you are porting a **MediaTek MT6789** device — or want a real working ARM64 WDK/KMDF/WDDM reference for porting another MediaTek SoC — driver sources are split cleanly into two layers:
+- **Common SoC drivers:** [`MT6789_Windows_Drivers`](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) + [`mt6789-mali-winarm64`](https://github.com/ahsanihlwn/mt6789-mali-winarm64) (matching [`MT6789_ACPI`](https://github.com/ahsanihlwn/MT6789_ACPI))
+- **Board-specific peripheral drivers** (touch IC, pogo dock, charger/PMIC wiring, audio amps, camera sensors): kept directly inside each board's Device Tree repository under `Drivers/` — see [`SAN_Device_Itel_P13001L/Drivers`](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/tree/main/Drivers) for a complete working example:
 
 - **Common SoC Windows Drivers:** [github.com/ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) ([Download `.zip`](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip))
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (WDDM 2.9 / D3D10-11 / Vulkan 1.3):** [github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) ([Download `.zip`](https://github.com/ahsanihlwn/mt6789-mali-winarm64/archive/refs/heads/main.zip))

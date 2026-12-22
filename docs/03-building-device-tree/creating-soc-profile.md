@@ -4,7 +4,7 @@
 > **Currently Supported: MediaTek ARM64 (`ARMv8-A`) SoCs ONLY.**
 > If your MediaTek SoC already exists under `SAN_UEFI/socs/` (for example `socs/<soc_id>/soc.sancfg`), **do not duplicate it** — simply reference `soc = "<soc_id>"` in your `board.sancfg`.
 
-If you are introducing a **new MediaTek ARM64 SoC** (such as another Helio G-series or Dimensity `mt6xxx` chip), create `SAN_UEFI/socs/<soc_id>/soc.sancfg`.
+If you are introducing a **new MediaTek ARM64 SoC** (`mt6xxx`), create `SAN_UEFI/socs/<soc_id>/soc.sancfg`.
 
 ---
 

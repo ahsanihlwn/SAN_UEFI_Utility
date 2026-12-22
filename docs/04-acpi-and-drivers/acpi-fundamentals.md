@@ -58,7 +58,7 @@ What to check in the output:
 
 ## 5. Official Common SoC ACPI Source Code (MediaTek MT6789)
 
-You do **not** have to write common MediaTek SoC tables from scratch if you are porting a **MediaTek MT6789 (Helio G99)** device — and even if you are porting a different MediaTek SoC, the official **`MT6789_ACPI`** repository serves as the complete working reference layout:
+You do **not** have to write common MediaTek SoC tables from scratch if you are porting a **MediaTek MT6789** device — and even if you are porting a different MediaTek SoC, the official **`MT6789_ACPI`** repository serves as the complete working reference layout:
 
 - **Repository:** [github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) ([Download `.zip`](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip))
 - **Full SoC Module Breakdown:** [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md)

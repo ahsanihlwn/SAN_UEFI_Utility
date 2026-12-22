@@ -50,6 +50,8 @@ How **SAN I Setup UI (`SANIUI2.EFI`)** solves Landscape ergonomics cleanly on po
 
 ## Customizing the Boot Splash Logo (`SANILOGO` v1)
 
+![SAN I Boot Splash](/screenshots/san_splash.png)
+
 During startup, `SanISplashLib` loads the UEFI boot splash logo from the Firmware Volume RAW asset with GUID **`782E3744-E743-4EAB-9E2A-999D9DFA4D71`** (`SAN_UEFI/core/SanCorePkg/Resources/rennsproject_logo_a8.bin`), automatically rotates it into landscape on portrait panels, centers it cleanly (`<= 75%` logical width and `<= 33%` logical height), and renders a compact 2-digit hex stage code in the bottom-right corner.
 
 ### Binary Format (`SANILOGO` v1)

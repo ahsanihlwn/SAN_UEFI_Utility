@@ -29,7 +29,7 @@ hero:
 
 | SoC Family | Status | Boot Chain |
 |---|---|---|
-| **MediaTek ARM64** *(Helio / Dimensity, ARMv8-A)* | **Supported** | Preloader → TF-A → LK (Fastboot) + BROM |
+| **MediaTek ARM64** *(ARMv8-A)* | **Supported** | Preloader → TF-A → LK (Fastboot) + BROM |
 | **Qualcomm Snapdragon** | **Not Supported Yet** | Planned future expansion |
 | **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
 
@@ -37,7 +37,7 @@ hero:
 
 | SoC | Architecture | Reference Tested Device | Common Sources | Guide |
 |---|---|---|---|---|
-| **MediaTek MT6789** *(Helio G99)* | `ARMv8-A` (`6× A55 + 2× A76`) | itel VistaTab 30 Pro *(minor adjustments may be needed on other boards)* | [MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) · [MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) | [MT6789 Docs →](/08-supported-socs/mt6789) |
+| **MediaTek MT6789** | `ARMv8-A` (`6× A55 + 2× A76`) | itel VistaTab 30 Pro *(minor adjustments may be needed on other boards)* | [MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) · [MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) · [SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) | [MT6789 Docs →](/08-supported-socs/mt6789) |
 
 ## Official Companion Repositories
 
