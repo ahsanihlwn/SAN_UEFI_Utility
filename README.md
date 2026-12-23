@@ -48,27 +48,27 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 20. [UEFI Secure Boot & TPM 2.0 (`fTPM`)](docs/04-acpi-and-drivers/secure-boot-and-tpm2.md)
 
 ### Section 5 — Building, Auditing & First Boot
-20. [Build Environment Setup](docs/05-building-and-testing/build-environment-setup.md)
-21. [Compiling `SAN_UEFI`](docs/05-building-and-testing/compiling-san-uefi.md)
-22. [Offline Audits & QEMU AAVMF Testing](docs/05-building-and-testing/offline-audits-and-qemu.md)
-23. [First Boot on Hardware & Serial/USB Debugging](docs/05-building-and-testing/first-boot-and-serial-debug.md)
+21. [Build Environment Setup](docs/05-building-and-testing/build-environment-setup.md)
+22. [Compiling `SAN_UEFI`](docs/05-building-and-testing/compiling-san-uefi.md)
+23. [Offline Audits & QEMU AAVMF Testing](docs/05-building-and-testing/offline-audits-and-qemu.md)
+24. [First Boot on Hardware & Serial/USB Debugging](docs/05-building-and-testing/first-boot-and-serial-debug.md)
 
 ### Section 6 — Deploying Windows 11 ARM64 & Linux
-24. [Nested GPT Storage Layout (`userdata`)](docs/06-deploying-os/storage-layout-nested-gpt.md)
-25. [Deploy Path 1: High-Speed Virtual Disk / UMS](docs/06-deploying-os/deploy-virtual-disk-ums.md)
-26. [Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)](docs/06-deploying-os/deploy-fastboot-sparse.md)
-27. [Windows 11 ARM64 Test Mode & Offline Certificate Trust](docs/06-deploying-os/test-mode-and-driver-signing.md)
-28. [Booting Linux ARM64 & Other Operating Systems](docs/06-deploying-os/booting-linux-and-other-os.md)
+25. [Nested GPT Storage Layout (`userdata`)](docs/06-deploying-os/storage-layout-nested-gpt.md)
+26. [Deploy Path 1: High-Speed Virtual Disk / UMS](docs/06-deploying-os/deploy-virtual-disk-ums.md)
+27. [Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)](docs/06-deploying-os/deploy-fastboot-sparse.md)
+28. [Windows 11 ARM64 Test Mode & Offline Certificate Trust](docs/06-deploying-os/test-mode-and-driver-signing.md)
+29. [Booting Linux ARM64 & Other Operating Systems](docs/06-deploying-os/booting-linux-and-other-os.md)
 
 ### Section 7 — Troubleshooting & Reference
-29. [Troubleshooting Boot & Firmware](docs/07-troubleshooting-and-reference/troubleshooting-boot.md)
-30. [Troubleshooting Storage & USB](docs/07-troubleshooting-and-reference/troubleshooting-storage-usb.md)
-31. [Troubleshooting Windows ARM64 BSODs](docs/07-troubleshooting-and-reference/troubleshooting-windows-bsod.md)
-32. [Glossary](docs/07-troubleshooting-and-reference/glossary.md)
-33. [Device Tree Release Checklist](docs/07-troubleshooting-and-reference/porting-checklist.md)
+30. [Troubleshooting Boot & Firmware](docs/07-troubleshooting-and-reference/troubleshooting-boot.md)
+31. [Troubleshooting Storage & USB](docs/07-troubleshooting-and-reference/troubleshooting-storage-usb.md)
+32. [Troubleshooting Windows ARM64 BSODs](docs/07-troubleshooting-and-reference/troubleshooting-windows-bsod.md)
+33. [Glossary](docs/07-troubleshooting-and-reference/glossary.md)
+34. [Device Tree Release Checklist](docs/07-troubleshooting-and-reference/porting-checklist.md)
 
 ### Section 8 — Officially Supported SoCs
-34. [MediaTek MT6789](docs/08-supported-socs/mt6789.md) — Common ACPI source code: [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
+35. [MediaTek MT6789](docs/08-supported-socs/mt6789.md) — Common ACPI source code: [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
 
 ---
 

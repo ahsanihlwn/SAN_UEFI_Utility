@@ -1,43 +1,35 @@
 # Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)
 
-What if your unlocked MediaTek device has **only stock LK Fastboot** — no Recovery UMS and no writable UFS driver in UEFI yet?
+What if your unlocked MediaTek ARM64 device has **only stock LK Fastboot** — no Recovery UMS and no writable UFS driver in UEFI yet?
 
-You can deploy Windows 11 ARM64 **offline into a compact local virtual disk on your PC**, convert it into an **Android Sparse Image (`.simg`)**, and flash it directly to `userdata` via **MediaTek LK Fastboot** at full USB High-Speed DMA (~25–35 MB/s)!
+You can package an **official unmodified Microsoft Windows 11 ARM64 ISO** together with your board drivers and Target-Only Test Mode into a single **Android Sparse Image (`.simg`)**, and flash it directly to `userdata` via **MediaTek LK Fastboot** at full USB High-Speed DMA (~25–35 MB/s).
 
-```mermaid
-flowchart TD
-    A["1. Create Dynamic VHDX Offline (28 GiB virtual, 4 MiB on disk)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) via built-in virtdisk.dll"] --> B["2. Deploy Windows Locally on PC (~2–3 min)<br/>Mount VHDX -> diskpart Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
-    B --> C["3. Convert VHDX BAT -> Android Sparse (.simg)<br/>0xED26FF3A skips zeros &amp; relocates Backup GPT to exact userdata end"]
-    C --> D["4. High-Speed Fastboot Flash (~4–6 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
-    D --> E["5. First Boot into Windows 11 ARM64<br/>All drivers ready at OOBE + automatic C: extend to 100% of userdata"]
-```
-
----
-
-## Why Stage a Compact 28 GiB Dynamic VHDX + First-Boot Auto-Extend?
-
-| Design Choice | Reason |
-|---|---|
-| **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` (via Windows built-in `virtdisk.dll` `CreateVirtualDisk` Version 2 — zero Hyper-V feature needed!) so the Nested GPT lands at byte offset `4096`. |
-| **Dynamic 28 GiB Staging Size (`4 MiB` initial)** | Modern Windows 11 ARM64 ISOs (Build 26100/26300+, 7–8 GiB `install.wim`) expand to ~18–22 GiB on NTFS plus drivers. Using a **Dynamic VHDX** avoids multi-minute 28 GiB NTFS zero-fills on HDDs during `convert gpt` / Backup GPT writes, while `SetupComplete.cmd` expands `C:` to fill 100% of `userdata` on first boot. |
-| **BAT-Aware Android Sparse + Automatic Backup GPT Sizing** | `SAN_I_Tools` walks the VHDX Block Allocation Table (BAT) directly — emitting `CHUNK_TYPE_FILL(0)` for zero blocks inside allocated files (guaranteeing bit-exact PE/NTFS/Registry integrity) while skipping unallocated free space with `CHUNK_TYPE_DONT_CARE` — and automatically relocates the Nested Backup GPT to match the device's physical `userdata` size when flashing via Fastboot. |
-| **All-In-One Offline Driver Injection (Exact `.inf`)** | Every driver declared in `winpe_drivers.sancfg` (storage, touch, battery, USB, Wi-Fi, Bluetooth, GPU, audio, camera, modem) is injected offline via its exact `.inf` path alongside target-only Test Mode certs (`Root` + `TrustedPublisher`) and `HVCI = 0`, so hardware is ready immediately on first boot. |
+> [!TIP]
+> **Recommended OS Baseline:** Use an official unmodified **Windows 11 `24H2` (Build `26100`) ARM64** ISO (such as Windows 11 IoT Enterprise LTSC `26100` or Windows 11 Pro `26100`). Point `--work-dir` to a healthy **SSD** for fast image staging.
 
 ---
 
 ## Recommended Path A: Compact Virtual Bootable Installer (`deploy-installer`, Only ~5–9 GiB!)
 
-If you want the **smallest PC footprint** (~5–9 GiB total, **no 28 GiB VHDX unpack** on your PC) using **a single official unmodified Microsoft Windows 11 ARM64 ISO**, use `san_tools.py deploy-installer`:
+For the **smallest PC disk footprint** (~5–9 GiB total, **no 28 GiB VHDX unpack** on your PC) and a single hands-free flash using one official unmodified Windows 11 ARM64 ISO, use `san_tools.py deploy-installer`:
 
 ```mermaid
 flowchart TD
     A["1. Patch boot.wim &amp; WinPE BCD (~650 MiB)<br/>Injects boot-critical UFS/storage/touch drivers + automated 8-stage wrapper"] --> B["2. Stream Virtual Installer .simg (~5–8.5 GiB)<br/>Nested 4Kn/512B GPT: SAN_ESP (FAT32) + SAN_INSTALL (exFAT)<br/>Streams official install.wim directly from ISO — ZERO Windows binary edits!"]
-    B --> C["3. Guarded fastboot flash userdata (~2.5–4 min)<br/>Leaves the rest of userdata unallocated for Windows C:"]
+    B --> C["3. Guarded fastboot flash userdata (~2.5–4 min)<br/>Relocates Backup GPT to exact userdata end; leaves rest unallocated for C:"]
     C --> D["4. Hands-Free On-Device WinPE [1/8]..[8/8]<br/>diskpart MSR + NTFS -> dism /Apply-Image -> dism /Add-Driver<br/>-> copy firmware -> offline certs + HVCI=0 -> bcdboot + testsigning on"]
-    D --> E["5. Automatic Reboot into Windows 11 ARM64 OOBE<br/>SetupComplete.cmd registers startup tasks (e.g. Modem FSD) cleanly via PowerShell"]
+    D --> E["5. Automatic Reboot into Windows 11 ARM64 OOBE<br/>SetupComplete.cmd trusts certs &amp; registers startup tasks via PowerShell"]
 ```
 
-Run from **Administrator PowerShell** with your device in **LK Fastboot**:
+### Step 1: Dry-Run & Verify Drivers / Plan
+```powershell
+cd SAN_I_Tools
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+    deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --dry-run
+```
+
+### Step 2: Build `.simg` & Flash via LK Fastboot (Administrator PowerShell)
+Reboot your device into **LK Fastboot**, connect USB, and run:
 
 ```powershell
 cd SAN_I_Tools
@@ -46,13 +38,27 @@ cd SAN_I_Tools
 ```
 
 > [!TIP]
-> Because `deploy-installer` streams the official `install.wim` directly from your ISO into a single `.simg` file and executes Microsoft's standard WinPE deployment pipeline (`diskpart` + `dism /Apply-Image` + `dism /Add-Driver /ScratchDir:W:\Windows\Temp` + `bcdboot` + `bcdedit testsigning on`) hands-free on the device, it works cleanly even with stripped LTSC WinPE images (no GUI touch dependency in WinPE) and avoids premature reboots before driver/Test Mode handoff!
+> Because `deploy-installer` streams the official `install.wim` directly from your ISO into a single `.simg` file (emitting `CHUNK_TYPE_FILL(0)` for zero blocks inside allocated files and `CHUNK_TYPE_DONT_CARE` only for unallocated space) and executes Microsoft's standard WinPE deployment pipeline (`diskpart` + `dism /Apply-Image` + `dism /Add-Driver /ScratchDir:W:\Windows\Temp` + `bcdboot` + `bcdedit testsigning on`) hands-free on the device, it works cleanly even with stripped LTSC WinPE images and avoids premature reboots before driver/Test Mode handoff!
 
 ---
 
-## Recommended Path B: Full Pre-Installed Image (`deploy-fastboot`, Skips Setup GUI)
+## Alternative Path B: Full Pre-Installed Offline VHDX (`deploy-fastboot`, Skips On-Device WinPE)
 
-[ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) also includes a full offline DISM deployment path (`deploy-fastboot`) using Windows' built-in **`virtdisk.dll` `CreateVirtualDisk`** (works on Windows Home/Pro without Hyper-V) for native **`4096 B` (`4Kn`) / `512 B` Dynamic VHDX** creation, atomic `diskpart` Nested GPT formatting, and a **BAT-aware Android Sparse (`.simg`) encoder + verifier**:
+If you prefer to apply `install.wim` completely offline on your PC (requires ~35–40 GiB free space on an SSD), [`SAN_I_Tools`](https://github.com/ahsanihlwn/SAN_I_Tools) also provides `deploy-fastboot`. It uses Windows' built-in **`virtdisk.dll` `CreateVirtualDisk`** (works on Windows Home/Pro without Hyper-V) to create a native **`4096 B` (`4Kn`) / `512 B` Dynamic 28 GiB VHDX**, formats the Nested GPT, injects all drivers & Target-Only Test Mode, and streams a BAT-aware `.simg` with automatic first-boot `C:` extend:
+
+```mermaid
+flowchart TD
+    A["1. Create Dynamic VHDX Offline (28 GiB virtual, 4 MiB on disk)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) via built-in virtdisk.dll"] --> B["2. Deploy Windows Locally on PC (~2–3 min)<br/>Mount VHDX -> diskpart Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
+    B --> C["3. Convert VHDX BAT -> Android Sparse (.simg)<br/>0xED26FF3A emits CHUNK_TYPE_FILL(0) &amp; relocates Backup GPT to userdata end"]
+    C --> D["4. High-Speed Fastboot Flash (~4–6 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
+    D --> E["5. First Boot into Windows 11 ARM64<br/>All drivers ready at OOBE + automatic C: extend to 100% of userdata"]
+```
+
+| Design Choice | Reason |
+|---|---|
+| **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` so the Nested GPT lands at byte offset `4096`. |
+| **BAT-Aware Sparse (`CHUNK_TYPE_FILL(0)`) + Relocated Backup GPT** | `SAN_I_Tools` emits `CHUNK_TYPE_FILL(0)` for zero blocks inside allocated files (guaranteeing bit-exact PE/NTFS/Registry integrity) while skipping unallocated free space with `CHUNK_TYPE_DONT_CARE`, and relocates the Nested Backup GPT to match physical `userdata` size. |
+| **All-In-One Offline Driver & Firmware Injection** | Every `[[driver]]` and `[[firmware_file]]` declared in `winpe_drivers.sancfg` is staged alongside target-only Test Mode certs (`Root` + `TrustedPublisher`) and `HVCI = 0`. |
 
 ### Step 1: Dry-Run & Verify Drivers / Plan
 ```powershell
@@ -62,7 +68,7 @@ cd SAN_I_Tools
 ```
 
 ### Step 2: Build Offline Image, Convert to `.simg` & Flash via Fastboot
-Reboot your device into **LK Fastboot**, connect USB, and run (point `--work-dir` to a **healthy SSD** with at least **35–40 GiB free** for maximum speed):
+Reboot your device into **LK Fastboot**, connect USB, and run from **Administrator PowerShell**:
 
 ```powershell
 # Builds 28 GiB Dynamic 4Kn/512B VHDX -> diskpart Nested GPT -> DISM Apply + Drivers

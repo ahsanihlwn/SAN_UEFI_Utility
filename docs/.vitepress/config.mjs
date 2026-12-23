@@ -260,7 +260,7 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'RennsProject SAN I Documentation — Built on TianoCore EDK II principles. Currently supports MediaTek ARM64 SoCs.',
+      message: 'RennsProject SAN I Documentation — Built on TianoCore EDK II principles. Focused on MediaTek ARM64 SoCs.',
       copyright: 'RennsProject SAN I'
     }
   }

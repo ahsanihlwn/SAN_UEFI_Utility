@@ -36,7 +36,7 @@ For each driver package directory containing `<Driver>.inf` and `<Driver>.sys`:
 signtool.exe sign /fd SHA256 /f "C:\local-certs\san_test.pfx" /p "ChangeMeLocalOnly" ".\build\<Controller>\<Driver>.sys"
 
 # 2. Generate the ARM64 catalog (.cat) matching CatalogFile= in your .inf
-inf2cat.exe /driver:".\build\<Controller>" /os:10_VB_ARM64
+inf2cat.exe /driver:".\build\<Controller>" /os:10_GE_ARM64
 
 # 3. Sign the generated .cat catalog
 signtool.exe sign /fd SHA256 /f "C:\local-certs\san_test.pfx" /p "ChangeMeLocalOnly" ".\build\<Controller>\<Driver>.cat"
@@ -91,7 +91,22 @@ source       = "SoC/Windows/build/GPU_WDDM"
 inf          = "GpuWddm.inf"
 exclude_dirs = ["Tools", "SDK"]   # Skip optional user-space folders during DISM /Add-Driver
 description  = "Full 3D/Media WDDM graphics driver."
+# --- RUNTIME FIRMWARE BLOBS & COMPANION STARTUP SERVICES (OPTIONAL) ---
+[[firmware_file]]
+name        = "WiFi_Runtime_Firmware"
+source      = "SoC/Windows/build/WiFi_Controller/WifiFw.bin"
+target_rel  = "Windows/System32/drivers/WifiFw.bin"
+description = "Runtime firmware image loaded by the Wi-Fi kernel driver."
+
+[[firmware_file]]
+name         = "Modem_FSD_Helper"
+source       = "SoC/Windows/build/Modem_Controller/mtkfsd.exe"
+target_rel   = "Windows/SAN_I/Tools/mtkfsd.exe"
+startup_task = "SAN-I Modem FSD"
+description  = "Background user-mode daemon registered as an AtStartup SYSTEM task via PowerShell."
 ```
+
+`SAN_I_Tools` automatically copies every declared `[[firmware_file]]` into `C:\<target_rel>` and, when `startup_task` is set, generates a native PowerShell `Register-ScheduledTask` entry in `SetupComplete.cmd` so the companion service starts reliably on every cold boot and reboot.
 
 If you are porting **Linux ARM64 only** (or bringing up UEFI Shell before writing Windows drivers), leave `[[driver]]` empty — `SAN_UEFI` builds cleanly with zero Windows drivers declared!
 
