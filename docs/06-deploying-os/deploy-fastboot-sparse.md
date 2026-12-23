@@ -7,9 +7,9 @@ You can deploy Windows 11 ARM64 **offline into a compact local virtual disk on y
 ```mermaid
 flowchart TD
     A["1. Create Dynamic VHDX Offline (28 GiB virtual, 4 MiB on disk)<br/>Exact 4096 B (UFS 4Kn) or 512 B (eMMC) via built-in virtdisk.dll"] --> B["2. Deploy Windows Locally on PC (~2–3 min)<br/>Mount VHDX -> diskpart Nested GPT -> DISM /Apply-Image<br/>-> Inject Drivers -> Target-Only Test Mode -> SetupComplete.cmd"]
-    B --> C["3. Convert VHDX BAT -> Android Sparse (.simg)<br/>0xED26FF3A format skips unallocated &amp; zero blocks (~9–12 GiB wire)"]
+    B --> C["3. Convert VHDX BAT -> Android Sparse (.simg)<br/>0xED26FF3A skips zeros &amp; relocates Backup GPT to exact userdata end"]
     C --> D["4. High-Speed Fastboot Flash (~4–6 min)<br/>fastboot flash userdata + fastboot flash boot_a"]
-    D --> E["5. First Boot into Windows 11 ARM64<br/>SetupComplete.cmd auto-extends C: to fill 100% of userdata"]
+    D --> E["5. First Boot into Windows 11 ARM64<br/>All drivers ready at OOBE + automatic C: extend to 100% of userdata"]
 ```
 
 ---
@@ -20,7 +20,8 @@ flowchart TD
 |---|---|
 | **Exact `4096 B` (`4Kn`) logical sectors for UFS** | Windows `diskpart create vdisk` defaults to 512-byte logical sectors. For UFS devices, the VHDX **must** be created with `LogicalSectorSize = 4096` (via Windows built-in `virtdisk.dll` `CreateVirtualDisk` Version 2 — zero Hyper-V feature needed!) so the Nested GPT lands at byte offset `4096`. |
 | **Dynamic 28 GiB Staging Size (`4 MiB` initial)** | Modern Windows 11 ARM64 ISOs (Build 26100/26300+, 7–8 GiB `install.wim`) expand to ~18–22 GiB on NTFS plus drivers. Using a **Dynamic VHDX** avoids multi-minute 28 GiB NTFS zero-fills on HDDs during `convert gpt` / Backup GPT writes, while `SetupComplete.cmd` expands `C:` to fill 100% of `userdata` on first boot. |
-| **BAT-Aware Android Sparse (`0xED26FF3A`)** | `SAN_I_Tools` walks the VHDX Block Allocation Table (BAT) directly — unallocated and zero 4 KiB blocks become instant 12-byte `CHUNK_TYPE_DONT_CARE` records without reading empty disk space! |
+| **BAT-Aware Android Sparse + Automatic Backup GPT Sizing** | `SAN_I_Tools` walks the VHDX Block Allocation Table (BAT) directly — emitting `CHUNK_TYPE_FILL(0)` for zero blocks inside allocated files (guaranteeing bit-exact PE/NTFS/Registry integrity) while skipping unallocated free space with `CHUNK_TYPE_DONT_CARE` — and automatically relocates the Nested Backup GPT to match the device's physical `userdata` size when flashing via Fastboot. |
+| **All-In-One Offline Driver Injection (Exact `.inf`)** | Every driver declared in `winpe_drivers.sancfg` (storage, touch, battery, USB, Wi-Fi, Bluetooth, GPU, audio, camera, modem) is injected offline via its exact `.inf` path alongside target-only Test Mode certs (`Root` + `TrustedPublisher`) and `HVCI = 0`, so hardware is ready immediately on first boot. |
 
 ---
 

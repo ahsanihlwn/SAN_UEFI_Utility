@@ -37,15 +37,18 @@ python3 SAN_UEFI/agent/san_agent.py flash-boot --slot a SAN_UEFI/out/<codename>/
 
 When SAN I boots on screen, verify these items in order:
 
-1. **Splash & UI Orientation:** Does the white RennsProject splash appear cleanly, followed by SAN I Setup UI without diagonal tearing or swapped colors?
-2. **Watchdog Stability:** Leave the device sitting idle in Setup UI for **at least 60 seconds**. If it spontaneously reboots after ~15–30 seconds, your hardware Watchdog (`wdt_base`) is still running!
-3. **`MAIN` & `ABOUT` Pages:**
+1. **Display & UI Orientation:** Does **SAN I Setup UI** appear cleanly in landscape without diagonal tearing, swapped colors, or stray diagnostic overlays?
+2. **Entering Setup Without a Keyboard (Volume Down + Touch):**
+   - Press/hold **Volume Down** during SAN I startup (or press **Delete** on a connected keyboard) to open **SAN I Setup UI** cleanly without needing a keyboard dock.
+   - If your board provides `EFI_ABSOLUTE_POINTER_PROTOCOL` (touchscreen driver in `efi_modules.sancfg`), you can **tap tabs, rows, right-rail shortcuts (`F2 UEFI Shell`, `F10 Save`, `Esc Exit`), and the Exit modal** directly on screen (landscape coordinate rotation is handled automatically).
+3. **Watchdog Stability:** Leave the device sitting idle in Setup UI for **at least 60 seconds**. If it spontaneously reboots after ~15–30 seconds, your hardware Watchdog (`wdt_base`) is still running!
+4. **`MAIN` & `ABOUT` Pages:**
    - Confirm **`BIOS Vendor: RennsProject SAN I`**.
    - Confirm your **`Board Name`** and **`Maintainer`** from `board.sancfg`.
    - Note **`CurrentEL`** (`EL2` vs `EL1`)!
-4. **Built-in UEFI Shell (`F2` or `BOOT -> Launch Built-in UEFI Shell`):**
+5. **Built-in UEFI Shell (`F2` or `BOOT -> Launch Built-in UEFI Shell`):**
    - Run `ver`, `memmap`, `map -r`, and `smbiosview -t 0` / `smbiosview -t 1` to confirm memory map, partitions, and SMBIOS identity.
-5. **Clean Fastboot Round-Trip:**
+6. **Clean Fastboot Round-Trip:**
    - Select **`BOOT -> Reboot to Fastboot`** (or run `fastboot` in Shell) and verify the device returns cleanly to MediaTek LK Fastboot!
 
 ---

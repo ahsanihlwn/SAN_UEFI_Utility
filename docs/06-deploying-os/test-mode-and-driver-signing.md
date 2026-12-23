@@ -12,7 +12,7 @@ Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEV
 |---|---|---|
 | **1. UEFI Secure Boot = OFF** | Windows ignores `testsigning on` whenever UEFI Secure Boot is enabled | Keep Secure Boot **Disabled** in SAN I Setup UI (`SECURITY` tab) |
 | **2. Target ESP BCD `testsigning on`** | Allows `winload.efi` to load test-signed **boot-critical `.sys`** drivers (like UFS/eMMC storage) *before* the Windows Registry even mounts | Explicitly pass **`/store S:\EFI\Microsoft\Boot\BCD`** to `bcdedit` — **never** run bare `bcdedit` without `/store`! |
-| **3. Target Offline `Root` + `TrustedPublisher` Certs** | Required by Windows Code Integrity (`ci.dll`) and PnP during Specialize / OOBE to trust self-signed `.cat`/`.sys` packages | Load `W:\Windows\System32\config\SOFTWARE` offline and inject your **public `.cer`** into `ROOT` & `TrustedPublisher` (zero host PC cert pollution!) |
+| **3. Target Offline `Root` + `TrustedPublisher` Certs** | Required by Windows Code Integrity (`ci.dll`) and PnP during Specialize / OOBE to trust test-signed `.cat`/`.sys` packages | Inject public `.cer` files into the target offline `SOFTWARE` hive (`ROOT` & `TrustedPublisher`) and re-verify via `certutil` in `SetupComplete.cmd` / `RunOnce` (zero host PC cert pollution!) |
 | **4. Target Offline `HVCI = 0`** | Windows 11 24H2 (Build 26100+) turns Memory Integrity (HVCI) on automatically, which blocks test-signed kernel drivers with Code 39 / BSOD | Load `W:\Windows\System32\config\SYSTEM` offline and set `HypervisorEnforcedCodeIntegrity\Enabled = 0` |
 
 ---
@@ -61,8 +61,8 @@ try {
 }
 ```
 
-### 3. Inject Public `.cer` Into Target Offline `SOFTWARE` Hive (`Root` + `TrustedPublisher`)
-Copy your public `.cer` (never `.pfx`!) into `W:\Windows\SAN_I\Certs\` and register it directly into the loaded offline `SOFTWARE` hive via Win32 `CertOpenStore(CERT_STORE_PROV_REG)` so Microsoft CryptoAPI writes the exact binary certificate store blob — without modifying your host PC's certificates:
+### 3. Register Public `.cer` Into Target `Root` & `TrustedPublisher`
+Copy your public `.cer` (never `.pfx`!) into `W:\Windows\SAN_I\Certs\`. `SAN_I_Tools` injects it directly into the target offline `SOFTWARE` hive (`ROOT` + `TrustedPublisher`) and also writes a `SetupComplete.cmd` + `RunOnce` verification hook so Windows trusts all board drivers immediately at OOBE without modifying your host PC's certificate store.
 
 ```powershell
 # Verify all .sys and .cat files in your driver folder are signed (0 unsigned!)
