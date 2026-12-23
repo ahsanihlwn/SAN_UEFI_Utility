@@ -6,7 +6,7 @@ Before touching a bootloader or writing your first `.sancfg` file, make sure eve
 > **Never experiment on an irreplaceable daily-driver device without full verified backups and a tested hardware recovery path (Fastboot + MediaTek BROM/Preloader)!**
 
 > [!IMPORTANT]
-> **Current Support Scope:** Only **MediaTek ARM64 (`ARMv8-A`)** devices are supported right now. Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
+> **Platform Focus:** RennsProject SAN I is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** devices using MediaTek Preloader → TF-A → LK.
 
 ---
 
@@ -44,7 +44,7 @@ git clone https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git
 | **Bootloader** | **Unlocked Bootloader** (`fastboot flashing unlock` / OEM unlock) | Required to boot or flash a custom `boot.img` |
 | **RAM** | **4 GiB** min (Linux / WinPE), **6–8 GiB+** recommended for Windows 11 ARM64 | Windows 11 ARM64 runs comfortably at 6–8 GiB+ |
 | **Internal Storage** | **64 GiB** min (128–256 GiB recommended) | Either **UFS** (`4096 B` logical sectors) or **eMMC** (`512 B` logical sectors) |
-| **SoC Platform** | **MediaTek ARM64 (`ARMv8-A`)** | Currently MediaTek ARM64 only; Qualcomm/Exynos are not supported yet |
+| **SoC Platform** | **MediaTek ARM64 (`ARMv8-A`)** | Dedicated to MediaTek ARM64 devices (Preloader → TF-A → LK) |
 | **Unbrick Path** | Working **LK Fastboot** + MediaTek **BROM / Preloader** recovery (`mtkclient` / SP Flash Tool) | Your lifeline if a test `boot.img` fails to initialize display or keys |
 | **USB Cable** | Reliable **data-rated USB cable** connected to a motherboard USB port | Cheap charge-only cables or unpowered hubs cause dropouts during Fastboot/UMS |
 

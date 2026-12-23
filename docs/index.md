@@ -21,17 +21,15 @@ hero:
       link: /03-building-device-tree/device-tree-anatomy
 ---
 
-## Platform Support Status
+## Platform Focus
 
 > [!IMPORTANT]
-> **Currently Supported: MediaTek ARM64 (`ARMv8-A`) SoCs ONLY.**
-> The Device Tree format and deployment tools are designed to work across MediaTek ARM64 boards rather than a single device model. Other ARM64 SoC families are not supported yet.
+> **MediaTek ARM64 (`ARMv8-A`) Project.**
+> RennsProject SAN I is focused exclusively on **MediaTek ARM64 (`ARMv8-A`)** devices (Preloader → TF-A → LK). The Device Tree format and deployment tools are designed to be reusable across MediaTek ARM64 boards rather than tied to a single model.
 
-| SoC Family | Status | Boot Chain |
+| Target Platform | Status | Boot Chain |
 |---|---|---|
 | **MediaTek ARM64** *(ARMv8-A)* | **Supported** | Preloader → TF-A → LK (Fastboot) + BROM |
-| **Qualcomm Snapdragon** | **Not Supported Yet** | Planned future expansion |
-| **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
 
 ## Officially Supported SoCs
 

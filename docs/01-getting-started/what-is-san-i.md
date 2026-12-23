@@ -3,7 +3,7 @@
 **RennsProject SAN I** is an OS-independent **ARM64 UEFI firmware platform** built on **TianoCore EDK II**, enabling standard UEFI booting, ACPI hardware description, SMBIOS tables, and modern OS deployment on ARM64 Android tablets and smartphones.
 
 > [!IMPORTANT]
-> **Currently Supported Silicon:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (devices using MediaTek Preloader + TF-A + LK). The Device Tree structure is common across MediaTek ARM64 devices (never tied to a single phone model), and other ARM64 SoC families are not supported yet.
+> **Platform Focus:** RennsProject SAN I is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** SoCs (devices using MediaTek Preloader → TF-A → LK). The Device Tree structure is shared across MediaTek ARM64 boards rather than tied to a single phone or tablet model.
 
 ---
 

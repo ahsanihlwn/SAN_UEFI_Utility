@@ -54,13 +54,11 @@ soc_dsc                = "Silicon/MediaTek/<SOC>Pkg/<SOC>.dsc"
 
 ---
 
-## Platform Support Roadmap
+## Platform Focus
 
-| SoC Family | Status | Notes |
+| Target Platform | Status | Notes |
 |---|---|---|
-| **MediaTek ARM64 (`ARMv8-A`)** | **Supported** | Active focus of RennsProject SAN I (`BootShim`, `PrePi`, `Silicon/MediaTek`, ACPI) |
-| **Qualcomm Snapdragon** | **Not Supported Yet** | Architecture stays modular for future expansion, but ABL/QCOM SoC support is not implemented |
-| **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
+| **MediaTek ARM64 (`ARMv8-A`)** | **Supported** | Exclusive focus of RennsProject SAN I (`BootShim`, `PrePi`, `Silicon/MediaTek`, ACPI & OS deployment) |
 
 > [!WARNING]
 > **Never blindly copy `gic_distributor_base`, `gic_redistributor_base`, or `wdt_base` from one MediaTek SoC to another!** Always verify every base address against your exact target's `stock_runtime.dts`.

@@ -9,13 +9,11 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
 
 > [!IMPORTANT]
-> **Platform Support Notice:** RennsProject SAN I currently supports **MediaTek ARM64 (`ARMv8-A`) SoCs ONLY** (devices using MediaTek Preloader + TF-A + LK). The Device Tree format is common across MediaTek ARM64 boards (never locked to a single device model). Qualcomm Snapdragon, Samsung Exynos, and other ARM64 SoCs are **not supported yet**.
+> **Platform Focus:** RennsProject SAN I is focused exclusively on **MediaTek ARM64 (`ARMv8-A`)** SoCs (devices using MediaTek Preloader → TF-A → LK). The Device Tree format and deployment tools are designed to work across MediaTek ARM64 boards rather than a single device model.
 
-| SoC Family | Support Status | Notes |
+| Target Platform | Status | Boot Chain & Scope |
 |---|---|---|
-| **MediaTek ARM64 (`ARMv8-A`)** | **Currently Supported** | Common Device Tree (`SAN_UEFI`) + Preloader/LK BootShim + ACPI + OS Deployment |
-| **Qualcomm Snapdragon** | **Not Supported Yet** | Not implemented yet |
-| **Samsung Exynos / UNISOC / Others** | **Not Supported Yet** | Not implemented yet |
+| **MediaTek ARM64 (`ARMv8-A`)** | **Supported** | Preloader → TF-A → LK (Fastboot) + BROM · Common `SAN_UEFI` Device Tree, ACPI & OS Deployment |
 
 ---
 
