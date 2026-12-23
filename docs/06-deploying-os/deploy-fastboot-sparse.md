@@ -25,16 +25,16 @@ flowchart TD
 
 ---
 
-## Recommended Path A: Compact Virtual Installer Flashdisk (`deploy-installer`, Only ~5–9 GiB!)
+## Recommended Path A: Compact Virtual Bootable Installer (`deploy-installer`, Only ~5–9 GiB!)
 
-If you want the **smallest PC footprint** (~5–9 GiB total, **no 28 GiB VHDX unpack** on your PC) and the **real Windows 11 ARM64 Setup GUI** directly on your tablet/phone, use `san_tools.py deploy-installer`:
+If you want the **smallest PC footprint** (~5–9 GiB total, **no 28 GiB VHDX unpack** on your PC) using **a single official unmodified Microsoft Windows 11 ARM64 ISO**, use `san_tools.py deploy-installer`:
 
 ```mermaid
 flowchart TD
-    A["1. Patch boot.wim &amp; WinPE BCD (~650 MiB)<br/>Injects all board drivers + public test .cer + post-Setup wrapper"] --> B["2. Stream Virtual Installer .simg (~5–8.5 GiB)<br/>Nested 4Kn/512B GPT: SAN_ESP (FAT32) + SAN_INSTALLER (exFAT)<br/>Streams install.wim directly from read-only ISO — ZERO double copy!"]
-    B --> C["3. Guarded fastboot flash userdata (~3–4 min)<br/>Leaves the rest of userdata (~218 GiB) unallocated"]
-    C --> D["4. Official Windows 11 Setup on Device<br/>Select Unallocated Space -> Setup installs locally on UFS"]
-    D --> E["5. Automatic Post-Setup Test Mode Handoff<br/>Wrapper injects all drivers + certs + HVCI=0 + BCD testsigning=on -> Reboots to OOBE"]
+    A["1. Patch boot.wim &amp; WinPE BCD (~650 MiB)<br/>Injects boot-critical UFS/storage/touch drivers + automated 8-stage wrapper"] --> B["2. Stream Virtual Installer .simg (~5–8.5 GiB)<br/>Nested 4Kn/512B GPT: SAN_ESP (FAT32) + SAN_INSTALL (exFAT)<br/>Streams official install.wim directly from ISO — ZERO Windows binary edits!"]
+    B --> C["3. Guarded fastboot flash userdata (~2.5–4 min)<br/>Leaves the rest of userdata unallocated for Windows C:"]
+    C --> D["4. Hands-Free On-Device WinPE [1/8]..[8/8]<br/>diskpart MSR + NTFS -> dism /Apply-Image -> dism /Add-Driver<br/>-> copy firmware -> offline certs + HVCI=0 -> bcdboot + testsigning on"]
+    D --> E["5. Automatic Reboot into Windows 11 ARM64 OOBE<br/>SetupComplete.cmd registers startup tasks (e.g. Modem FSD) cleanly via PowerShell"]
 ```
 
 Run from **Administrator PowerShell** with your device in **LK Fastboot**:
@@ -42,11 +42,11 @@ Run from **Administrator PowerShell** with your device in **LK Fastboot**:
 ```powershell
 cd SAN_I_Tools
 .\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
-    deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir C:\SAN_I_Work --flash --flash-boot
+    deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 1 --flash --flash-boot
 ```
 
 > [!TIP]
-> Because `deploy-installer` streams `install.wim` directly from the read-only ISO into a single `.simg` file (without expanding Windows on your PC), it only needs **~10 GiB** free for a full retail ISO (or **~6 GiB** for an LTSC ISO) and automatically hands off all board drivers + Target-Only Test Mode right after Setup Phase 1 before rebooting into Phase 2!
+> Because `deploy-installer` streams the official `install.wim` directly from your ISO into a single `.simg` file and executes Microsoft's standard WinPE deployment pipeline (`diskpart` + `dism /Apply-Image` + `dism /Add-Driver /ScratchDir:W:\Windows\Temp` + `bcdboot` + `bcdedit testsigning on`) hands-free on the device, it works cleanly even with stripped LTSC WinPE images (no GUI touch dependency in WinPE) and avoids premature reboots before driver/Test Mode handoff!
 
 ---
 
