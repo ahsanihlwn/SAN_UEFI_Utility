@@ -16,22 +16,19 @@ Gather these core repositories and assets up front — you will use them linearl
 
 | Material / Repository | Purpose in This Guide | Download / Clone |
 |---|---|---|
-| **`SAN_UEFI`** *(Firmware Core)* | SAN I UEFI firmware core + `device/<vendor>/<codename>/` Device Tree & `boot.img` packaging | Used in **Chapters 3 & 5** |
+| **`SAN_UEFI`** *(Firmware Core)* | SAN I UEFI firmware core (`SanCorePkg` / `san.py`) + `boot.img` packaging | **Not yet publicly released** *(internal core — see Chapters 3 & 5 for the architecture contract)* |
+| **`SAN_Device_Itel_P13001L`** *(Complete Reference Device Tree)* | Live-verified Reference Device Tree (`itel/p13001l`, MT6789) with Git submodules under `vendor/` — **one `--recurse-submodules` clone pulls all MT6789 ACPI DXEs & Windows/WinPE drivers** | [GitHub](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) · [ZIP](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/archive/refs/heads/main.zip) *(Chapters 3 & 4)* |
 | **`SAN_I_Tools`** *(Official PC Deployer)* | Formats `userdata` (Nested GPT `4Kn`/`512B`), builds Fixed VHDX (no Hyper-V) & Android Sparse `.simg`, deploys Windows 11 ARM64 via USB UMS or Fastboot, and automates Target-Only Test Mode | [GitHub](https://github.com/ahsanihlwn/SAN_I_Tools) · [ZIP](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip) *(Chapter 6)* |
-| **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (`.asl` + EDK II DXE installers) for **MediaTek MT6789** — tested on **itel VistaTab 30 Pro** *(minor board-specific adjustments may be needed on other MT6789 devices)* | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
-| **`MT6789_Windows_Drivers`** *(Common SoC Windows Drivers)* | Pure Windows 11 ARM64 driver sources (UFSHCI SSD, CPUFreq, LVTS, PWM, MUSB, Vcodec, Wi-Fi/BT, ISP6s, Modem, JpgEnc) for **MediaTek MT6789** — tested on **itel VistaTab 30 Pro** *(minor adjustments may be needed on other boards)* | [GitHub](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [ZIP](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip) *(Chapter 4)* |
-| **`mt6789-mali-winarm64`** *(MT6789 Mali-G57 GPU Driver)* | Dedicated native **ARM Mali-G57 MC2** WDDM 2.9, Full Native Direct3D 9–12, OpenGL/GLES 3.2, OpenCL 3.0 & Vulkan 1.3 driver for Windows 11 ARM64 | [GitHub](https://github.com/ahsanihlwn/mt6789-mali-winarm64) · [ZIP](https://github.com/ahsanihlwn/mt6789-mali-winarm64/archive/refs/heads/main.zip) *(Chapter 4)* |
-| **`SAN_Device_Itel_P13001L`** *(Reference Device & ACPI Tree)* | Complete, live-verified Reference Device Tree & 18-table **Device ACPI Tree** for **itel VistaTab 30 Pro** (`itel/p13001l`, MT6789) — study this repo when building your own board tree | [GitHub](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) · [ZIP](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/archive/refs/heads/main.zip) *(Chapters 3 & 4)* |
+| **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (14 modules: `.asl` + EDK II DXE installers) for **MediaTek MT6789** — included via submodule in `SAN_Device_Itel_P13001L/vendor/` | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
+| **`MT6789_Windows_Drivers`** *(Common SoC Windows Drivers)* | Pure Windows 11 ARM64 driver sources (UFSHCI SSD, CPUFreq, LVTS, PWM, MUSB, Vcodec, Wi-Fi/BT, ISP6s, Modem, JpgEnc) for **MediaTek MT6789** — included via submodule in `SAN_Device_Itel_P13001L/vendor/` | [GitHub](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) · [ZIP](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip) *(Chapter 4)* |
+| **`mt6789-mali-winarm64`** *(MT6789 Mali-G57 GPU Driver)* | Dedicated native **ARM Mali-G57 MC2** WDDM 2.9, Full Native Direct3D 9–12, OpenGL/GLES 3.2, OpenCL 3.0 & Vulkan 1.3 driver — included via submodule in `SAN_Device_Itel_P13001L/vendor/` | [GitHub](https://github.com/ahsanihlwn/mt6789-mali-winarm64) · [ZIP](https://github.com/ahsanihlwn/mt6789-mali-winarm64/archive/refs/heads/main.zip) *(Chapter 4)* |
 | **Windows 11 ARM64 `.iso`** *(or Linux ARM64)* | Official OS installation image (always mounted **Read-Only**) | Official Microsoft / UUP Dump *(Chapter 6)* |
 | **Stock Device Firmware & DTB** | Ground-truth `boot.img`, `vendor_boot.img`, `/sys/firmware/fdt`, and kernel source for your board | Extracted from your device *(Chapter 2)* |
 
 ```bash
-# Quick clone of the official public tools, MT6789 ACPI sources & MT6789 Windows driver sources
+# Recommended: one recursive clone pulls the Device Tree + all 3 common MT6789 repos under vendor/
+git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git
 git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
-git clone https://github.com/ahsanihlwn/MT6789_ACPI.git
-git clone https://github.com/ahsanihlwn/MT6789_Windows_Drivers.git
-git clone https://github.com/ahsanihlwn/mt6789-mali-winarm64.git
-git clone https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git
 ```
 
 ---

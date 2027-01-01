@@ -41,7 +41,11 @@ hero:
 
 | Repository | Purpose | Source |
 |---|---|---|
+| **`SAN_Device_Itel_P13001L`** | Complete Reference Device Tree (`itel/p13001l`, MT6789) with Git submodules under `vendor/` — one `--recurse-submodules` clone includes all ACPI DXEs & Windows/WinPE drivers | [ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) |
 | **`SAN_I_Tools`** | PC Windows 11 ARM64 deployer (Single-ISO Virtual Installer, Nested GPT `4Kn`/`512B`, Virtual Disk UMS, Fastboot Sparse `.simg`, Target-Only Test Mode, WinRE/Update & Tablet posture) | [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) |
 | **`MT6789_ACPI`** | Common MediaTek MT6789 ARM64 ACPI source code (14 modules: `.asl` & EDK II DXE installers) | [ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI) |
 | **`MT6789_Windows_Drivers`** | Common MediaTek MT6789 Windows 11 ARM64 driver sources (UFSHCI SSD, CPUFreq, Vcodec, Wi-Fi/BT, ISP6s, Modem, USB, PWM, LVTS) | [ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) |
 | **`mt6789-mali-winarm64`** | Dedicated native ARM Mali-G57 MC2 WDDM 2.9, Full Native Direct3D 9–12, OpenGL/GLES 3.2, OpenCL 3.0 & Vulkan 1.3 GPU driver | [ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) |
+
+> [!NOTE]
+> **`SAN_UEFI` Core Status:** The base `SAN_UEFI` firmware build core (`SanCorePkg` / `san.py`) is **not yet publicly released**. All common MT6789 ACPI tables, EDK II ACPI DXE providers, Windows 11 ARM64 drivers, the complete reference Device Tree (`SAN_Device_Itel_P13001L`), and the PC deployment suite (`SAN_I_Tools`) are publicly available above.

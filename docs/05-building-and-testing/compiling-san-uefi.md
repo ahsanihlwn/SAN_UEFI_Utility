@@ -1,5 +1,8 @@
 # Compiling `SAN_UEFI`
 
+> [!NOTE]
+> **Release Status:** The base `SAN_UEFI` firmware core (`san.py` / `SanCorePkg`) is **not yet publicly released**. Use this page as the build-pipeline reference alongside the publicly released Device Tree ([SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L)), ACPI DXE sources ([MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)), Windows drivers ([MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers), [mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)), and deployment toolkit ([SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools)).
+
 Once your Device Tree under `SAN_UEFI/device/<vendor>/<codename>/` and top-level `SAN_UEFI/board.sancfg` are ready, everything runs through a single unified CLI: **`SAN_UEFI/san.py`** (or `build.cmd` on Windows / `build.sh` on Linux/WSL2).
 
 ---
@@ -9,25 +12,29 @@ Once your Device Tree under `SAN_UEFI/device/<vendor>/<codename>/` and top-level
 If you are building **everything from scratch** (ACPI tables + Windows ARM64 drivers + EL2 LK patch + SAN I `boot.img` + Windows deployment), follow these 5 linear stages:
 
 ```bash
-# Stage 1 (WSL2/Linux): Compile all board ACPI .asl tables into .aml (handles cpp -P + iasl)
+# Stage 0: Clone the complete reference Device Tree (submodules pull MT6789_ACPI, MT6789_Windows_Drivers & Mali)
+git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git
+
+# Stage 1 (WSL2/Linux): Compile all 18 board + SoC ACPI .asl tables into .aml (handles cpp -P + iasl)
 bash SAN_Device_Itel_P13001L/Acpi/build_acpi.sh /tmp/san_aml_out
 
 # Stage 2 (WSL2/Linux, optional if board requires EL2 No-GZ SMP):
 python3 SAN_I_Tools/scripts/nogz/mtk_bl2_nogz_patcher.py \
     --profile bl2_nogz_profile.json --input backups/lk_a_prefix.img --output-dir out/lk_nogz
 
-# Stage 3 (Windows + WDK ARM64): Build & test-sign Windows drivers (.sys + .cat + .inf)
-#   - Common SoC drivers:   MT6789_Windows_Drivers/ & mt6789-mali-winarm64/
+# Stage 3 (Windows + WDK ARM64): Build & test-sign Windows drivers (.sys + .cat + .inf) into your output folder
+#   - Common SoC drivers:   SAN_Device_Itel_P13001L/vendor/MT6789_Windows_Drivers/ & vendor/mt6789-mali-winarm64/
 #   - Board-specific:       SAN_Device_Itel_P13001L/Drivers/
 #   (See Chapter 4.3 "Building & Test-Signing ARM64 Drivers" for exact msbuild / Inf2Cat / SignTool commands)
 
-# Stage 4 (WSL2/Linux): Validate Device Tree and build SAN I UEFI boot.img
+# Stage 4 (WSL2/Linux): Validate Device Tree and build SAN I UEFI boot.img (requires SAN_UEFI core)
 python3 SAN_UEFI/san.py validate
 python3 SAN_UEFI/san.py build-uefi --revision 001
 
 # Stage 5 (Administrator PowerShell on Windows): Deploy Windows 11 ARM64 ISO -> userdata + boot_a
-.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\FINAL_DRIVER\P13001L \
-    deploy-fastboot --iso D:\Downloads\Win11_ARM64.iso --flash --flash-boot
+#   Point --drivers-dir at the folder containing your compiled & test-signed drivers from Stage 3:
+.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\compiled-arm64-drivers \
+    deploy-installer --iso D:\Downloads\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 1 --flash --flash-boot
 ```
 
 ---

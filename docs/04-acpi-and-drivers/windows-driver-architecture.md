@@ -114,7 +114,7 @@ inf2cat.exe /driver:"build\MyDriver" /os:10_VB_ARM64
 signtool.exe sign /fd SHA256 /f "LocalCerts\test.pfx" /p "changeme" "build\MyDriver\*.sys" "build\MyDriver\*.cat"
 
 # 4. Verify zero unsigned binaries before running SAN_I_Tools
-.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\FINAL_DRIVER\P13001L audit-drivers
+.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\compiled-arm64-drivers audit-drivers
 ```
 
 > [!TIP]
