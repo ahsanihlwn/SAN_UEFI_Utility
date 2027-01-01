@@ -16,12 +16,6 @@ hero:
     - theme: brand
       text: Get Started →
       link: /01-getting-started/what-is-san-i
-    - theme: alt
-      text: vs Renegade Project & WoA
-      link: /01-getting-started/what-is-san-i#how-san-uefi-i-compares-to-renegade-project-and-other-arm64-uefi-projects
-    - theme: alt
-      text: Build a Device Tree
-      link: /03-building-device-tree/device-tree-anatomy
 ---
 
 ## Naming & Platform Focus

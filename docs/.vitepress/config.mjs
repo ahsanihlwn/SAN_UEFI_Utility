@@ -203,7 +203,6 @@ export default defineConfig({
 
     nav: [
       { text: 'Get Started', link: '/01-getting-started/what-is-san-i' },
-      { text: 'vs Renegade & WoA', link: '/01-getting-started/what-is-san-i#how-san-uefi-i-compares-to-renegade-project-and-other-arm64-uefi-projects' },
       { text: 'Prerequisites', link: '/01-getting-started/prerequisites' },
       { text: 'Build a Device Tree', link: '/03-building-device-tree/device-tree-anatomy' }
     ],
