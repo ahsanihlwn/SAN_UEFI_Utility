@@ -27,7 +27,7 @@ Before deploying, you can run a standalone read-only audit of all `.sys` and `.c
 
 ```powershell
 cd SAN_I_Tools
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     audit-drivers --export-certs .\exported-certs
 ```
 

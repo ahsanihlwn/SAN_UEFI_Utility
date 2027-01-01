@@ -11,7 +11,7 @@ Before publishing a new board Device Tree (`SAN_UEFI/device/<vendor>/<codename>/
 - [ ] `device/<vendor>/<codename>/README.md` documents verified hardware provenance (stock firmware version, DTB source, tested RAM/storage SKU, and honest list of working vs unsupported features).
 
 ## 2. Offline Verification (Mandatory Before Any Hardware Claim)
-- [ ] `python3 SAN_UEFI/san.py validate` passes with exit code `0`.
+- [ ] `python3 SAN_UEFI/san.py --device <vendor>/<codename> validate` passes with exit code `0`.
 - [ ] `python3 -m unittest discover -s SAN_UEFI/tests -p "test_*.py" -v` passes 100%.
 - [ ] `DxeCore` compiled as `ET_EXEC` (`-Wl,--no-pie`) with non-zero `DIR64` base relocations verified.
 - [ ] All `.asl`/`.aml` tables compile cleanly with `iasl -we` (zero warnings) and pass disjoint `_HID` + MMIO overlap audits.

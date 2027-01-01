@@ -66,13 +66,13 @@ git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
 cd SAN_I_Tools
 
 # 2. Verify active board config, logical sector size (4096 B UFS vs 512 B eMMC), and drivers
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers info
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers info
 
 # 3. Preview and CRC32-verify the exact Nested GPT layout before touching any disk
-.\san-tools.cmd --san-uefi ..\SAN_UEFI plan-gpt --disk-gib 128
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> plan-gpt --disk-gib 128
 
 # Optional: preview a split C: (Windows) + D: (64 GiB Data) layout
-.\san-tools.cmd --san-uefi ..\SAN_UEFI plan-gpt --disk-gib 128 --data-gib 64
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> plan-gpt --disk-gib 128 --data-gib 64
 ```
 
 ---
