@@ -3,12 +3,12 @@
 Official documentation for building your own **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, understanding & building **Windows ARM64 drivers**, and deploying **Windows 11 ARM64** or **Linux ARM64** cleanly onto MediaTek ARM64 Android devices.
 
 - **Live Documentation Website:** [https://ahsanihlwn.github.io/SAN_UEFI_Utility/](https://ahsanihlwn.github.io/SAN_UEFI_Utility/)
-- **Reference Device Tree + Submodules (`SAN_Device_Itel_P13001L`):** [https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) *(clone with `--recurse-submodules` for all MT6789 ACPI DXEs & drivers)*
+- **Unified UEFI Firmware Core & Builder (`SAN_UEFI`):** [https://github.com/ahsanihlwn/SAN_UEFI](https://github.com/ahsanihlwn/SAN_UEFI) *(clone with `--recurse-submodules` — includes pinned `Common/edk2`, `Silicon/MediaTek`, `SanCorePkg`, `SanUiV2`, `san.py` & `device/_template/`)*
+- **Reference Device Tree + Submodules (`SAN_Device_Itel_P13001L`):** [https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) *(clone with `--recurse-submodules` into `SAN_UEFI/device/itel/p13001l`)*
 - **Official PC Deployment Toolkit (`SAN_I_Tools`):** [https://github.com/ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools)
 - **Common MT6789 ACPI Source Repository (`MT6789_ACPI`):** [https://github.com/ahsanihlwn/MT6789_ACPI](https://github.com/ahsanihlwn/MT6789_ACPI)
 - **Common MT6789 Windows 11 ARM64 Driver Sources (`MT6789_Windows_Drivers`):** [https://github.com/ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers)
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
-- **`SAN_UEFI` Base Firmware Core:** *Not yet publicly released (internal core; all SoC/board ACPI, DXE, Windows drivers, and PC deployment tools are open-source above).*
 
 > [!IMPORTANT]
 > **Platform Focus:** RennsProject SAN I is focused exclusively on **MediaTek ARM64 (`ARMv8-A`)** SoCs (devices using MediaTek Preloader → TF-A → LK). The Device Tree format and deployment tools are designed to work across MediaTek ARM64 boards rather than a single device model.

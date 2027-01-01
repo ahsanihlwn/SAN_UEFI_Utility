@@ -16,7 +16,7 @@ Gather these core repositories and assets up front — you will use them linearl
 
 | Material / Repository | Purpose in This Guide | Download / Clone |
 |---|---|---|
-| **`SAN_UEFI`** *(Firmware Core)* | SAN I UEFI firmware core (`SanCorePkg` / `san.py`) + `boot.img` packaging | **Not yet publicly released** *(internal core — see Chapters 3 & 5 for the architecture contract)* |
+| **`SAN_UEFI`** *(Unified Firmware Core)* | Complete self-contained SAN I UEFI firmware core (`san.py`, `SanCorePkg`, `SanUiV2`, `Silicon/MediaTek`, `socs/`, `device/_template/`, + pinned `Common/edk2` submodule) | [GitHub](https://github.com/ahsanihlwn/SAN_UEFI) *(Chapters 3 & 5)* |
 | **`SAN_Device_Itel_P13001L`** *(Complete Reference Device Tree)* | Live-verified Reference Device Tree (`itel/p13001l`, MT6789) with Git submodules under `vendor/` — **one `--recurse-submodules` clone pulls all MT6789 ACPI DXEs & Windows/WinPE drivers** | [GitHub](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) · [ZIP](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/archive/refs/heads/main.zip) *(Chapters 3 & 4)* |
 | **`SAN_I_Tools`** *(Official PC Deployer)* | Formats `userdata` (Nested GPT `4Kn`/`512B`), builds Fixed VHDX (no Hyper-V) & Android Sparse `.simg`, deploys Windows 11 ARM64 via USB UMS or Fastboot, and automates Target-Only Test Mode | [GitHub](https://github.com/ahsanihlwn/SAN_I_Tools) · [ZIP](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip) *(Chapter 6)* |
 | **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (14 modules: `.asl` + EDK II DXE installers) for **MediaTek MT6789** — included via submodule in `SAN_Device_Itel_P13001L/vendor/` | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
@@ -26,8 +26,13 @@ Gather these core repositories and assets up front — you will use them linearl
 | **Stock Device Firmware & DTB** | Ground-truth `boot.img`, `vendor_boot.img`, `/sys/firmware/fdt`, and kernel source for your board | Extracted from your device *(Chapter 2)* |
 
 ```bash
-# Recommended: one recursive clone pulls the Device Tree + all 3 common MT6789 repos under vendor/
-git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git
+# 1. Clone unified SAN_UEFI (automatically pulls pinned Common/edk2; Silicon/MediaTek & core are included)
+git clone --recurse-submodules --shallow-submodules https://github.com/ahsanihlwn/SAN_UEFI.git
+
+# 2. Clone the reference Device Tree directly inside SAN_UEFI/device/ (automatically pulls all 3 common MT6789 repos under vendor/)
+git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l
+
+# 3. Optional (for Windows 11 ARM64 OS deployment onto userdata)
 git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
 ```
 

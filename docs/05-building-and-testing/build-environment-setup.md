@@ -36,11 +36,20 @@ qemu-system-aarch64 --version
 
 ### Expected Workspace Layout After Cloning `SAN_UEFI`
 
+`SAN_UEFI` is a **single self-contained repository** — one recursive clone pulls the pinned upstream `Common/edk2` submodule alongside `Silicon/MediaTek/`, `core/`, `socs/`, and `tools/`:
+
 ```tree
-workspace/
-├── Common/edk2/           # TianoCore EDK II base submodule (kept unmodified)
-├── SAN_UEFI/              # Firmware core + board.sancfg + socs/ + device/<vendor>/<codename>/
-└── my-arm64-drivers/      # (Optional) Your own local Windows/ACPI driver workspace
+SAN_UEFI/
+├── Common/edk2/                 # Pinned TianoCore EDK II base submodule (kept unmodified)
+├── Silicon/MediaTek/            # Included MediaTek EDK II silicon packages (MediaTekPkg, MT6789Pkg, ...)
+├── core/                        # SanCorePkg, SanUiV2 (SANIUI2.EFI), generic BootShim
+├── socs/                        # Reusable MediaTek SoC hardware contracts (mt6789, ...)
+├── device/
+│   ├── _template/board_sample/  # Starter template for new devices
+│   └── <vendor>/<codename>/     # Your cloned Device Tree (e.g. SAN_Device_Itel_P13001L -> device/itel/p13001l)
+├── LocalFirmware/               # User-extracted volatile vendor SRAM blobs (never committed)
+├── san.py                       # Unified CLI builder
+└── board.sancfg                 # Top-level active board selector (or pass --device <vendor>/<codename>)
 ```
 
 > [!WARNING]
