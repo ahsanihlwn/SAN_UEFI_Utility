@@ -67,7 +67,7 @@ Want to inspect a **complete, native-verified Device Tree & Device ACPI Tree** b
 
 - **Repository:** [github.com/ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L)
 - **Full `\_SB` ACPI Tree Diagram & Disjoint MMIO/IRQ Map:** [Acpi/ACPI_TREE.md](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/blob/main/Acpi/ACPI_TREE.md)
-- **Includes (Single Source of Truth via `vendor/` Git Submodules):** `board.sancfg`, `efi_modules.sancfg` (17 ACPI DXE/App/SSDT entries pointing directly to `vendor/MT6789_ACPI/` & `AcpiDxe/`), `winpe_drivers.sancfg` (17 Windows/WinPE driver entries pointing directly to `vendor/MT6789_Windows_Drivers/`, `vendor/mt6789-mali-winarm64/`, and `Drivers/`), `MemoryMap/README.md`, and all 18 `iasl`-verified `.asl` tables.
+- **Includes (Single Source of Truth via `vendor/` Git Submodules):** `board.sancfg`, `efi_modules.sancfg` (all 32 boot/UFS/ACPI DXE/App/Freeform entries pointing directly to `P13001LPkg/`, `AcpiDxe/`, and `vendor/MT6789_ACPI/`), `winpe_drivers.sancfg` (17 Windows/WinPE driver entries pointing directly to `vendor/MT6789_Windows_Drivers/`, `vendor/mt6789-mali-winarm64/`, and `Drivers/`), `P13001LPkg/` (BootShim, PrePi, GicHandoffDxe, LkHandoffDxe, CpuDxe, 6-stage UFS AutoBoot), `MemoryMap/README.md`, and all 18 `iasl`-verified `.asl` tables.
 
 ```bash
 git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l
