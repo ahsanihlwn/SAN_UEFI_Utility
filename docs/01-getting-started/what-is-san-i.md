@@ -37,7 +37,7 @@ Every `SAN_UEFI` build includes the graphical **SAN UEFI I Setup UI (`SANIUI2.EF
 
 ![SAN UEFI I Setup UI](/screenshots/san_ui_v2_main.png)
 
-### 2. Declarative OrangeFox-Style Device Trees (`.sancfg`)
+### 2. Declarative Device Trees (`.sancfg`)
 Instead of duplicating sprawling EDK II `.dsc` and `.fdf` files for every phone or tablet, board metadata (`device_name`, `codename`, `manufacturer`, `soc`, `maintainer`), memory layout, display/GOP, SMBIOS chassis identity (e.g. `0x1E` Tablet), and LIFO module ordering are declared cleanly in `.sancfg` files and compiled by a single CLI (`san.py`).
 
 ### 3. Clear Pre-Boot vs OS Ownership Boundary (Zero Windows Kernel Patching)
