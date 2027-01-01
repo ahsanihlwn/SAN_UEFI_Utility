@@ -57,8 +57,8 @@ Official documentation for **SAN UEFI I** (first generation, by **RennsProject**
 
 ### Section 6 — Deploying Windows 11 ARM64 & Linux
 25. [Nested GPT Storage Layout (`userdata`)](docs/06-deploying-os/storage-layout-nested-gpt.md)
-26. [Deploy Path 1: High-Speed Virtual Disk / UMS](docs/06-deploying-os/deploy-virtual-disk-ums.md)
-27. [Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)](docs/06-deploying-os/deploy-fastboot-sparse.md)
+26. [Deploy Path 1 (Recommended): High-Speed Fastboot Sparse (`.simg`)](docs/06-deploying-os/deploy-fastboot-sparse.md)
+27. [Deploy Path 2 (Alternative): High-Speed Virtual Disk / UMS](docs/06-deploying-os/deploy-virtual-disk-ums.md)
 28. [Windows 11 ARM64 Test Mode & Offline Certificate Trust](docs/06-deploying-os/test-mode-and-driver-signing.md)
 29. [Booting Linux ARM64 & Other Operating Systems](docs/06-deploying-os/booting-linux-and-other-os.md)
 

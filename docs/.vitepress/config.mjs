@@ -279,8 +279,8 @@ export default defineConfig({
         collapsed: false,
         items: [
           { text: 'Nested GPT Storage Layout', link: '/06-deploying-os/storage-layout-nested-gpt' },
+          { text: 'Deploy via Fastboot Sparse (Recommended)', link: '/06-deploying-os/deploy-fastboot-sparse' },
           { text: 'Deploy via Virtual Disk (UMS)', link: '/06-deploying-os/deploy-virtual-disk-ums' },
-          { text: 'Deploy via Fastboot Sparse', link: '/06-deploying-os/deploy-fastboot-sparse' },
           { text: 'Test Mode & Offline Cert Trust', link: '/06-deploying-os/test-mode-and-driver-signing' },
           { text: 'Booting Linux & Other OSes', link: '/06-deploying-os/booting-linux-and-other-os' }
         ]

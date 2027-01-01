@@ -1,4 +1,7 @@
-# Deploy Path 1: High-Speed Virtual Disk / UMS
+# Deploy Path 2 (Alternative): High-Speed Virtual Disk / UMS
+
+> [!NOTE]
+> **New user with stock LK Fastboot?** Use **[Deploy Path 1: Fastboot Sparse (`.simg`)](deploy-fastboot-sparse.md)** first — it works directly over stock Fastboot without needing a permissive custom recovery kernel. Use this Virtual Disk / UMS path if you already have a permissive recovery with ADB root or if your LK rejects large sparse transfers.
 
 In **Virtual Disk (USB Mass Storage / UMS)** mode, your device exposes **strictly `/dev/block/by-name/userdata`** to your Windows PC as a high-speed USB drive (~30–40 MB/s on USB 2.0 High-Speed). Your PC formats the Nested GPT, applies Windows 11 ARM64 directly with `DISM`, injects your ARM64 drivers, configures **Test Mode**, and writes the UEFI bootloader in one clean pass (~5 minutes, zero WinPE).
 
@@ -25,7 +28,7 @@ adb shell "nohup sh /tmp/Setup-RecoveryUms.sh start >/tmp/ums.log 2>&1 </dev/nul
 ```
 
 > [!WARNING]
-> **Recovery Kernel SELinux Requirement:** Linux USB Mass Storage (`f_mass_storage`) reads and writes `/dev/block/by-name/userdata` from kernel thread context (`u:r:kernel:s0`). On **stock Android user-build kernels with SELinux Enforcing**, the kernel denies this with `avc: denied { read } for comm="file-storage"`, which Windows reports as `Data error (cyclic redundancy check)`. If `adb shell getenforce` returns `Enforcing` and `diskpart` reports a CRC error, use a permissive/custom recovery kernel — or switch to [Deploy Path 2: Fastboot Sparse (`.simg`)](deploy-fastboot-sparse.md) which works directly over stock LK Fastboot!
+> **Recovery Kernel SELinux Requirement:** Linux USB Mass Storage (`f_mass_storage`) reads and writes `/dev/block/by-name/userdata` from kernel thread context (`u:r:kernel:s0`). On **stock Android user-build kernels with SELinux Enforcing**, the kernel denies this with `avc: denied { read } for comm="file-storage"`, which Windows reports as `Data error (cyclic redundancy check)`. If `adb shell getenforce` returns `Enforcing` and `diskpart` reports a CRC error, use a permissive/custom recovery kernel — or switch to [Deploy Path 1: Fastboot Sparse (`.simg`)](deploy-fastboot-sparse.md) which works directly over stock LK Fastboot!
 
 ### Step 2: Identify the Safe USB Virtual Disk Number
 `list-disks` automatically hides all host PC NVMe/SATA/system drives and shows only safe removable USB candidates:
@@ -175,4 +178,4 @@ Then eject the virtual drive cleanly, flash your verified `boot-SAN-I-<codename>
 
 ---
 
-**Previous:** [← Nested GPT Storage Layout](storage-layout-nested-gpt.md) | **Next:** [Deploy Path 2: Fastboot Sparse (`.simg`) →](deploy-fastboot-sparse.md)
+**Previous:** [← Deploy Path 1: Fastboot Sparse (`.simg`)](deploy-fastboot-sparse.md) | **Next:** [Test Mode & Offline Cert Trust →](test-mode-and-driver-signing.md)

@@ -18,6 +18,18 @@ description: Learn what SAN UEFI I (first generation, by RennsProject) is, how i
 
 ---
 
+## Choose Your Reading Path
+
+Not every reader needs to write a Device Tree or ACPI tables from scratch:
+
+- **Path A — You already own a supported device (for example, itel VistaTab 30 Pro / `SAN_Device_Itel_P13001L`):**
+  1. Read **Chapter 1** ([Prerequisites](prerequisites.md), [Hardware Limitations](hardware-limitations.md), and [Mandatory Backups & Safety](backup-and-safety.md)).
+  2. Jump straight to **[Building & Test-Signing ARM64 Drivers](../04-acpi-and-drivers/windows-driver-architecture.md#building-test-signing-arm64-drivers-from-source)** (Chapter 4.3), **[Compiling `SAN_UEFI`](../05-building-and-testing/compiling-san-uefi.md)** (Chapter 5), and **[Deploy Path 1: Fastboot Sparse](../06-deploying-os/deploy-fastboot-sparse.md)** (Chapter 6).
+- **Path B — You are porting a brand-new MediaTek ARM64 tablet or phone:**
+  Follow **Chapters 1 → 2 → 3 → 4 → 5 → 6** in order to extract your stock DTB, author your `.sancfg` Device Tree & ACPI SSDTs, and bring up your board step by step.
+
+---
+
 ## How `SAN_UEFI` Is Organized
 
 The unified **[SAN_UEFI](https://github.com/ahsanihlwn/SAN_UEFI)** repository separates reusable firmware core code from board-specific hardware descriptions and OS drivers across three clean layers:

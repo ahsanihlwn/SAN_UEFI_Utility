@@ -6,7 +6,7 @@ Before running your first `fastboot flash` or formatting `userdata` for Windows,
 > **NEVER flash, erase, or repartition any of the following during UEFI porting or OS deployment:**
 > - **Identity / Baseband / NV:** `nvram`, `nvdata`, `nvcfg`, `proinfo`, `persist`, `protect1`, `protect2`, `otp`, `flashinfo`, `efs`, `modemst1`, `modemst2`, `fsg`, `fsc`
 > - **Critical Boot / Android System:** `preloader*`, `lk*`, `super`, `vendor_boot*`, `vbmeta*`, `tee*`, `gz*`, `seccfg`
-> - **Physical Outer GPT:** Never alter the factory outer GPT! SAN I isolates Windows inside a **Nested GPT within `userdata` only**.
+> - **Physical Outer GPT:** Never alter the factory outer GPT! SAN UEFI I isolates Windows inside a **Nested GPT within `userdata` only**.
 
 ---
 
@@ -43,10 +43,10 @@ Before running your first `fastboot flash` or formatting `userdata` for Windows,
 
 ## Clean Rollback Back to Stock Android
 
-Because **SAN I** places Windows inside a **Nested GPT inside `userdata`** without touching the Outer GPT or `super`, returning to stock Android takes 4 commands:
+Because **SAN UEFI I** places Windows inside a **Nested GPT inside `userdata`** without touching the Outer GPT or `super`, returning to stock Android takes 4 commands:
 
 ```bash
-# 1. Enter Fastboot (hardware keys or "Reboot to Fastboot" inside SAN I UI v2)
+# 1. Enter Fastboot (hardware keys or "Reboot to Fastboot" inside SAN UEFI I Setup UI)
 fastboot getvar current-slot
 
 # 2. Restore your backed-up stock Android boot image

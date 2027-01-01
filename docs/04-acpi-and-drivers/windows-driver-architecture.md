@@ -27,7 +27,7 @@ Always bring up subsystems in **priority order** — never attempt GPU, audio, o
 | **2 (Critical)** | **Touchscreen, Buttons & Keyboard** | **`KMDF` + `VHF`** (Virtual HID Framework) or **`HIDClass` Minidriver** | Reads packets over SPI, I2C, or UART and emits standard HID multi-touch/keyboard/consumer-control reports. Required to interact with WinPE and Windows OOBE without external USB peripherals. |
 | **3 (High)** | **Battery, Fuel Gauge & Charger** | **Windows `BattC` Miniclass** (`BATTERY_MINIPORT_INFO`) | Queries PMIC ADC / fuel gauge and I2C charger IC for real voltage, current, temperature, and charging state. Never publish fabricated static percentages; report unavailable fields honestly. |
 | **4 (High)** | **Display Backlight, Thermal & CPUFreq** | **`KMDF` / PEP / ACPI Thermal** | Controls PWM backlight & physical buttons, monitors SoC thermal zones, and manages big.LITTLE cluster frequencies safely within vendor OPP tables. |
-| **5 (Medium)** | **Display & 3D Graphics (GPU)** | Start with inbox **`BasicDisplay`** (GOP), later **`WDDM` KMD + UMD** | **Always reach Windows Desktop with Microsoft Basic Display first!** Only after storage, power, and stability are verified should you introduce a custom WDDM kernel/user graphics stack (Vulkan/OpenGL/D3D translation). |
+| **5 (Medium)** | **Display & 3D Graphics (GPU)** | Start with inbox **`BasicDisplay`** (GOP), later **`WDDM` KMD + UMD** | **Always reach Windows Desktop with Microsoft Basic Display first!** Only after storage, power, and stability are verified should you introduce a custom WDDM graphics stack (such as a native Direct3D 9–12 / OpenGL / Vulkan WDDM driver). |
 | **6 (Medium)** | **USB Host & Type-C OTG** | **`xHCI`** (inbox if standard) or custom **`KMDF`/`UCX` Host** + Type-C CC DRP | Must coordinate VBUS sourcing (`DRVVBUS`) with the Type-C CC controller and charger OTG boost path so plugging in flash drives works without power faults. |
 | **7 (Optional)** | **Audio (Speakers & Mic)** | **`PortCls` / `WaveRT`** | Drives SoC AFE/I2S DMA engine + PMIC codec + external I2C speaker amplifier(s). |
 | **8 (Optional)** | **Wi-Fi, Bluetooth, Camera & Modem** | **`NetAdapterCx`** (Wi-Fi), **`BthMini`/`BthX`** (BT), **`AVStream`** (Camera), **`MBBCx`** (Modem) | Most complex subsystems; rely on vendor firmware blobs loaded from disk/registry and strict power/reset sequencing. |
@@ -100,8 +100,8 @@ Once you have Visual Studio (with **C++ ARM64 build tools**) and the **Windows D
 
 ```powershell
 # 1. Create a local self-signed Code Signing certificate ONCE (keep the .pfx private — never commit!)
-$cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=SAN I Experimental Driver Test" `
-    -KeyUsage DigitalSignature -FriendlyName "SAN I Test Cert" -CertStoreLocation "Cert:\CurrentUser\My"
+$cert = New-SelfSignedCertificate -Type CodeSigningCert -Subject "CN=SAN UEFI I Experimental Driver Test" `
+    -KeyUsage DigitalSignature -FriendlyName "SAN UEFI I Test Cert" -CertStoreLocation "Cert:\CurrentUser\My"
 $pw = ConvertTo-SecureString -String "changeme" -Force -AsPlainText
 Export-PfxCertificate -Cert $cert -FilePath "LocalCerts\test.pfx" -Password $pw
 Export-Certificate    -Cert $cert -FilePath "LocalCerts\test.cer"
@@ -116,6 +116,27 @@ signtool.exe sign /fd SHA256 /f "LocalCerts\test.pfx" /p "changeme" "build\MyDri
 # 4. Verify zero unsigned binaries before running SAN_I_Tools
 .\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\compiled-arm64-drivers audit-drivers
 ```
+
+### Expected `--drivers-dir` Folder Layout for `SAN_I_Tools`
+
+Do **not** dump all `.inf`/`.sys` files flat into one folder. Place each compiled & test-signed driver package (`.inf` + `.cat` + `.sys`/`.dll`) at the **exact relative `source` path declared in your Device Tree's `winpe_drivers.sancfg`** (or compile in-place inside your cloned Device Tree):
+
+```tree
+compiled-arm64-drivers/
+├── Drivers/
+│   ├── FocalTech_FT8205_Touch/          # FocalTechFt8205.inf + .cat + .sys
+│   ├── MID_UART_PogoDock/               # MidUartPogoDock.inf + .cat + .sys
+│   ├── MT6366_SC89890H_Battery/         # Mtk6366Sc89890hBat.inf + .cat + .sys
+│   └── MT6366_AW87391_Audio/            # MtkAw87391Audio.inf + .cat + .sys
+└── vendor/
+    ├── MT6789_Windows_Drivers/
+    │   ├── MT6789_UFSHCI_Storage/Parent/ # MtkUfshciBus.inf + .cat + .sys
+    │   ├── MT6789_UFSHCI_Storage/Child/  # MtkUfshciDisk.inf + .cat + .sys
+    │   └── ...                           # Other declared SoC drivers
+    └── mt6789-mali-winarm64/gpu/         # RennsProject_arm_mali.inf + .cat + .sys + UMDs
+```
+
+Run `audit-drivers` (Step 4 above) before deploying — it validates every declared path, checks that every `.sys`/`.cat` carries a valid Authenticode signature, and tells you immediately if any single package is missing.
 
 > [!TIP]
 > For ACPI `.asl` compilation (including tables that use C preprocessor `#ifdef` directives like `Audio.asl` and `MaliGpuDisplay.asl`), run the bundled helper script inside your board tree:

@@ -19,7 +19,7 @@ Before Windows will even enter `ntoskrnl.exe` cleanly, your firmware must publis
 
 ---
 
-## 2. DSDT vs Modular SSDTs (The SAN I Way)
+## 2. DSDT vs Modular SSDTs (The SAN UEFI I Way)
 
 Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera, Wi-Fi, BT, USB, Modem) into one fragile monolithic `DSDT.asl`, **SAN UEFI I** recommends **1 modular SSDT per subsystem**:
 
@@ -29,7 +29,7 @@ Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera
 
 ---
 
-## 3. Core ACPI Rules in SAN I
+## 3. Core ACPI Rules in SAN UEFI I
 
 1. **Disjoint MMIO Windows:** Two ACPI devices must **NEVER** claim overlapping `Memory32Fixed` / `QWordMemory` address ranges unless Windows explicitly manages a shared bus/parent-child hierarchy — otherwise Windows throws **Code 12 (`CM_PROB_NORMAL_CONFLICT`)** and refuses to start one of the drivers!
 2. **Unique `_HID` per Device Class:** Give each custom controller driver a distinct 8-character ACPI `_HID` (e.g., `SANI0001`..`SANI00FF` or `<VEND>0001`) matching your driver's `.inf` `ACPI\<HID>` hardware ID.

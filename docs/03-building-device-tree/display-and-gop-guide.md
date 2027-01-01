@@ -1,6 +1,6 @@
 # Display, Framebuffer & GOP
 
-Seeing the **SAN I splash logo** and **Setup UI** light up on your screen is the single biggest milestone of a new port. This page explains how **GOP (`EFI_GRAPHICS_OUTPUT_PROTOCOL`)** works in SAN I without breaking Windows or Linux handoff.
+Seeing the **SAN UEFI I splash logo** and **Setup UI** light up on your screen is the single biggest milestone of a new port. This page explains how **GOP (`EFI_GRAPHICS_OUTPUT_PROTOCOL`)** works in SAN I without breaking Windows or Linux handoff.
 
 ---
 

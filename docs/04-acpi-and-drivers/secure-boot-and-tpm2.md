@@ -4,7 +4,7 @@ Modern Windows 11 ARM64 installations and enterprise features (BitLocker, Window
 
 ---
 
-## 1. UEFI Secure Boot in SAN I
+## 1. UEFI Secure Boot in SAN UEFI I
 
 ### Default Policy: `Disabled` (Safe for Custom ARM64 Drivers)
 
@@ -38,10 +38,10 @@ Windows 11 ARM64 checks for a **TPM 2.0** device (`ACPI\MSFT0101` + ACPI `TPM2` 
 ### Golden Rule: Never Publish Fake TPM 2.0 Tables
 
 > [!IMPORTANT]
-> **SAN I never publishes a stub or fake `TPM2` ACPI table!**
+> **SAN UEFI I never publishes a stub or fake `TPM2` ACPI table!**
 > Publishing a non-functional `TPM2` table causes Windows `tpm.sys` timeouts, failed BitLocker sealing, or boot hangs. If an S-EL1 fTPM backend is not actually running in your device's `tee_a` partition, the ACPI provider (`FtpmAcpiDxe`) probes via SMC and exits silently with **zero** TPM tables installed.
 
-### How SAN I S-EL1 fTPM 2.0 Works
+### How SAN UEFI I S-EL1 fTPM 2.0 Works
 
 ```mermaid
 flowchart LR

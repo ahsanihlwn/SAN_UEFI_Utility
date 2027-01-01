@@ -19,11 +19,11 @@ codename      = "<codename>"
 manufacturer  = "<vendor>"
 soc           = "<soc_id>"       # Must match SAN_UEFI/socs/<soc_id>/soc.sancfg
 
-# Port maintainer — REQUIRED! Displayed directly on the UEFI SAN I About page
+# Port maintainer — REQUIRED! Displayed directly on the SAN UEFI I About page
 maintainer    = "YourName / GitHubHandle"
 
 # Build release date (SMBIOS Type 0 format: MM/DD/YYYY)
-release_date  = "12/22/2026"
+release_date  = "12/30/2026"
 
 [build]
 revision      = "001"            # Output directory: SAN_UEFI/out/<codename>/<revision>/

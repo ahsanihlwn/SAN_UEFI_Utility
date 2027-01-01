@@ -83,9 +83,9 @@ Both methods below work from an **unformatted Android `userdata`**, require **ze
 
 | Transport | Typical USB Speed | Best For | Read Next |
 |---|---|---|---|
-| **Path 1: Virtual Disk / UMS** | **30–40 MB/s** (USB 2.0 HS) / **200+ MB/s** (USB 3.0) | Devices with Android Recovery `configfs` (or UEFI UMS); supports immediate full-disk `C:` + `D:` split | [Deploy via Virtual Disk (UMS) →](deploy-virtual-disk-ums.md) |
-| **Path 2: Fastboot Sparse (`.simg`)** | **25–35 MB/s** (MediaTek LK Fastboot DMA) | Unlocked devices with **stock LK Fastboot only** (no custom Recovery or UEFI UFS-write driver needed) | [Deploy via Fastboot Sparse →](deploy-fastboot-sparse.md) |
+| **Path 1 (Recommended): Fastboot Sparse (`.simg`)** | **25–35 MB/s** (MediaTek LK Fastboot DMA) | Unlocked devices with **stock LK Fastboot** (no custom recovery, no SELinux workarounds, works with `deploy-installer` or `deploy-fastboot`) | [Deploy via Fastboot Sparse →](deploy-fastboot-sparse.md) |
+| **Path 2 (Alternative): Virtual Disk / UMS** | **30–40 MB/s** (USB 2.0 HS) / **200+ MB/s** (USB 3.0) | Devices with permissive/custom Android Recovery `configfs` (or UEFI UMS); supports immediate full-disk `C:` + `D:` split | [Deploy via Virtual Disk (UMS) →](deploy-virtual-disk-ums.md) |
 
 ---
 
-**Previous:** [← First Boot & Serial/USB Debug](../05-building-and-testing/first-boot-and-serial-debug.md) | **Next:** [Deploy Path 1: Virtual Disk / UMS →](deploy-virtual-disk-ums.md)
+**Previous:** [← First Boot & Serial/USB Debug](../05-building-and-testing/first-boot-and-serial-debug.md) | **Next:** [Deploy Path 1: Fastboot Sparse (`.simg`) →](deploy-fastboot-sparse.md)

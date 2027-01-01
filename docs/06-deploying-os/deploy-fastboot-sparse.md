@@ -1,6 +1,6 @@
-# Deploy Path 2: High-Speed Fastboot Sparse (`.simg`)
+# Deploy Path 1 (Recommended): High-Speed Fastboot Sparse (`.simg`)
 
-What if your unlocked MediaTek ARM64 device has **only stock LK Fastboot** — no Recovery UMS and no writable UFS driver in UEFI yet?
+**Start here if your MediaTek ARM64 device has unlocked stock LK Fastboot** — this path needs **no custom recovery**, no SELinux workarounds, and no writable UFS driver in UEFI.
 
 You can package an **official unmodified Microsoft Windows 11 ARM64 ISO** together with your board drivers and Target-Only Test Mode into a single **Android Sparse Image (`.simg`)**, and flash it directly to `userdata` via **MediaTek LK Fastboot** at full USB High-Speed DMA (~25–35 MB/s).
 
@@ -105,7 +105,7 @@ On first boot into Windows 11 ARM64, the embedded first-boot script automaticall
 - **On Windows Home (without Hyper-V):** Windows' built-in `vhdmp.sys` still mounts `4Kn` Fixed VHDX natively via `Mount-DiskImage` — create the Fixed VHDX header with any `[MS-VHDX]`-compliant script (`LogicalSectorSize = 4096`, `LeaveBlocksAllocated = 1`), then mount it with `Mount-DiskImage`!
 
 ### 2. Partition, Apply Windows, Inject Drivers & Configure Test Mode
-Follow the exact same Steps 3–5 from [Deploy Path 1: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) against the mounted VHDX disk number (`S:` = 512 MiB FAT32 ESP, `16 MiB` MSR, `W:` = Windows NTFS).
+Follow the exact same Steps 3–5 from [Deploy Path 2: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) against the mounted VHDX disk number (`S:` = 512 MiB FAT32 ESP, `16 MiB` MSR, `W:` = Windows NTFS).
 
 ### 3. Add Idempotent First-Boot `C:` Auto-Extend (`W:\Windows\Setup\Scripts\SetupComplete.cmd`)
 Before dismounting the VHDX, create `W:\Windows\Setup\Scripts\SetupComplete.cmd` so Windows automatically expands `C:` to use 100% of `userdata` on first boot (and re-verifies your public test cert):
@@ -144,8 +144,8 @@ fastboot reboot
 ```
 
 > [!WARNING]
-> **LK Fastboot Compatibility Check:** Some vendor LK fastboot implementations reject sparse writes exceeding 4 GiB or small `max-download-size` limits. If your board's LK fails mid-flash on `userdata`, use [Deploy Path 1: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) instead — Linux USB Mass Storage has zero 4 GiB limit!
+> **LK Fastboot Compatibility Check:** Some vendor LK fastboot implementations reject sparse writes exceeding 4 GiB or small `max-download-size` limits. If your board's LK fails mid-flash on `userdata`, use [Deploy Path 2: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) instead — Linux USB Mass Storage has zero 4 GiB limit!
 
 ---
 
-**Previous:** [← Deploy Path 1: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) | **Next:** [Test Mode & Offline Cert Trust →](test-mode-and-driver-signing.md)
+**Previous:** [← Nested GPT Storage Layout](storage-layout-nested-gpt.md) | **Next:** [Deploy Path 2: Virtual Disk (UMS) →](deploy-virtual-disk-ums.md)

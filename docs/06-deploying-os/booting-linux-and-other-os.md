@@ -4,7 +4,7 @@
 
 ---
 
-## How Standard UEFI Boot Discovery Works in SAN I
+## How Standard UEFI Boot Discovery Works in SAN UEFI I
 
 When you place any UEFI-compliant OS inside a Nested GPT volume (or on an external USB-C drive when USB Host is enabled), SAN I discovers standard EFI bootloaders automatically:
 
@@ -18,7 +18,7 @@ When you place any UEFI-compliant OS inside a Nested GPT volume (or on an extern
 
 ## Booting Linux ARM64: DTB vs ACPI
 
-Linux ARM64 can boot on SAN I via two paths:
+Linux ARM64 can boot on SAN UEFI I via two paths:
 
 1. **Device Tree (DTB) Mode *(Recommended for Mobile ARM64 SoCs)*:**
    - Most mobile ARM64 peripherals already have rich mainline/downstream Linux Device Tree drivers (display DRM, UFS/MMC, USB, Wi-Fi, audio, PMIC).
@@ -31,7 +31,7 @@ Linux ARM64 can boot on SAN I via two paths:
      }
      ```
 2. **ACPI Mode (`acpi=force`):**
-   - Useful for testing your SAN I ACPI `MADT`, `GTDT`, `FADT`, and standard `UFSHCI`/`xHCI` tables with Linux's strict ACPI parser before moving to Windows!
+   - Useful for testing your SAN UEFI I ACPI `MADT`, `GTDT`, `FADT`, and standard `UFSHCI`/`xHCI` tables with Linux's strict ACPI parser before moving to Windows!
 
 ---
 
@@ -39,7 +39,7 @@ Linux ARM64 can boot on SAN I via two paths:
 
 Because SAN UEFI I Setup UI (`SANIUI2.EFI`) includes a full **Boot Manager** (`BOOT` tab) and **Built-in UEFI Shell (`F2`)**:
 - You can partition `userdata`'s Nested GPT with **1 shared `SAN_ESP` (512 MiB FAT32)** + **`SAN_Windows` (NTFS)** + **`SAN_Linux` (ext4/btrfs)**!
-- Press **Delete** (or your board's setup hotkey) during the SAN I splash screen to open UI v2, pick any `Boot####` entry on the **`BOOT`** tab, or press **`F2`** to launch any `.efi` binary manually from the Shell (`FS0:\EFI\...`).
+- Press **Delete** (or your board's setup hotkey) during the SAN UEFI I splash screen to open UI v2, pick any `Boot####` entry on the **`BOOT`** tab, or press **`F2`** to launch any `.efi` binary manually from the Shell (`FS0:\EFI\...`).
 
 ---
 

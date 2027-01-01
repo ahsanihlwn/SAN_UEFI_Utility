@@ -28,7 +28,7 @@ When the Stage-2 bootloader jumps into `BootShim`, the CPU arrives in either **`
 2. Many MediaTek Android bootloaders load a factory hypervisor (**GenieZone / GZ**) at EL2 and drop the kernel to **EL1**. When Windows invokes `PSCI CPU_ON` to bring up secondary CPUs, secondary context can be zeroed or rejected — leaving Windows stuck on **1 core** or crashing during SMP init.
 3. Always verify `CurrentEL` and secondary-core bring-up on your specific MediaTek SoC before assuming SMP works!
 
-### Checking `CurrentEL` Safely Inside SAN I
+### Checking `CurrentEL` Safely Inside SAN UEFI I
 - Boot into **SAN UEFI I Setup UI** and inspect **`CurrentEL`** on the **MAIN** page (`EL2` vs `EL1`).
 - If you already see **`EL2`**, you do not need any Stage-2 LK bootloader modifications.
 - If you see **`EL1`** and Windows fails to wake secondary cores:

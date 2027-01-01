@@ -87,4 +87,4 @@ Get-ChildItem "C:\path\to\your\arm64-drivers" -Recurse -Include *.sys,*.cat | Fo
 
 ---
 
-**Previous:** [← Deploy Path 2: Fastboot Sparse](deploy-fastboot-sparse.md) | **Next:** [Booting Linux & Other OSes →](booting-linux-and-other-os.md)
+**Previous:** [← Deploy Path 2: Virtual Disk (UMS)](deploy-virtual-disk-ums.md) | **Next:** [Booting Linux & Other OSes →](booting-linux-and-other-os.md)
