@@ -81,3 +81,11 @@ npm install
 npm run docs:dev
 ```
 Open `http://localhost:5173`. Production static bundle: `npm run docs:build`.
+
+---
+
+## Credits & Upstream Attribution
+
+- **[linux-mediatek/edk2-mtk](https://github.com/linux-mediatek/edk2-mtk)** — SAN UEFI I's MediaTek ARM64 EDK II silicon foundation and initial port were originally built starting from `linux-mediatek/edk2-mtk`.
+- **[TianoCore EDK II](https://github.com/tianocore/edk2)** — Upstream UEFI/PI reference implementation.
+- **ARM64 UEFI / Windows-on-ARM Community** — Architectural lessons and ecosystem work from projects such as **Renegade Project** and **Surface Duo WoA / Project Mu**.

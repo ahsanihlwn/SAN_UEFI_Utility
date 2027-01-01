@@ -22,9 +22,11 @@ flowchart TD
 ```
 
 ### Step 1: Dry-Run & Verify Drivers / Plan
+Pass `--device <vendor>/<codename>` (for example `itel/p13001l`) unless you have already pointed `SAN_UEFI/board.sancfg` to your Device Tree:
+
 ```powershell
 cd SAN_I_Tools
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --dry-run
 ```
 
@@ -33,7 +35,7 @@ Reboot your device into **LK Fastboot**, connect USB, and run:
 
 ```powershell
 cd SAN_I_Tools
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-installer --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 1 --flash --flash-boot
 ```
 
@@ -63,7 +65,7 @@ flowchart TD
 ### Step 1: Dry-Run & Verify Drivers / Plan
 ```powershell
 cd SAN_I_Tools
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --dry-run
 ```
 
@@ -75,7 +77,7 @@ Reboot your device into **LK Fastboot**, connect USB, and run from **Administrat
 # -> Target-Only Test Mode -> BAT-aware Android Sparse .simg -> Verifies -> Flashes userdata & boot_a
 # NOTE: Must be run from an Elevated (Administrator) PowerShell window (required by DISM).
 # Tip: Use --index 3 for Pro or --index 1 for Home (check editions with dism /Get-WimInfo).
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-fastboot --iso D:\ISO\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 3 --flash --flash-boot
 ```
 

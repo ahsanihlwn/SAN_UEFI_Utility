@@ -79,7 +79,7 @@ If you are searching for **Windows 11 ARM on MediaTek** (such as **MediaTek MT67
 - **Own a MediaTek ARM64 tablet or phone** (such as a **MediaTek MT6789 / Helio G99** device like the **itel VistaTab 30 Pro**, or want to port another MediaTek `ARMv8-A` board to **Windows 11 ARM64** or **Linux ARM64**)? **SAN UEFI I** is purpose-built for MediaTek's boot chain, GIC/Timer/UFSHCI/Mali hardware, and safe `userdata`-bounded deployment.
 
 > [!TIP]
-> **Respect & Attribution:** SAN UEFI I builds upon **TianoCore EDK II**, open-source **MediaTek EDK II** silicon foundations, and lessons learned from the wider ARM64 UEFI community (including Renegade Project and DuoWoA) while implementing a clean, MediaTek-native architecture with zero Windows binary patching.
+> **Credits & Upstream Attribution:** SAN UEFI I was built starting from **[linux-mediatek/edk2-mtk](https://github.com/linux-mediatek/edk2-mtk)** on top of **[TianoCore EDK II](https://github.com/tianocore/edk2)**, and draws architectural inspiration from the wider ARM64 UEFI community (including **Renegade Project** and **Surface Duo WoA / Project Mu**) while implementing a clean, MediaTek-native architecture with zero Windows binary patching.
 
 ---
 

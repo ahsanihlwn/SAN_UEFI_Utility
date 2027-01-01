@@ -9,10 +9,12 @@ Once you have cloned the unified **[SAN_UEFI](https://github.com/ahsanihlwn/SAN_
 If you are building **everything from scratch** (UEFI `boot.img` + ACPI tables + Windows ARM64 drivers + EL2 LK patch + Windows deployment), follow these linear stages:
 
 ```bash
-# Stage 0: Clone unified SAN_UEFI (pulls pinned Common/edk2; Silicon/MediaTek & core are already included)
-#          + clone the reference Device Tree directly inside SAN_UEFI/device/
+# Stage 0: Clone unified SAN_UEFI (pulls pinned Common/edk2; Silicon/MediaTek & core are already included),
+#          clone the reference Device Tree directly inside SAN_UEFI/device/,
+#          and clone SAN_I_Tools (needed for Stage 3 LK patcher & Stage 5 Windows deployment)
 git clone --recurse-submodules --shallow-submodules https://github.com/ahsanihlwn/SAN_UEFI.git
 git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l
+git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
 
 # Stage 1 (WSL2/Linux): Validate Device Tree and build flashable SAN UEFI I boot.img
 #   (First prepare any required stock vendor SRAM blobs in SAN_UEFI/LocalFirmware/ — see "Preparing LocalFirmware/" below)
@@ -24,17 +26,21 @@ python3 SAN_UEFI/san.py --device itel/p13001l build-uefi --revision 001
 bash SAN_UEFI/device/itel/p13001l/Acpi/build_acpi.sh /tmp/san_aml_out
 
 # Stage 3 (WSL2/Linux, optional if board requires EL2 No-GZ SMP):
+#   First prepare your board's bl2_nogz_profile.json following SAN_I_Tools/scripts/nogz/README.md
 python3 SAN_I_Tools/scripts/nogz/mtk_bl2_nogz_patcher.py \
-    --profile bl2_nogz_profile.json --input backups/lk_a_prefix.img --output-dir out/lk_nogz
+    --profile path/to/bl2_nogz_profile.json --input backups/lk_a_prefix.img --output-dir out/lk_nogz
+```
 
+```powershell
 # Stage 4 (Windows + WDK ARM64): Build & test-sign Windows drivers (.sys + .cat + .inf) into your output folder
-#   - Common SoC drivers:   SAN_UEFI/device/itel/p13001l/vendor/MT6789_Windows_Drivers/ & vendor/mt6789-mali-winarm64/
-#   - Board-specific:       SAN_UEFI/device/itel/p13001l/Drivers/
+#   - Common SoC drivers:   SAN_UEFI\device\itel\p13001l\vendor\MT6789_Windows_Drivers\ & vendor\mt6789-mali-winarm64\
+#   - Board-specific:       SAN_UEFI\device\itel\p13001l\Drivers\
 #   (See Chapter 4.3 "Building & Test-Signing ARM64 Drivers" for exact msbuild / Inf2Cat / SignTool commands & folder layout)
 
 # Stage 5 (Administrator PowerShell on Windows): Deploy Windows 11 ARM64 ISO -> userdata + boot_a
-#   Point --drivers-dir at the folder containing your compiled & test-signed drivers from Stage 4:
-.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --drivers-dir .\compiled-arm64-drivers \
+#   Pass --device <vendor>/<codename> (or set device_tree in SAN_UEFI/board.sancfg) and point --drivers-dir
+#   at the folder containing your compiled & test-signed drivers from Stage 4:
+.\SAN_I_Tools\san-tools.cmd --san-uefi .\SAN_UEFI --device itel/p13001l --drivers-dir .\compiled-arm64-drivers `
     deploy-installer --iso D:\Downloads\Win11_ARM64.iso --work-dir E:\SAN_I_Work --index 1 --flash --flash-boot
 ```
 
@@ -72,16 +78,16 @@ Path("SAN_UEFI/LocalFirmware/PrivateConnSys1d1.bin").write_bytes(
 
 ## Step 1: Verify Identity & Validate All Invariants
 
-Always run `info` and `validate` first — they finish in under 1 second and catch schema typos, overlapping RAM regions, duplicate ACPI `_HID`s, or missing module sources:
+Always run `info` and `validate` first — they finish in under 1 second and catch schema typos, overlapping RAM regions, duplicate ACPI `_HID`s, or missing module sources. *(Either pass `--device <vendor>/<codename>` on every command below, or set `device_tree` once inside `SAN_UEFI/board.sancfg`.)*
 
 ```bash
 # Linux / WSL2
-python3 SAN_UEFI/san.py info
-python3 SAN_UEFI/san.py validate
+python3 SAN_UEFI/san.py --device <vendor>/<codename> info
+python3 SAN_UEFI/san.py --device <vendor>/<codename> validate
 
 # Windows
-.\SAN_UEFI\build.cmd info
-.\SAN_UEFI\build.cmd validate
+.\SAN_UEFI\build.cmd --device <vendor>/<codename> info
+.\SAN_UEFI\build.cmd --device <vendor>/<codename> validate
 ```
 
 Expected output confirms:
@@ -95,7 +101,7 @@ Expected output confirms:
 
 ### Full Firmware Build (Linux / WSL2)
 ```bash
-python3 SAN_UEFI/san.py build-uefi --revision 001
+python3 SAN_UEFI/san.py --device <vendor>/<codename> build-uefi --revision 001
 ```
 
 What happens under the hood:
@@ -109,7 +115,7 @@ What happens under the hood:
 
 ### Fast Native Windows Release Command (No WSL Required for UI/Shim/WinPE Kit)
 ```powershell
-.\SAN_UEFI\build.cmd release
+.\SAN_UEFI\build.cmd --device <vendor>/<codename> release
 ```
 This natively compiles `SANIUI2.EFI`, compiles `BootShim.bin`, generates portable `$(WORKSPACE)/...` DSC/FDF files, and builds the board's `winpe-driver-kit/`!
 

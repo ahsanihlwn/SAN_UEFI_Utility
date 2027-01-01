@@ -44,7 +44,7 @@ Confirm that the reported **`Size`** and **`Sector`** (`4096B` for UFS or `512B`
 Run `--dry-run` before writing anything to disk — this verifies the Nested GPT plan, audits every `.sys` and `.cat` signature, and exports **only public `.cer`** certificates:
 
 ```powershell
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --dry-run
 ```
 
@@ -53,11 +53,11 @@ Replace `<N>` with the disk number from Step 2. `SAN_I_Tools` automatically crea
 
 ```powershell
 # Single Windows C: partition filling userdata:
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --disk <N>
 
 # Optional: split userdata into Windows (C:) + Data (D:, 64 GiB NTFS):
-.\san-tools.cmd --san-uefi ..\SAN_UEFI --drivers-dir C:\path\to\arm64-drivers `
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> --drivers-dir C:\path\to\arm64-drivers `
     deploy-virtual-disk --iso D:\ISO\Win11_ARM64.iso --disk <N> --data-gib 64
 ```
 
@@ -65,7 +65,7 @@ Replace `<N>` with the disk number from Step 2. `SAN_I_Tools` automatically crea
 Eject the virtual drive cleanly (or stop UMS in Recovery with `adb shell sh /tmp/Setup-RecoveryUms.sh stop`), reboot to Fastboot, and flash your SAN UEFI I `boot.img` with the built-in partition guard:
 
 ```powershell
-.\san-tools.cmd --san-uefi ..\SAN_UEFI flash-uefi --slot boot_a --reboot
+.\san-tools.cmd --san-uefi ..\SAN_UEFI --device <vendor>/<codename> flash-uefi --slot boot_a --reboot
 ```
 
 Keep Secure Boot **Disabled** in SAN UEFI I Setup UI, and your device will boot straight into **Windows 11 ARM64 OOBE**!

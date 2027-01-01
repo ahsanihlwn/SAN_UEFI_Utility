@@ -48,7 +48,7 @@ flowchart LR
     A["Windows 11 ARM64<br/>tpm.sys / tpm.msc"] --> B["ACPI TPM2 Rev 4 + \\_SB.TPM0<br/>HID: MSFT0101<br/>Start Method 11 (CRB + ARM SMC)"]
     B --> C["ARM64 EL3 TF-A BL31<br/>Routes SMC to Secure World"]
     C --> D["S-EL1 fTPM 2.0 Engine<br/>Executes TPM 2.0 Commands in CRB"]
-    D <--> E["SAN I Persistent NVRAM<br/>Atomic Ping-Pong A/B Sealed Blob<br/>(STNV AES-256-GCM, up to 64 KiB)"]
+    D <--> E["SAN UEFI I Persistent NVRAM<br/>Atomic Ping-Pong A/B Sealed Blob<br/>(STNV AES-256-GCM, up to 64 KiB)"]
 ```
 
 | Component | Specification |
