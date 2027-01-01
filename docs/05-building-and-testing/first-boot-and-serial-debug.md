@@ -1,6 +1,6 @@
 # First Boot on Hardware & Serial/USB Debugging
 
-You have verified backups, built your Device Tree, passed all offline audits, and tested UI v2 in QEMU. Now it is time for **first boot on real silicon**.
+You have verified backups, built your Device Tree, passed all offline audits, and tested SAN UEFI I Setup UI in QEMU. Now it is time for **first boot on real silicon**.
 
 ---
 
@@ -33,7 +33,7 @@ python3 SAN_UEFI/agent/san_agent.py flash-boot --slot a SAN_UEFI/out/<codename>/
 
 ---
 
-## 2. First-Boot Verification Checklist Inside UI v2
+## 2. First-Boot Verification Checklist Inside SAN UEFI I Setup UI
 
 When SAN UEFI I boots on screen, verify these items in order:
 
@@ -59,7 +59,7 @@ When SAN UEFI I boots on screen, verify these items in order:
 If the display stays black on your very first boot, connect a 1.8V USB-TTL UART adapter to your board's debug UART pads (`115200` or `921600` baud, 8N1) to read `PrePi` and `DXE` debug output directly.
 
 ### USB Agent (`san_agent.py`)
-For boards equipped with a USB CDC console driver (`usb_console = true`), you can automatically catch UEFI startup from your PC and drop straight into UI v2's built-in Shell without pressing physical keys:
+For boards equipped with a USB CDC console driver (`usb_console = true`), you can automatically catch UEFI startup from your PC and drop straight into the built-in UEFI Shell without pressing physical keys:
 
 ```powershell
 # Start waiting on PC BEFORE rebooting the tablet

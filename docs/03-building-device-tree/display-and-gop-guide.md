@@ -43,7 +43,7 @@ Some bootloaders allocate the framebuffer address dynamically on each boot. In t
 
 How **SAN UEFI I Setup UI (`SANIUI2.EFI`)** solves Landscape ergonomics cleanly on portrait panels:
 1. **Physical GOP** stays 100% truthful to the real silicon panel (`1200×1920`, true hardware stride).
-2. **UI v2 (`SanIGfx2D.c`)** and **Built-in Shell (`SanIShellHost.c`)** rotate 90° **locally in software** while you interact with Setup or Shell.
+2. **SAN UEFI I Setup UI (`SanIGfx2D.c`)** and **Built-in Shell (`SanIShellHost.c`)** rotate 90° **locally in software** while you interact with Setup or Shell.
 3. The instant you boot an OS, app-local rotation stops and the unmodified Physical GOP is handed straight to the OS loader.
 
 ---

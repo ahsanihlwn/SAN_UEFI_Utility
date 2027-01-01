@@ -14,9 +14,9 @@ Run once on your developer PC (store outside your Git repository):
 ```powershell
 $cert = New-SelfSignedCertificate `
     -Type CodeSigningCert `
-    -Subject "CN=SAN-I Local ARM64 Kernel Test" `
+    -Subject "CN=SAN UEFI Local ARM64 Kernel Test" `
     -KeyUsage DigitalSignature `
-    -FriendlyName "SAN-I Kernel Test" `
+    -FriendlyName "SAN UEFI Kernel Test" `
     -CertStoreLocation "Cert:\CurrentUser\My" `
     -NotAfter (Get-Date).AddYears(10)
 
@@ -66,7 +66,7 @@ If you want `python SAN_UEFI/san.py build-winpe-kit` to bundle your local driver
 schema           = 1
 target           = "<vendor>/<codename>"
 arch             = "arm64"
-driver_root_rel  = "../my-arm64-drivers"   # Relative path to your local driver workspace
+driver_root_rel  = "../my-arm64-drivers"   # Relative path to your local driver workspace (use "." for submodule-based trees; overridden by --drivers-dir)
 
 # --- BOOT-CRITICAL DRIVERS ---
 [[driver]]
@@ -102,7 +102,7 @@ description = "Runtime firmware image loaded by the Wi-Fi kernel driver."
 name         = "Modem_FSD_Helper"
 source       = "SoC/Windows/build/Modem_Controller/mtkfsd.exe"
 target_rel   = "Windows/SAN_I/Tools/mtkfsd.exe"
-startup_task = "SAN-I Modem FSD"
+startup_task = "SAN UEFI Modem FSD"
 description  = "Background user-mode daemon registered as an AtStartup SYSTEM task via PowerShell."
 ```
 

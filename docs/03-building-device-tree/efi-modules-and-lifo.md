@@ -42,12 +42,12 @@ source   = "Acpi/Storage.asl"
 acpi_hid = "SANI0001"
 
 # 3. Example volatile firmware / ROM patch payload read by a DXE via GetSectionFromAnyFv()
-#    Use `@WORKSPACE/...` to reference a local build artifact outside the device folder
+#    Use `@WORKSPACE/LocalFirmware/...` for untracked board firmware blobs extracted from stock firmware
 [[module]]
 name     = "TouchFirmwarePayload"
 category = "Touch"
 kind     = "freeform_raw"
-source   = "@WORKSPACE/Build/myboard/TouchFw.bin"
+source   = "@WORKSPACE/LocalFirmware/TouchFw.bin"
 guid     = "BDC5AF80-86A6-4A48-B40E-F713B1301A01"
 ```
 

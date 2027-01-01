@@ -109,8 +109,8 @@ Export-Certificate    -Cert $cert -FilePath "LocalCerts\test.cer"
 # 2. Build an ARM64 KMDF/WDDM/Storport driver project (.vcxproj / .sln) from WDK Developer PowerShell
 msbuild MyDriver.vcxproj /p:Configuration=Release /p:Platform=ARM64 /p:DriverTargetPlatform=Desktop
 
-# 3. Generate the signed catalog (.cat) for ARM64 Windows 11 and sign both .sys and .cat
-inf2cat.exe /driver:"build\MyDriver" /os:10_VB_ARM64
+# 3. Generate the signed catalog (.cat) for Windows 11 24H2 ARM64 (use 10_VB_ARM64 for older Windows 10/11 builds) and sign both .sys and .cat
+inf2cat.exe /driver:"build\MyDriver" /os:10_GE_ARM64
 signtool.exe sign /fd SHA256 /f "LocalCerts\test.pfx" /p "changeme" "build\MyDriver\*.sys" "build\MyDriver\*.cat"
 
 # 4. Verify zero unsigned binaries before running SAN_I_Tools

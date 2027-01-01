@@ -57,7 +57,7 @@ git clone https://github.com/ahsanihlwn/SAN_I_Tools.git
 ### For Building `SAN_UEFI` Firmware
 - **Linux or WSL2 Ubuntu 22.04 / 24.04** (required for full EDK II FV compilation and `boot.img` assembly):
   - `git`, `python3` (>= 3.11), `build-essential`, `uuid-dev`, `clang`, `llvm`, `lld`, `binutils-aarch64-linux-gnu`, `acpica-tools` (`iasl`), `device-tree-compiler` (`dtc`), and `qemu-system-aarch64` (for offline testing).
-- **Windows Host** (optional for fast native UI v2 & BootShim builds):
+- **Windows Host** (optional for fast native Setup UI & BootShim builds):
   - **Python 3.11+**, **Visual Studio Build Tools (LLVM/Clang ARM64 + LLD)**, **Android Platform Tools (`adb` & `fastboot`)**.
 
 ### For Deploying Windows 11 ARM64

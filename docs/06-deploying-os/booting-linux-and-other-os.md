@@ -6,13 +6,13 @@
 
 ## How Standard UEFI Boot Discovery Works in SAN UEFI I
 
-When you place any UEFI-compliant OS inside a Nested GPT volume (or on an external USB-C drive when USB Host is enabled), SAN I discovers standard EFI bootloaders automatically:
+When you place any UEFI-compliant OS inside a Nested GPT volume (or on an external USB-C drive when USB Host is enabled), SAN UEFI I discovers standard EFI bootloaders automatically:
 
 | OS / Bootloader | Standard ESP Path | Notes |
 |---|---|---|
 | **UEFI Removable / Fallback** | `\EFI\BOOT\BOOTAA64.EFI` | Default discovery path used by Linux live media, GRUB, `systemd-boot`, and installers |
-| **Linux (GRUB / `systemd-boot`)** | `\EFI\ubuntu\grubaa64.efi`, `\EFI\fedora\grubaa64.efi`, `\EFI\systemd\systemd-bootaa64.efi` | Launches via `Boot####` entries or manually from UI v2's Built-in UEFI Shell |
-| **Windows 11 ARM64** | `\EFI\Microsoft\Boot\bootmgfw.efi` | Uses ACPI tables published by SAN I |
+| **Linux (GRUB / `systemd-boot`)** | `\EFI\ubuntu\grubaa64.efi`, `\EFI\fedora\grubaa64.efi`, `\EFI\systemd\systemd-bootaa64.efi` | Launches via `Boot####` entries or manually from the Built-in UEFI Shell |
+| **Windows 11 ARM64** | `\EFI\Microsoft\Boot\bootmgfw.efi` | Uses ACPI tables published by SAN UEFI I |
 
 ---
 
@@ -39,7 +39,7 @@ Linux ARM64 can boot on SAN UEFI I via two paths:
 
 Because SAN UEFI I Setup UI (`SANIUI2.EFI`) includes a full **Boot Manager** (`BOOT` tab) and **Built-in UEFI Shell (`F2`)**:
 - You can partition `userdata`'s Nested GPT with **1 shared `SAN_ESP` (512 MiB FAT32)** + **`SAN_Windows` (NTFS)** + **`SAN_Linux` (ext4/btrfs)**!
-- Press **Delete** (or your board's setup hotkey) during the SAN UEFI I splash screen to open UI v2, pick any `Boot####` entry on the **`BOOT`** tab, or press **`F2`** to launch any `.efi` binary manually from the Shell (`FS0:\EFI\...`).
+- Press **Delete** (or your board's setup hotkey) during the SAN UEFI I splash screen to open Setup UI, pick any `Boot####` entry on the **`BOOT`** tab, or press **`F2`** to launch any `.efi` binary manually from the Shell (`FS0:\EFI\...`).
 
 ---
 

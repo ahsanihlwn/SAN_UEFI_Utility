@@ -31,7 +31,7 @@ Storage geometry mismatches and USB transport quirks account for the majority of
 - **Workarounds:**
   1. Check `fastboot getvar max-download-size`.
   2. Keep `vhdx_gib = 14` or `16` (the compact auto-extending image only streams ~7–9 GiB non-zero data).
-  3. If your LK still rejects sparse writes > 4 GiB on `userdata`, switch cleanly to **[Deploy Path 1: Virtual Disk / UMS](../06-deploying-os/deploy-virtual-disk-ums.md)** via `Setup-RecoveryUms.sh` — kernel Linux USB Mass Storage has zero 4 GiB limit!
+  3. If your LK still rejects sparse writes > 4 GiB on `userdata`, switch cleanly to **[Deploy Path 2: Virtual Disk / UMS](../06-deploying-os/deploy-virtual-disk-ums.md)** via `Setup-RecoveryUms.sh` — kernel Linux USB Mass Storage has zero 4 GiB limit!
 
 ### `SAN_UEFI` USB Agent (`agent.cmd devices`) Never Detects the Tablet
 - Ensure you started `agent.cmd devices` **before** rebooting the tablet so the PC catches the early startup handshake window.

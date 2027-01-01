@@ -49,7 +49,7 @@ soc_dsc                = "Silicon/MediaTek/<SOC>Pkg/<SOC>.dsc"
 | **GIC (`GICD` / `GICR`)** | GICv3 (often `0x0C000000` / `0x0C040000`, varies by SoC!) | `interrupt-controller` node in `stock_runtime.dts` |
 | **Arch Timer (`CNTFRQ`)** | Commonly `13 MHz` (`13000000` Hz) | `timer` node in `stock_runtime.dts` or `CNTFRQ_EL0` |
 | **Watchdog (`TOPRGU`)** | Often `0x10007000` (unlock key `0x22000000`) — **left armed by LK!** | `toprgu@` / `watchdog@` node in `stock_runtime.dts` |
-| **EL2 vs EL1 (GenieZone)** | Many stock LK builds load GZ at EL2 and drop to EL1 | Inspect `CurrentEL` on UI v2 **MAIN** page |
+| **EL2 vs EL1 (GenieZone)** | Many stock LK builds load GZ at EL2 and drop to EL1 | Inspect `CurrentEL` on the SAN UEFI I Setup UI **MAIN** page |
 | **Hardware Unbrick** | **BROM / Preloader** (`mtkclient` / SP Flash Tool) | Test BROM handshake *before* any bootloader edits |
 
 ---
