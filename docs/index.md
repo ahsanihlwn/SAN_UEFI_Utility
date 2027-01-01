@@ -28,7 +28,7 @@ hero:
 
 > [!IMPORTANT]
 > **What does "SAN UEFI I" mean?**
-> **`SAN UEFI`** is the firmware platform name (created by **RennsProject**), and **`I`** (Roman numeral 1) is its generation/version — following the same convention as **AMI Aptio** (*Aptio IV*, *Aptio V*). **`SAN UEFI I`** is Generation 1 of SAN UEFI, dedicated specifically to **MediaTek ARM64 (`ARMv8-A`)** devices (`Preloader → TF-A → LK`).
+> **`SAN UEFI`** is the firmware platform name (created by **RennsProject**), and **`I`** denotes its version — **`SAN UEFI I`** (first generation). It is dedicated specifically to **MediaTek ARM64 (`ARMv8-A`)** devices (`Preloader → TF-A → LK`).
 
 | Target Platform | Status | Boot Chain | Relationship to Other WoA Projects |
 |---|---|---|---|

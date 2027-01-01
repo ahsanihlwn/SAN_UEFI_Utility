@@ -1,6 +1,6 @@
 # SAN UEFI I — Official Porting, ACPI & Windows 11 ARM64 Documentation
 
-Official documentation for **SAN UEFI I** (Generation **I** of **SAN UEFI**, by **RennsProject** — following the AMI Aptio-style generation naming convention): building a **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, compiling **Windows 11 ARM64 drivers** (including full native **ARM Mali-G57 MC2** DirectX graphics), and deploying **Windows 11 ARM64** or **Linux ARM64** onto MediaTek ARM64 Android devices.
+Official documentation for **SAN UEFI I** (first generation, by **RennsProject**): building a **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, compiling **Windows 11 ARM64 drivers** (including full native **ARM Mali-G57 MC2** DirectX graphics), and deploying **Windows 11 ARM64** or **Linux ARM64** onto MediaTek ARM64 Android devices.
 
 - **Live Documentation Website:** [https://ahsanihlwn.github.io/SAN_UEFI_Utility/](https://ahsanihlwn.github.io/SAN_UEFI_Utility/)
 - **Unified UEFI Firmware Core & Builder (`SAN_UEFI`):** [https://github.com/ahsanihlwn/SAN_UEFI](https://github.com/ahsanihlwn/SAN_UEFI) *(clone with `--recurse-submodules` — includes pinned `Common/edk2`, `Silicon/MediaTek`, `SanCorePkg`, `SanUiV2`, `san.py` & `device/_template/`)*
@@ -11,7 +11,7 @@ Official documentation for **SAN UEFI I** (Generation **I** of **SAN UEFI**, by 
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
 
 > [!IMPORTANT]
-> **Platform Focus & Naming:** **`SAN UEFI`** is the firmware platform name and **`I`** is its generation/version (**SAN UEFI I** = Generation 1, like AMI Aptio V). It is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** SoCs (`Preloader → TF-A → LK`) — serving as a MediaTek-native counterpart to Qualcomm-focused Windows on ARM projects such as **Renegade Project** and **Surface Duo WoA / Project Mu**.
+> **Platform Focus & Naming:** **`SAN UEFI`** is the firmware platform name and **`I`** denotes its version (**SAN UEFI I** — first generation). It is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** SoCs (`Preloader → TF-A → LK`) — serving as a MediaTek-native counterpart to Qualcomm-focused Windows on ARM projects such as **Renegade Project** and **Surface Duo WoA / Project Mu**.
 
 | Target Platform | Status | Boot Chain & Scope |
 |---|---|---|

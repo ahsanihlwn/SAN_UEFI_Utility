@@ -27,7 +27,7 @@ A concise reference of technical terms used throughout **SAN UEFI I** firmware p
 | **Nested GPT** | A complete Protective MBR + Primary/Backup GPT stored strictly inside Android's `userdata` partition so the physical Outer GPT and NV/IMEI partitions stay 100% untouched. |
 | **PrePi** | Lightweight ARM64 SEC/PEI phase in EDK II that initializes the MMU, caches, memory HOBs, and decompresses `FVMAIN` before jumping to `DxeCore`. |
 | **PSCI** | **Power State Coordination Interface** — standard ARM64 firmware ABI (`SMC`/`HVC`) used by Windows & Linux to wake secondary CPUs (`CPU_ON`), reboot, and power off. |
-| **SAN UEFI / SAN UEFI I** | **`SAN UEFI`** is the MediaTek ARM64 UEFI firmware platform created by **RennsProject**; **`I`** is its Roman-numeral generation/version (analogous to AMI Aptio IV / Aptio V). **`SAN UEFI I`** = Generation 1. |
+| **SAN UEFI / SAN UEFI I** | **`SAN UEFI`** is the MediaTek ARM64 UEFI firmware platform created by **RennsProject**; **`SAN UEFI I`** (first generation) is its initial release generation. |
 | **SAN UEFI I Setup UI (`SANIUI2.EFI`)** | Built-in graphical UEFI BIOS Setup + UEFI Shell + Boot Manager application shipped in `SAN_UEFI`. |
 | **SMBIOS** | **System Management BIOS** — Type 0 (BIOS Vendor `"RennsProject SAN I"`), Type 1 (`ProductName`, `Maintainer`), Type 2 (Baseboard), and Type 3 (Chassis / Form Factor, e.g. `0x1E` Tablet) identity tables read by OSes. |
 | **UMS (Virtual Disk)** | **USB Mass Storage** — high-speed USB Bulk-Only Transport exposing ONLY the bounded `userdata` window to a host PC as a virtual flash drive. |

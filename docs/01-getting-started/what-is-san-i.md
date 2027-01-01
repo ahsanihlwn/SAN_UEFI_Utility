@@ -1,6 +1,6 @@
 ---
 title: What is SAN UEFI I? (MediaTek ARM64 UEFI vs Renegade Project & WoA)
-description: Learn what SAN UEFI I is (Generation I of SAN UEFI by RennsProject), how its naming works like AMI Aptio V, and how it compares to Renegade Project, Surface Duo WoA, and generic edk2-mtk ports for running Windows 11 ARM64 or Linux on MediaTek devices.
+description: Learn what SAN UEFI I (first generation, by RennsProject) is, how it is organized, and how it compares to Renegade Project, Surface Duo WoA, and generic edk2-mtk ports for running Windows 11 ARM64 or Linux on MediaTek devices.
 ---
 
 # What is SAN UEFI I?
@@ -8,10 +8,10 @@ description: Learn what SAN UEFI I is (Generation I of SAN UEFI by RennsProject)
 **SAN UEFI I** (developed by **RennsProject**) is an OS-independent **ARM64 UEFI firmware platform** built on **TianoCore EDK II**, designed to bring standard UEFI booting, truthful ACPI hardware description, SMBIOS tables, and modern operating systems (**Windows 11 ARM64** and **Linux ARM64**) to **MediaTek ARM64** Android tablets and smartphones.
 
 > [!NOTE]
-> **Naming & Generation Convention (Like AMI Aptio):**
+> **Naming & Versioning:**
 > - **`SAN UEFI`** is the firmware platform name.
-> - **`I`** (Roman numeral 1) is the firmware generation/version — just like **AMI Aptio** uses **Aptio IV** and **Aptio V**.
-> - Together, **`SAN UEFI I`** refers to **Generation 1** of SAN UEFI. *(Repository and legacy technical identifiers such as `SAN_UEFI`, `SAN_UEFI_Utility`, `SAN_I_Tools`, and ACPI `_HID`s `SANI0001..SANI0063` remain unchanged for link and driver compatibility.)*
+> - **`I`** is the firmware version (**first generation**).
+> - Together, **`SAN UEFI I`** (first generation) refers to the initial generation of SAN UEFI by RennsProject. *(Repository and legacy technical identifiers such as `SAN_UEFI`, `SAN_UEFI_Utility`, `SAN_I_Tools`, and ACPI `_HID`s `SANI0001..SANI0063` remain unchanged for link and driver compatibility.)*
 
 > [!IMPORTANT]
 > **Platform Focus:** SAN UEFI I is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** SoCs (devices using MediaTek `Preloader → TF-A → LK`). Its Device Tree format and deployment tools are shared across MediaTek ARM64 boards rather than tied to a single phone or tablet model.
