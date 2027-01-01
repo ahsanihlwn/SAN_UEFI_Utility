@@ -32,15 +32,24 @@ async function drawDiagram() {
   if (typeof window === 'undefined') return
   const seq = ++renderSeq
   try {
+    if (document.fonts && document.fonts.ready) {
+      await document.fonts.ready
+    }
     const mod = await import('mermaid')
     const mermaid = mod.default || mod
     mermaid.initialize({
       startOnLoad: false,
       securityLevel: 'loose',
       theme: isDark.value ? 'dark' : 'default',
+      htmlLabels: true,
+      fontSize: 14,
+      themeCSS:
+        '.nodeLabel p, .edgeLabel p, .cluster-label p { margin: 0 !important; padding: 0 !important; line-height: 1.45 !important; } ' +
+        '.nodeLabel, .edgeLabel, .cluster-label { line-height: 1.45 !important; }',
       flowchart: {
         curve: 'basis',
-        padding: 14,
+        padding: 16,
+        wrappingWidth: 320,
         htmlLabels: true,
         useMaxWidth: true
       }

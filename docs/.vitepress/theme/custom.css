@@ -207,6 +207,28 @@
   height: auto;
 }
 
+/* Prevent VitePress .vp-doc p (margin: 16px 0; line-height: 28px) from overflowing Mermaid foreignObjects */
+.vp-doc .san-mermaid-svg p,
+.vp-doc .san-mermaid-svg foreignObject p,
+.vp-doc .san-mermaid-svg .nodeLabel p,
+.vp-doc .san-mermaid-svg .edgeLabel p,
+.vp-doc .san-mermaid-svg .cluster-label p {
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1.45 !important;
+}
+
+.vp-doc .san-mermaid-svg foreignObject div,
+.vp-doc .san-mermaid-svg .nodeLabel,
+.vp-doc .san-mermaid-svg .edgeLabel,
+.vp-doc .san-mermaid-svg .cluster-label {
+  line-height: 1.45 !important;
+}
+
+.san-mermaid-svg foreignObject {
+  overflow: visible;
+}
+
 .san-mermaid-loading {
   font-size: 0.85rem;
   color: var(--vp-c-text-2);
