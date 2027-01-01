@@ -35,7 +35,7 @@ When the factory Stage-2 bootloader (**MediaTek LK**) jumps to `BootShim`, the A
 Most Android tablets and phones use physically **Portrait** display panels (e.g., `1080×2400` or `1200×1920`), even when designed to be held in **Landscape**.
 
 - **Honest GOP Rule:** `EFI_GRAPHICS_OUTPUT_PROTOCOL` (GOP) exposed to operating systems **must** report the true physical framebuffer resolution, pixel format, and scanline stride.
-- **SAN I Setup UI (`SANIUI2.EFI`)** and its **Built-in Shell** perform **app-local 90° software rotation** so the BIOS menu and Shell are comfortable in Landscape — and automatically hand back the unmodified physical GOP before launching any OS loader.
+- **SAN UEFI I Setup UI (`SANIUI2.EFI`)** and its **Built-in Shell** perform **app-local 90° software rotation** so the BIOS menu and Shell are comfortable in Landscape — and automatically hand back the unmodified physical GOP before launching any OS loader.
 - Because the physical framebuffer is portrait, the early Windows boot spinner / BGRT logo may remain portrait until the Windows WDDM display driver takes over and rotates the desktop.
 
 ---

@@ -14,7 +14,7 @@ If you are building **everything from scratch** (UEFI `boot.img` + ACPI tables +
 git clone --recurse-submodules --shallow-submodules https://github.com/ahsanihlwn/SAN_UEFI.git
 git clone --recurse-submodules https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l
 
-# Stage 1 (WSL2/Linux): Validate Device Tree and build flashable SAN I UEFI boot.img
+# Stage 1 (WSL2/Linux): Validate Device Tree and build flashable SAN UEFI I boot.img
 #   (Place any user-extracted board SRAM blobs under SAN_UEFI/LocalFirmware/ first if required by your Device Tree)
 python3 SAN_UEFI/san.py --device itel/p13001l info
 python3 SAN_UEFI/san.py --device itel/p13001l validate
@@ -92,7 +92,7 @@ This natively compiles `SANIUI2.EFI`, compiles `BootShim.bin`, generates portabl
 | `san.py info` | Windows / Linux | Displays resolved `board.sancfg`, active Device Tree, Maintainer, and module count |
 | `san.py list` | Windows / Linux | Lists all Device Trees under `SAN_UEFI/device/` |
 | `san.py validate` | Windows / Linux | Validates schema, RAM non-overlap, LIFO dependency order, and module source paths |
-| `san.py build-ui` | Windows / Linux | Natively compiles SAN I Setup UI (`SANIUI2.EFI`) with Clang/LLD and audits PE32+ `0xAA64` `.reloc` |
+| `san.py build-ui` | Windows / Linux | Natively compiles SAN UEFI I Setup UI (`SANIUI2.EFI`) with Clang/LLD and audits PE32+ `0xAA64` `.reloc` |
 | `san.py build-shim` | Windows / Linux | Natively compiles ARM64 `BootShim.bin` and checks `ARMd` magic |
 | `san.py build-uefi` | **Linux / WSL2** | Full EDK II FV build, `DxeCore` `ET_EXEC` relocation gate, and Android `boot.img` v0–v4 packing |
 | `san.py build-winpe-kit` | Windows / Linux | Packages drivers declared in `winpe_drivers.sancfg` and generates `inject_winpe_iso.ps1` |

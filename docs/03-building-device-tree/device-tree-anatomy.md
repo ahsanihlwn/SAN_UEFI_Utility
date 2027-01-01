@@ -7,9 +7,9 @@ SAN_UEFI/
 ├── board.sancfg                      # Top-level active board selector (device_tree, device_name, maintainer)
 ├── san.py                            # Unified CLI builder (info, validate, build-ui, build-shim, build-uefi, release)
 │
-├── core/                             # Reusable SAN I firmware core (do not duplicate per board)
+├── core/                             # Reusable SAN UEFI I firmware core (do not duplicate per board)
 │   ├── BootShim/                     # BootShimCommon.S (ARM64 Linux Image header -> FD relocation)
-│   ├── SanUiV2/                      # SAN I Setup UI (SANIUI2.EFI + built-in Shell + A/B NVRAM)
+│   ├── SanUiV2/                      # SAN UEFI I Setup UI (SANIUI2.EFI + built-in Shell + A/B NVRAM)
 │   └── SanCorePkg/                   # SanSmbiosDxe, SanBootManagerLib, SanAcpiLoaderDxe, PrePi, Splash
 │
 ├── socs/                             # Reusable MediaTek SoC profiles

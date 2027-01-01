@@ -21,7 +21,7 @@ Before Windows will even enter `ntoskrnl.exe` cleanly, your firmware must publis
 
 ## 2. DSDT vs Modular SSDTs (The SAN I Way)
 
-Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera, Wi-Fi, BT, USB, Modem) into one fragile monolithic `DSDT.asl`, **RennsProject SAN I** recommends **1 modular SSDT per subsystem**:
+Instead of cramming 15 different peripherals (GPU, Touch, Battery, Audio, Camera, Wi-Fi, BT, USB, Modem) into one fragile monolithic `DSDT.asl`, **SAN UEFI I** recommends **1 modular SSDT per subsystem**:
 
 - **Independent Debugging:** Disable any single peripheral in `efi_modules.sancfg` (`enabled = false`) without recompiling or breaking the core `DSDT`.
 - **Reusability Across Boards:** A touch controller SSDT or battery SSDT can be reused cleanly across another board that shares the same silicon.

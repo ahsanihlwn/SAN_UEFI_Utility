@@ -1,6 +1,6 @@
 # UEFI Secure Boot & TPM 2.0 (`fTPM`)
 
-Modern Windows 11 ARM64 installations and enterprise features (BitLocker, Windows Hello, Device Encryption) interact closely with **UEFI Secure Boot** and **TPM 2.0**. This page explains how **RennsProject SAN I** handles both honestly — without publishing fake security capabilities and without breaking custom test-signed ARM64 drivers.
+Modern Windows 11 ARM64 installations and enterprise features (BitLocker, Windows Hello, Device Encryption) interact closely with **UEFI Secure Boot** and **TPM 2.0**. This page explains how **SAN UEFI I** handles both honestly — without publishing fake security capabilities and without breaking custom test-signed ARM64 drivers.
 
 ---
 
@@ -8,11 +8,11 @@ Modern Windows 11 ARM64 installations and enterprise features (BitLocker, Window
 
 ### Default Policy: `Disabled` (Safe for Custom ARM64 Drivers)
 
-In **SAN I Setup UI (`SECURITY` tab)**, **`UEFI Secure Boot`** defaults to **`Disabled`**:
+In **SAN UEFI I Setup UI (`SECURITY` tab)**, **`UEFI Secure Boot`** defaults to **`Disabled`**:
 
 | Setting | Default | Persistent Storage | Effect on Windows 11 ARM64 |
 |---|---|---|---|
-| **UEFI Secure Boot** | **`Disabled`** | SAN I NVRAM (`SanINvramStore`, A/B ping-pong) | Allows `bcdedit testsigning on` to load test-signed ARM64 drivers (storage, touch, battery, GPU, wireless) cleanly. |
+| **UEFI Secure Boot** | **`Disabled`** | SAN UEFI I NVRAM (`SanINvramStore`, A/B ping-pong) | Allows `bcdedit testsigning on` to load test-signed ARM64 drivers (storage, touch, battery, GPU, wireless) cleanly. |
 
 > [!CAUTION]
 > **Why Test-Signed ARM64 Drivers Fail When Secure Boot Is Enabled:**
@@ -20,7 +20,7 @@ In **SAN I Setup UI (`SECURITY` tab)**, **`UEFI Secure Boot`** defaults to **`Di
 
 ### Honest Architecture Status & Enabling Full Cryptographic Secure Boot
 
-SAN I Setup UI persists the `secure_boot_enable` toggle across reboots and reserves a dedicated `512 KiB` slot (`0x200000..0x27FFFF`) in its NVRAM layout for Secure Boot key backups.
+SAN UEFI I Setup UI persists the `secure_boot_enable` toggle across reboots and reserves a dedicated `512 KiB` slot (`0x200000..0x27FFFF`) in its NVRAM layout for Secure Boot key backups.
 
 However, **true cryptographic UEFI Secure Boot enforcement** in EDK II requires additional build-time and provisioning steps on your Device Tree:
 1. **EDK II `SecurityPkg` Integration:** Include `DxeImageVerificationLib`, `AuthVariableLib`, and `VariableRuntimeDxe` backed by authenticated non-volatile storage in your platform `.dsc`/`.fdf`.
@@ -58,9 +58,9 @@ flowchart LR
 | **Safe Auto-Detection** | `FtpmAcpiDxe` checks board identity + probes `GET_STATUS` over SMC; exits cleanly on stock `tee_a` or foreign/QEMU boards |
 | **Persistent TPM NV Storage** | Sealed AES-256-GCM blob (`STNV`, up to `64 KiB`) synced atomically across ping-pong NVRAM **Slot A (`0x100000`)** and **Slot B (`0x180000`)** in Tier-1 4 MiB GPT NVRAM or Tier-2 `\EFI\SANI\NVRAM.BIN` |
 
-### `SECURITY` Tab Controls in SAN I Setup UI
+### `SECURITY` Tab Controls in SAN UEFI I Setup UI
 
-Open **SAN I Setup UI** (press `Delete` during startup) → **`SECURITY`** tab:
+Open **SAN UEFI I Setup UI** (press `Delete` during startup) → **`SECURITY`** tab:
 
 | Option | Default | Description |
 |---|---|---|

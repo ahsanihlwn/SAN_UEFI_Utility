@@ -111,14 +111,69 @@ function sanDiagramsPlugin(md) {
 
 export default defineConfig({
   lang: 'en-US',
-  title: 'SAN UEFI Utility',
-  description: 'Official porting & install guide for RennsProject SAN I ARM64 UEFI (MediaTek ARM64).',
+  title: 'SAN UEFI I',
+  titleTemplate: ':title | SAN UEFI I — MediaTek ARM64 UEFI & Windows 11 ARM',
+  description:
+    'SAN UEFI I (Generation I by RennsProject) — Open-source ARM64 UEFI firmware, ACPI, native ARM Mali-G57 DirectX driver, and Windows 11 ARM64 / Linux porting guide for MediaTek devices (Helio G99 / MT6789). A dedicated MediaTek alternative to Qualcomm-focused Windows on ARM projects.',
   base,
   cleanUrls: false,
   lastUpdated: true,
 
+  sitemap: {
+    hostname: 'https://ahsanihlwn.github.io/SAN_UEFI_Utility/'
+  },
+
   head: [
     ['meta', { name: 'theme-color', content: '#3eaf7c' }],
+    ['meta', { name: 'robots', content: 'index, follow' }],
+    ['meta', { name: 'author', content: 'RennsProject' }],
+    [
+      'meta',
+      {
+        name: 'keywords',
+        content:
+          'SAN UEFI, SAN UEFI I, Windows 11 ARM MediaTek, Windows 11 ARM64 MediaTek, MediaTek UEFI, MT6789 Windows 11, Helio G99 Windows 11 ARM64, Renegade Project MediaTek alternative, Windows on ARM MediaTek, ARM64 EDK2 MediaTek, Mali-G57 Windows ARM64 driver, Linux ARM64 MediaTek UEFI'
+      }
+    ],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:site_name', content: 'SAN UEFI I Documentation' }],
+    ['meta', { property: 'og:title', content: 'SAN UEFI I — MediaTek ARM64 UEFI & Windows 11 ARM64 Guide' }],
+    [
+      'meta',
+      {
+        property: 'og:description',
+        content:
+          'Open-source ARM64 UEFI firmware (SAN UEFI, Generation I) for MediaTek devices: declarative Device Trees, modular ACPI, full native Mali-G57 DirectX driver, and Windows 11 ARM64 / Linux deployment.'
+      }
+    ],
+    ['meta', { property: 'og:url', content: 'https://ahsanihlwn.github.io/SAN_UEFI_Utility/' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:title', content: 'SAN UEFI I — MediaTek ARM64 UEFI & Windows 11 ARM64' }],
+    [
+      'meta',
+      {
+        name: 'twitter:description',
+        content:
+          'Dedicated MediaTek ARM64 UEFI firmware & Windows 11 ARM64 porting ecosystem (Helio G99 / MT6789 and MediaTek ARMv8-A boards).'
+      }
+    ],
+    [
+      'script',
+      { type: 'application/ld+json' },
+      JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'SAN UEFI I',
+        alternateName: ['SAN UEFI', 'SAN UEFI Generation I', 'RennsProject SAN UEFI I'],
+        applicationCategory: 'SystemApplication',
+        operatingSystem: 'UEFI, Windows 11 ARM64, Linux ARM64',
+        url: 'https://ahsanihlwn.github.io/SAN_UEFI_Utility/',
+        codeRepository: 'https://github.com/ahsanihlwn/SAN_UEFI',
+        license: 'https://opensource.org/licenses/BSDplusPatent',
+        description:
+          'Open-source ARM64 UEFI firmware platform (Generation I) dedicated to MediaTek ARMv8-A devices, enabling Windows 11 ARM64 and Linux ARM64 booting with modular ACPI, native Mali-G57 DirectX graphics, and zero Windows kernel patching.'
+      })
+    ],
     ['link', { rel: 'icon', type: 'image/png', href: `${base}favicon.png` }]
   ],
 
@@ -142,12 +197,13 @@ export default defineConfig({
     logo: {
       light: '/logo-light.png',
       dark: '/logo-dark.png',
-      alt: 'SAN'
+      alt: 'SAN UEFI I'
     },
-    siteTitle: 'UEFI Utility',
+    siteTitle: 'SAN UEFI I',
 
     nav: [
       { text: 'Get Started', link: '/01-getting-started/what-is-san-i' },
+      { text: 'vs Renegade & WoA', link: '/01-getting-started/what-is-san-i#how-san-uefi-i-compares-to-renegade-project-and-other-arm64-uefi-projects' },
       { text: 'Prerequisites', link: '/01-getting-started/prerequisites' },
       { text: 'Build a Device Tree', link: '/03-building-device-tree/device-tree-anatomy' }
     ],
@@ -169,7 +225,7 @@ export default defineConfig({
         text: '1. Getting Started',
         collapsed: false,
         items: [
-          { text: 'What is RennsProject SAN I?', link: '/01-getting-started/what-is-san-i' },
+          { text: 'What is SAN UEFI I?', link: '/01-getting-started/what-is-san-i' },
           { text: 'Prerequisites', link: '/01-getting-started/prerequisites' },
           { text: 'Hardware Limitations', link: '/01-getting-started/hardware-limitations' },
           { text: 'Mandatory Backups & Safety', link: '/01-getting-started/backup-and-safety' }
@@ -260,8 +316,8 @@ export default defineConfig({
     },
 
     footer: {
-      message: 'RennsProject SAN I Documentation — Built on TianoCore EDK II principles. Focused on MediaTek ARM64 SoCs.',
-      copyright: 'RennsProject SAN I'
+      message: 'SAN UEFI I Documentation (by RennsProject) — Built on TianoCore EDK II principles. Dedicated to MediaTek ARM64 SoCs.',
+      copyright: 'RennsProject · SAN UEFI I'
     }
   }
 })

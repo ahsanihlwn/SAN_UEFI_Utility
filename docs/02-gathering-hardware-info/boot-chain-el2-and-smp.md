@@ -4,13 +4,13 @@ Understanding every stage between pressing the Power button and entering an oper
 
 ---
 
-## Standard ARM64 Boot Chain with RennsProject SAN I
+## Standard ARM64 Boot Chain with SAN UEFI I
 
 ```mermaid
 flowchart TD
     S1["1. SoC BootROM<br/>Immutable mask ROM"] --> S2["2. MediaTek Preloader + TF-A BL31<br/>DRAM, PMIC rails, clocks, EL3 Secure Monitor"]
     S2 --> S3["3. MediaTek LK (Little Kernel)<br/>Display splash, Fastboot, FDT patch, loads boot.img"]
-    S3 --> S4["4. SAN I BootShim (ARM64 Image Header)<br/>Relocates UEFI.fd to fd_base, captures FDT (x0)"]
+    S3 --> S4["4. SAN UEFI I BootShim (ARM64 Image Header)<br/>Relocates UEFI.fd to fd_base, captures FDT (x0)"]
     S4 --> S5["5. EDK II PrePi (SEC / PEI)<br/>MMU, caches, stack, memory HOBs, LZMA decompress FVMAIN"]
     S5 --> S6["6. EDK II DXE Core + Board DXE Drivers<br/>GIC, Timer, CpuDxe, GOP, ACPI, SMBIOS, Storage, Input"]
     S6 --> S7["7. BDS (SanBootManagerLib)<br/>Splash -> polls Delete / USB Agent -> AutoBoot or Setup UI"]
@@ -29,7 +29,7 @@ When the Stage-2 bootloader jumps into `BootShim`, the CPU arrives in either **`
 3. Always verify `CurrentEL` and secondary-core bring-up on your specific MediaTek SoC before assuming SMP works!
 
 ### Checking `CurrentEL` Safely Inside SAN I
-- Boot into **SAN I Setup UI** and inspect **`CurrentEL`** on the **MAIN** page (`EL2` vs `EL1`).
+- Boot into **SAN UEFI I Setup UI** and inspect **`CurrentEL`** on the **MAIN** page (`EL2` vs `EL1`).
 - If you already see **`EL2`**, you do not need any Stage-2 LK bootloader modifications.
 - If you see **`EL1`** and Windows fails to wake secondary cores:
   - **Never** patch Windows kernel binaries (`ntoskrnl.exe` / `hal.dll`) to work around EL1/firmware bugs — fix the problem cleanly at the Stage-2 bootloader (`lk.img` → `bl2_ext`) layer.

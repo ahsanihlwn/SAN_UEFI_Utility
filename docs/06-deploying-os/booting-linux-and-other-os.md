@@ -1,6 +1,6 @@
 # Booting Linux ARM64 & Other Operating Systems
 
-**RennsProject SAN I** is built from the ground up as an **OS-independent ARM64 UEFI firmware** — Windows 11 ARM64 is just the first milestone, not the only OS you can run!
+**SAN UEFI I** is built from the ground up as an **OS-independent ARM64 UEFI firmware** — Windows 11 ARM64 is just the first milestone, not the only OS you can run!
 
 ---
 
@@ -35,9 +35,9 @@ Linux ARM64 can boot on SAN I via two paths:
 
 ---
 
-## Multi-OS Booting via SAN I Setup UI
+## Multi-OS Booting via SAN UEFI I Setup UI
 
-Because SAN I Setup UI (`SANIUI2.EFI`) includes a full **Boot Manager** (`BOOT` tab) and **Built-in UEFI Shell (`F2`)**:
+Because SAN UEFI I Setup UI (`SANIUI2.EFI`) includes a full **Boot Manager** (`BOOT` tab) and **Built-in UEFI Shell (`F2`)**:
 - You can partition `userdata`'s Nested GPT with **1 shared `SAN_ESP` (512 MiB FAT32)** + **`SAN_Windows` (NTFS)** + **`SAN_Linux` (ext4/btrfs)**!
 - Press **Delete** (or your board's setup hotkey) during the SAN I splash screen to open UI v2, pick any `Boot####` entry on the **`BOOT`** tab, or press **`F2`** to launch any `.efi` binary manually from the Shell (`FS0:\EFI\...`).
 

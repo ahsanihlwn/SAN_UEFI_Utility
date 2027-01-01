@@ -1,6 +1,6 @@
 # Device Tree Release Checklist (Maintainer Quality Gate)
 
-Before publishing a new board Device Tree (`SAN_UEFI/device/<vendor>/<codename>/`) or submitting a pull request to the RennsProject SAN I ecosystem, verify **every checkbox** below honestly!
+Before publishing a new board Device Tree (`SAN_UEFI/device/<vendor>/<codename>/`) or submitting a pull request to the SAN UEFI I ecosystem, verify **every checkbox** below honestly!
 
 ---
 
@@ -25,12 +25,12 @@ Before publishing a new board Device Tree (`SAN_UEFI/device/<vendor>/<codename>/
 
 ## 4. Real Hardware Evidence (Report Honestly!)
 Clearly label your release's actual verified milestone in `port_status`:
-- [ ] **Milestone 1 (`shell-verified`):** Native splash + SAN I Setup UI (Board Name & Maintainer visible on `ABOUT`) + Built-in UEFI Shell + Watchdog idle ≥ 60s + Fastboot round-trip.
+- [ ] **Milestone 1 (`shell-verified`):** Native splash + SAN UEFI I Setup UI (Board Name & Maintainer visible on `ABOUT`) + Built-in UEFI Shell + Watchdog idle ≥ 60s + Fastboot round-trip.
 - [ ] **Milestone 2 (`storage-verified`):** On-device read-only storage discovery & Nested GPT ESP visibility in UEFI Shell without PC bridge.
 - [ ] **Milestone 3 (`os-verified`):** Autonomous cold boot into Windows 11 ARM64 and/or Linux ARM64 with accurate `CurrentEL`, verified SMP core count, and documented rollback SHA-256.
 
 ---
 
-**Congratulations!** You now have everything needed to build, audit, boot, and share your own **RennsProject SAN I** ARM64 Device Tree cleanly and safely.
+**Congratulations!** You now have everything needed to build, audit, boot, and share your own **SAN UEFI I** ARM64 Device Tree cleanly and safely.
 
 **Previous:** [← Glossary](glossary.md) | **Back to Start:** [Home →](../index.md)

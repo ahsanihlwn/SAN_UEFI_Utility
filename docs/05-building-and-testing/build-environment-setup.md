@@ -2,7 +2,7 @@
 
 `SAN_UEFI` supports a clean dual-host workflow:
 - **Linux / WSL2 Ubuntu:** Full EDK II FV compilation (`build.py` + `GenFv` + `LzmaCompress` + `iasl`) → final Android `boot.img` + QEMU ARM64 AAVMF testing.
-- **Native Windows:** Fast native compilation of SAN I Setup UI (`SANIUI2.EFI`), `BootShim.bin`, DSC/FDF codegen, optional WinPE Driver Kit packaging, USB Agent, and Windows OS deployment (`DISM` / `bcdboot` / `fastboot`).
+- **Native Windows:** Fast native compilation of SAN UEFI I Setup UI (`SANIUI2.EFI`), `BootShim.bin`, DSC/FDF codegen, optional WinPE Driver Kit packaging, USB Agent, and Windows OS deployment (`DISM` / `bcdboot` / `fastboot`).
 
 ---
 

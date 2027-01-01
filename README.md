@@ -1,6 +1,6 @@
-# SAN UEFI Utility — RennsProject SAN I Porting & Build Guide
+# SAN UEFI I — Official Porting, ACPI & Windows 11 ARM64 Documentation
 
-Official documentation for building your own **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, understanding & building **Windows ARM64 drivers**, and deploying **Windows 11 ARM64** or **Linux ARM64** cleanly onto MediaTek ARM64 Android devices.
+Official documentation for **SAN UEFI I** (Generation **I** of **SAN UEFI**, by **RennsProject** — following the AMI Aptio-style generation naming convention): building a **MediaTek ARM64 Device Tree** in **`SAN_UEFI`**, writing **ARM64 ACPI tables**, compiling **Windows 11 ARM64 drivers** (including full native **ARM Mali-G57 MC2** DirectX graphics), and deploying **Windows 11 ARM64** or **Linux ARM64** onto MediaTek ARM64 Android devices.
 
 - **Live Documentation Website:** [https://ahsanihlwn.github.io/SAN_UEFI_Utility/](https://ahsanihlwn.github.io/SAN_UEFI_Utility/)
 - **Unified UEFI Firmware Core & Builder (`SAN_UEFI`):** [https://github.com/ahsanihlwn/SAN_UEFI](https://github.com/ahsanihlwn/SAN_UEFI) *(clone with `--recurse-submodules` — includes pinned `Common/edk2`, `Silicon/MediaTek`, `SanCorePkg`, `SanUiV2`, `san.py` & `device/_template/`)*
@@ -11,7 +11,7 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 - **Dedicated ARM Mali-G57 MC2 GPU Driver (`mt6789-mali-winarm64`):** [https://github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64)
 
 > [!IMPORTANT]
-> **Platform Focus:** RennsProject SAN I is focused exclusively on **MediaTek ARM64 (`ARMv8-A`)** SoCs (devices using MediaTek Preloader → TF-A → LK). The Device Tree format and deployment tools are designed to work across MediaTek ARM64 boards rather than a single device model.
+> **Platform Focus & Naming:** **`SAN UEFI`** is the firmware platform name and **`I`** is its generation/version (**SAN UEFI I** = Generation 1, like AMI Aptio V). It is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** SoCs (`Preloader → TF-A → LK`) — serving as a MediaTek-native counterpart to Qualcomm-focused Windows on ARM projects such as **Renegade Project** and **Surface Duo WoA / Project Mu**.
 
 | Target Platform | Status | Boot Chain & Scope |
 |---|---|---|
@@ -22,7 +22,7 @@ Official documentation for building your own **MediaTek ARM64 Device Tree** in *
 ## Documentation Map
 
 ### Section 1 — Getting Started
-1. [What is RennsProject SAN I?](docs/01-getting-started/what-is-san-i.md)
+1. [What is SAN UEFI I? (vs Renegade Project & WoA)](docs/01-getting-started/what-is-san-i.md)
 2. [Prerequisites](docs/01-getting-started/prerequisites.md)
 3. [Hardware Limitations & Architectural Honesty](docs/01-getting-started/hardware-limitations.md)
 4. [Mandatory Backups & Anti-Brick Safety](docs/01-getting-started/backup-and-safety.md)

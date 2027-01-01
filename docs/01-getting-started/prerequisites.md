@@ -6,7 +6,7 @@ Before touching a bootloader or writing your first `.sancfg` file, make sure eve
 > **Never experiment on an irreplaceable daily-driver device without full verified backups and a tested hardware recovery path (Fastboot + MediaTek BROM/Preloader)!**
 
 > [!IMPORTANT]
-> **Platform Focus:** RennsProject SAN I is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** devices using MediaTek Preloader → TF-A → LK.
+> **Platform Focus:** SAN UEFI I is dedicated exclusively to **MediaTek ARM64 (`ARMv8-A`)** devices using MediaTek Preloader → TF-A → LK.
 
 ---
 
@@ -16,7 +16,7 @@ Gather these core repositories and assets up front — you will use them linearl
 
 | Material / Repository | Purpose in This Guide | Download / Clone |
 |---|---|---|
-| **`SAN_UEFI`** *(Unified Firmware Core)* | Complete self-contained SAN I UEFI firmware core (`san.py`, `SanCorePkg`, `SanUiV2`, `Silicon/MediaTek`, `socs/`, `device/_template/`, + pinned `Common/edk2` submodule) | [GitHub](https://github.com/ahsanihlwn/SAN_UEFI) *(Chapters 3 & 5)* |
+| **`SAN_UEFI`** *(Unified Firmware Core)* | Complete self-contained SAN UEFI I firmware core (`san.py`, `SanCorePkg`, `SanUiV2`, `Silicon/MediaTek`, `socs/`, `device/_template/`, + pinned `Common/edk2` submodule) | [GitHub](https://github.com/ahsanihlwn/SAN_UEFI) *(Chapters 3 & 5)* |
 | **`SAN_Device_Itel_P13001L`** *(Complete Reference Device Tree)* | Live-verified Reference Device Tree (`itel/p13001l`, MT6789) with Git submodules under `vendor/` — **one `--recurse-submodules` clone pulls all MT6789 ACPI DXEs & Windows/WinPE drivers** | [GitHub](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L) · [ZIP](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/archive/refs/heads/main.zip) *(Chapters 3 & 4)* |
 | **`SAN_I_Tools`** *(Official PC Deployer)* | Formats `userdata` (Nested GPT `4Kn`/`512B`), builds Fixed VHDX (no Hyper-V) & Android Sparse `.simg`, deploys Windows 11 ARM64 via USB UMS or Fastboot, and automates Target-Only Test Mode | [GitHub](https://github.com/ahsanihlwn/SAN_I_Tools) · [ZIP](https://github.com/ahsanihlwn/SAN_I_Tools/archive/refs/heads/main.zip) *(Chapter 6)* |
 | **`MT6789_ACPI`** *(Common SoC ACPI Source)* | Pure ACPI source code (14 modules: `.asl` + EDK II DXE installers) for **MediaTek MT6789** — included via submodule in `SAN_Device_Itel_P13001L/vendor/` | [GitHub](https://github.com/ahsanihlwn/MT6789_ACPI) · [ZIP](https://github.com/ahsanihlwn/MT6789_ACPI/archive/refs/heads/main.zip) · [MT6789 Guide](../08-supported-socs/mt6789.md) *(Chapter 4)* |
@@ -89,4 +89,4 @@ flowchart LR
 
 ---
 
-**Previous:** [← What is RennsProject SAN I?](what-is-san-i.md) | **Next:** [Hardware Limitations →](hardware-limitations.md)
+**Previous:** [← What is SAN UEFI I?](what-is-san-i.md) | **Next:** [Hardware Limitations →](hardware-limitations.md)

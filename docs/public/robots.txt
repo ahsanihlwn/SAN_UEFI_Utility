@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ahsanihlwn.github.io/SAN_UEFI_Utility/sitemap.xml

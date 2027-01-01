@@ -35,7 +35,7 @@ flowchart TD
 | Partition | Size | Filesystem | GPT Type GUID | Purpose |
 |---|---|---|---|---|
 | **Protective MBR** | LBA `0` | Raw (`0xEE`) | — | Tells firmware & Windows this volume uses GPT |
-| **`SAN_ESP`** | `512 MiB` | **FAT32** | `C12A7328-F81F-11D2-BA4B-00A0C93EC93B` | UEFI Bootloaders (`\EFI\Microsoft\Boot\bootmgfw.efi`, GRUB, SAN I NVRAM) |
+| **`SAN_ESP`** | `512 MiB` | **FAT32** | `C12A7328-F81F-11D2-BA4B-00A0C93EC93B` | UEFI Bootloaders (`\EFI\Microsoft\Boot\bootmgfw.efi`, GRUB, SAN UEFI I NVRAM) |
 | **`MSR`** | `16 MiB` | None (Raw) | `E3C9E316-0B5C-4DB8-817D-F92DF00215AE` | Microsoft Reserved Partition (required by Windows GPT layout) |
 | **`SAN_Windows`** | Remaining space *(or split)* | **NTFS** | `EBD0A0A2-B9E5-4433-87C0-68B6B72699C7` | Primary Windows 11 ARM64 `C:` system volume |
 | **`SAN_Data`** *(optional)* | User-defined | **NTFS / ext4** | `EBD0A0A2-B9E5-4433-87C0-68B6B72699C7` | Optional secondary user data or Linux root volume |

@@ -10,7 +10,7 @@ Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEV
 
 | Layer | Why Windows Requires It | Exact Target-Only Configuration |
 |---|---|---|
-| **1. UEFI Secure Boot = OFF** | Windows ignores `testsigning on` whenever UEFI Secure Boot is enabled | Keep Secure Boot **Disabled** in SAN I Setup UI (`SECURITY` tab) |
+| **1. UEFI Secure Boot = OFF** | Windows ignores `testsigning on` whenever UEFI Secure Boot is enabled | Keep Secure Boot **Disabled** in SAN UEFI I Setup UI (`SECURITY` tab) |
 | **2. Target ESP BCD `testsigning on`** | Allows `winload.efi` to load test-signed **boot-critical `.sys`** drivers (like UFS/eMMC storage) *before* the Windows Registry mounts, and keeps Windows Update / SafeOS / Recovery entries test-signed | Explicitly pass **`/store S:\EFI\Microsoft\Boot\BCD`** and set `testsigning on` on `{default}`, `{bootmgr}`, `{globalsettings}`, and `{bootloadersettings}` — **never** run bare `bcdedit` without `/store`! |
 | **3. Target Offline `Root` + `TrustedPublisher` Certs** | Required by Windows Code Integrity (`ci.dll`) and PnP during Specialize / OOBE to trust test-signed `.cat`/`.sys` packages | Inject public `.cer` files into the target offline `SOFTWARE` hive (`ROOT` & `TrustedPublisher`) and re-verify via `certutil` in `SetupComplete.cmd` / `RunOnce` (zero host PC cert pollution!) |
 | **4. Target Offline `HVCI = 0`** | Windows 11 24H2 (Build 26100+) turns Memory Integrity (HVCI) on automatically, which blocks test-signed kernel drivers with Code 39 / BSOD | Load `W:\Windows\System32\config\SYSTEM` offline and set `HypervisorEnforcedCodeIntegrity\Enabled = 0` |

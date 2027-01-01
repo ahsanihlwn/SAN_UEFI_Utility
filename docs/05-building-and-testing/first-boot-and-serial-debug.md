@@ -29,17 +29,17 @@ python3 SAN_UEFI/agent/san_agent.py flash-boot --slot a SAN_UEFI/out/<codename>/
 ```
 
 > [!WARNING]
-> During initial bring-up, set `setup_default = true` and `autoboot_enabled = false` in `board.sancfg` so the device lands straight in **SAN I Setup UI** instead of trying to boot an OS before storage is verified.
+> During initial bring-up, set `setup_default = true` and `autoboot_enabled = false` in `board.sancfg` so the device lands straight in **SAN UEFI I Setup UI** instead of trying to boot an OS before storage is verified.
 
 ---
 
 ## 2. First-Boot Verification Checklist Inside UI v2
 
-When SAN I boots on screen, verify these items in order:
+When SAN UEFI I boots on screen, verify these items in order:
 
-1. **Display & UI Orientation:** Does **SAN I Setup UI** appear cleanly in landscape without diagonal tearing, swapped colors, or stray diagnostic overlays?
+1. **Display & UI Orientation:** Does **SAN UEFI I Setup UI** appear cleanly in landscape without diagonal tearing, swapped colors, or stray diagnostic overlays?
 2. **Entering Setup Without a Keyboard (Volume Down + Touch):**
-   - Press/hold **Volume Down** during SAN I startup (or press **Delete** on a connected keyboard) to open **SAN I Setup UI** cleanly without needing a keyboard dock.
+   - Press/hold **Volume Down** during SAN I startup (or press **Delete** on a connected keyboard) to open **SAN UEFI I Setup UI** cleanly without needing a keyboard dock.
    - If your board provides `EFI_ABSOLUTE_POINTER_PROTOCOL` (touchscreen driver in `efi_modules.sancfg`), you can **tap tabs, rows, right-rail shortcuts (`F2 UEFI Shell`, `F10 Save`, `Esc Exit`), and the Exit modal** directly on screen (landscape coordinate rotation is handled automatically).
 3. **Watchdog Stability:** Leave the device sitting idle in Setup UI for **at least 60 seconds**. If it spontaneously reboots after ~15–30 seconds, your hardware Watchdog (`wdt_base`) is still running!
 4. **`MAIN` & `ABOUT` Pages:**

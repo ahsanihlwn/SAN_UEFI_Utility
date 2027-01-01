@@ -59,13 +59,13 @@ Replace `<N>` with the disk number from Step 2. `SAN_I_Tools` automatically crea
 ```
 
 ### Step 5: Eject, Guarded Flash of `boot_a` & Boot Windows
-Eject the virtual drive cleanly (or stop UMS in Recovery with `adb shell sh /tmp/Setup-RecoveryUms.sh stop`), reboot to Fastboot, and flash your SAN I UEFI `boot.img` with the built-in partition guard:
+Eject the virtual drive cleanly (or stop UMS in Recovery with `adb shell sh /tmp/Setup-RecoveryUms.sh stop`), reboot to Fastboot, and flash your SAN UEFI I `boot.img` with the built-in partition guard:
 
 ```powershell
 .\san-tools.cmd --san-uefi ..\SAN_UEFI flash-uefi --slot boot_a --reboot
 ```
 
-Keep Secure Boot **Disabled** in SAN I Setup UI, and your device will boot straight into **Windows 11 ARM64 OOBE**!
+Keep Secure Boot **Disabled** in SAN UEFI I Setup UI, and your device will boot straight into **Windows 11 ARM64 OOBE**!
 
 ---
 
@@ -171,7 +171,7 @@ Dismount-DiskImage -ImagePath $iso.ImagePath
 
 Before ejecting the virtual disk, complete the 3 short commands on [Test Mode & Offline Cert Trust](test-mode-and-driver-signing.md) (enable `testsigning on` on `S:\EFI\Microsoft\Boot\BCD`, trust your public `.cer` in `W:\Windows\System32\config\SOFTWARE`, and set `HVCI=0` in `W:\Windows\System32\config\SYSTEM`).
 
-Then eject the virtual drive cleanly, flash your verified `boot-SAN-I-<codename>.img` to `boot_a` (if not already flashed), verify Secure Boot is **Disabled** in SAN I Setup UI, and reboot straight into **Windows 11 ARM64 OOBE**!
+Then eject the virtual drive cleanly, flash your verified `boot-SAN-I-<codename>.img` to `boot_a` (if not already flashed), verify Secure Boot is **Disabled** in SAN UEFI I Setup UI, and reboot straight into **Windows 11 ARM64 OOBE**!
 
 ---
 

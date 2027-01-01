@@ -95,7 +95,7 @@ All hexadecimal values come from [Reading the DTB & Memory Map](../02-gathering-
 ### `[san_ui]` — Setup UI & Startup Behavior
 ```toml
 [san_ui]
-ui_version       = 2        # SAN I Setup UI (with built-in UEFI Shell)
+ui_version       = 2        # SAN UEFI I Setup UI (with built-in UEFI Shell)
 builtin_shell    = true     # Keeps built-in UEFI Shell enabled inside Setup UI
 setup_default    = true     # true during initial bring-up; false once OS AutoBoot is ready
 splash_enabled   = true

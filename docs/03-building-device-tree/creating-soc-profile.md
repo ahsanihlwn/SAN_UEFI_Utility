@@ -58,7 +58,7 @@ soc_dsc                = "Silicon/MediaTek/<SOC>Pkg/<SOC>.dsc"
 
 | Target Platform | Status | Notes |
 |---|---|---|
-| **MediaTek ARM64 (`ARMv8-A`)** | **Supported** | Exclusive focus of RennsProject SAN I (`BootShim`, `PrePi`, `Silicon/MediaTek`, ACPI & OS deployment) |
+| **MediaTek ARM64 (`ARMv8-A`)** | **Supported** | Exclusive focus of SAN UEFI I (`BootShim`, `PrePi`, `Silicon/MediaTek`, ACPI & OS deployment) |
 
 > [!WARNING]
 > **Never blindly copy `gic_distributor_base`, `gic_redistributor_base`, or `wdt_base` from one MediaTek SoC to another!** Always verify every base address against your exact target's `stock_runtime.dts`.
