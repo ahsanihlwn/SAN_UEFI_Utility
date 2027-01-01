@@ -1,6 +1,7 @@
 ---
 layout: home
 title: SAN UEFI I — MediaTek ARM64 UEFI & Windows 11 ARM64 Guide
+titleTemplate: false
 description: SAN UEFI I (Generation I by RennsProject) — Open-source ARM64 UEFI firmware, modular ACPI, native ARM Mali-G57 DirectX driver, and Windows 11 ARM64 / Linux porting guide for MediaTek devices (Helio G99 / MT6789).
 
 hero:
