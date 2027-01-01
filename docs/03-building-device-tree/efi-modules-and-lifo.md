@@ -25,7 +25,7 @@ Instead of hand-editing sprawling EDK II `.dsc` and `.fdf` files, `SAN_UEFI` let
 schema = 1
 target = "<vendor>/<codename>"
 
-# 1. Required: Publishes SMBIOS Type 0 & Type 1 (Board Name + Maintainer) from board.sancfg
+# 1. Required: Publishes SMBIOS Type 0/1/2/3 (Board Name, Maintainer & Chassis Type) from board.sancfg
 [[module]]
 name     = "SanSmbiosDxe"
 category = "Core"

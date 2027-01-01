@@ -67,7 +67,7 @@ iasl -d Acpi/Touch.aml
 ```
 
 > [!TIP]
-> For the full list of all 13 common MT6789 ACPI modules (`_HID`s, DXE installers, and board-adaptation checks), see [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md). If `iasl` reports `Remark` or `Warning` about `_CRS` resource descriptors, missing `External (\_SB, DeviceObj)`, or integer width mismatches, **fix every warning** — Windows `acpi.sys` is far stricter than Linux and will bugcheck with **`0xA5 (ACPI_BIOS_ERROR)`** on malformed AML!
+> For the full list of all 14 common MT6789 ACPI modules (`_HID`s, DXE installers, and board-adaptation checks), see [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md). If `iasl` reports `Remark` or `Warning` about `_CRS` resource descriptors, missing `External (\_SB, DeviceObj)`, or integer width mismatches, **fix every warning** — Windows `acpi.sys` is far stricter than Linux and will bugcheck with **`0xA5 (ACPI_BIOS_ERROR)`** on malformed AML!
 
 ---
 

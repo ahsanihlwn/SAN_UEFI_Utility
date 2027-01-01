@@ -28,7 +28,7 @@ A concise reference of technical terms used throughout **RennsProject SAN I** fi
 | **PrePi** | Lightweight ARM64 SEC/PEI phase in EDK II that initializes the MMU, caches, memory HOBs, and decompresses `FVMAIN` before jumping to `DxeCore`. |
 | **PSCI** | **Power State Coordination Interface** — standard ARM64 firmware ABI (`SMC`/`HVC`) used by Windows & Linux to wake secondary CPUs (`CPU_ON`), reboot, and power off. |
 | **SAN I Setup UI (`SANIUI2.EFI`)** | Built-in graphical UEFI BIOS Setup + UEFI Shell + Boot Manager application shipped with `SAN_UEFI`. |
-| **SMBIOS** | **System Management BIOS** — Type 0 (`RennsProject SAN I`) and Type 1 (`ProductName`, `Maintainer` from `board.sancfg`) identity tables read by OSes. |
+| **SMBIOS** | **System Management BIOS** — Type 0 (`RennsProject SAN I`), Type 1 (`ProductName`, `Maintainer`), Type 2 (Baseboard), and Type 3 (Chassis / Form Factor, e.g. `0x1E` Tablet) identity tables read by OSes. |
 | **UMS (Virtual Disk)** | **USB Mass Storage** — high-speed USB Bulk-Only Transport exposing ONLY the bounded `userdata` window to a host PC as a virtual flash drive. |
 | **VHDX** | Microsoft Virtual Hard Disk v2 format natively mountable on every Windows 10/11 PC via `vhdmp.sys` (without Hyper-V) and supporting true `4Kn` (`4096 B`) logical sectors. |
 

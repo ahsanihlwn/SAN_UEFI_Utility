@@ -67,7 +67,7 @@ Want to inspect a **complete, native-verified Device Tree & Device ACPI Tree** b
 
 - **Repository:** [github.com/ahsanihlwn/SAN_Device_Itel_P13001L](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L)
 - **Full `\_SB` ACPI Tree Diagram & Disjoint MMIO/IRQ Map:** [Acpi/ACPI_TREE.md](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/blob/main/Acpi/ACPI_TREE.md)
-- **Includes:** `board.sancfg`, `efi_modules.sancfg` (31 modules with LIFO ordering & `DXE_DEPEX_EXP`), `winpe_drivers.sancfg` (15 Windows ARM64 drivers), `MemoryMap/README.md`, and all 16 `iasl`-verified `.asl` tables.
+- **Includes:** `board.sancfg`, `efi_modules.sancfg` (32 modules with LIFO ordering & `DXE_DEPEX_EXP`), `winpe_drivers.sancfg` (17 Windows ARM64 driver entries), `MemoryMap/README.md`, and all 18 `iasl`-verified `.asl` tables.
 
 ```bash
 git clone https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L.git SAN_UEFI/device/itel/p13001l

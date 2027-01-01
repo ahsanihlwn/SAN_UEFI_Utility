@@ -105,6 +105,18 @@ volume_up_hotkey = true
 usb_console      = false    # true if board provides a USB CDC console driver
 ```
 
+### `[smbios]` — Hardware Form Factor & Enclosure Identity
+```toml
+[smbios]
+bios_release_date   = "12/30/2026"
+system_manufacturer = "Vendor"
+system_product      = "Product Name"
+system_version      = "SAN I"
+chassis_type        = 30          # DMTF SMBIOS Type 3: 30 (0x1E) = Tablet, 10 = Notebook, 31 = Convertible
+cpu_version         = "MediaTek(TM) HG99U @ 2.20GHz"
+```
+`SanSmbiosDxe` publishes **SMBIOS Type 0, Type 1, Type 2 (Baseboard), and Type 3 (System Enclosure / Chassis)**. Setting `chassis_type = 30` (`0x1E`, DMTF Tablet) alongside ACPI `FADT.Preferred_PM_Profile = 8` (Slate/Tablet) allows Windows 11 to recognize native Tablet hardware identity (`Win32_SystemEnclosure.ChassisTypes = {30}`, `Win32_ComputerSystem.PCSystemTypeEx = 8`) automatically.
+
 ### `[storage]`
 ```toml
 [storage]

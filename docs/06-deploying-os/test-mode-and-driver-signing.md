@@ -11,7 +11,7 @@ Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEV
 | Layer | Why Windows Requires It | Exact Target-Only Configuration |
 |---|---|---|
 | **1. UEFI Secure Boot = OFF** | Windows ignores `testsigning on` whenever UEFI Secure Boot is enabled | Keep Secure Boot **Disabled** in SAN I Setup UI (`SECURITY` tab) |
-| **2. Target ESP BCD `testsigning on`** | Allows `winload.efi` to load test-signed **boot-critical `.sys`** drivers (like UFS/eMMC storage) *before* the Windows Registry even mounts | Explicitly pass **`/store S:\EFI\Microsoft\Boot\BCD`** to `bcdedit` — **never** run bare `bcdedit` without `/store`! |
+| **2. Target ESP BCD `testsigning on`** | Allows `winload.efi` to load test-signed **boot-critical `.sys`** drivers (like UFS/eMMC storage) *before* the Windows Registry mounts, and keeps Windows Update / SafeOS / Recovery entries test-signed | Explicitly pass **`/store S:\EFI\Microsoft\Boot\BCD`** and set `testsigning on` on `{default}`, `{bootmgr}`, `{globalsettings}`, and `{bootloadersettings}` — **never** run bare `bcdedit` without `/store`! |
 | **3. Target Offline `Root` + `TrustedPublisher` Certs** | Required by Windows Code Integrity (`ci.dll`) and PnP during Specialize / OOBE to trust test-signed `.cat`/`.sys` packages | Inject public `.cer` files into the target offline `SOFTWARE` hive (`ROOT` & `TrustedPublisher`) and re-verify via `certutil` in `SetupComplete.cmd` / `RunOnce` (zero host PC cert pollution!) |
 | **4. Target Offline `HVCI = 0`** | Windows 11 24H2 (Build 26100+) turns Memory Integrity (HVCI) on automatically, which blocks test-signed kernel drivers with Code 39 / BSOD | Load `W:\Windows\System32\config\SYSTEM` offline and set `HypervisorEnforcedCodeIntegrity\Enabled = 0` |
 
@@ -19,7 +19,9 @@ Missing even **one** of the 4 layers below causes **`0x7B (INACCESSIBLE_BOOT_DEV
 
 ## Automated Audit & Target-Only Application via `SAN_I_Tools`
 
-When you deploy using [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) (`deploy-virtual-disk` or `deploy-fastboot`), **all 4 target-only Test Mode layers above are applied automatically** with zero changes to your host PC.
+When you deploy using [ahsanihlwn/SAN_I_Tools](https://github.com/ahsanihlwn/SAN_I_Tools) (`deploy-installer`, `deploy-virtual-disk`, or `deploy-fastboot`), **all 4 target-only Test Mode layers above are applied automatically** with zero changes to your host PC — plus Windows Update & platform readiness:
+- **WinRE & Windows Update Persistence (`Patch-SanWinRE.ps1`):** Automatically injects boot-critical storage drivers and public `.cer` trust into `Winre.wim`, and inherits `testsigning on` across `{globalsettings}` / `{bootloadersettings}` so cumulative updates and SafeOS reboots remain bootable.
+- **Modern Standby (`S0ix`) & Tablet Posture:** Applies `StorageD3InModernStandby = 0` (boot-safe storage across S0ix sleep/wake), disables Fast Startup / Hibernation for clean S5 power-off, maps the Power button to Sleep/Display Off, and sets `ConvertibleSlateMode = 0` / `ConvertibilityEnabled = 1` for native Windows 11 Tablet posture.
 
 Before deploying, you can run a standalone read-only audit of all `.sys` and `.cat` files in your driver folder (and optionally export only the **public `.cer`** certificates — private `.pfx` keys are never touched):
 
@@ -45,6 +47,8 @@ $bcd = "S:\EFI\Microsoft\Boot\BCD"
 
 bcdedit /store $bcd /set "{default}" testsigning on
 bcdedit /store $bcd /set "{bootmgr}" testsigning on
+bcdedit /store $bcd /set "{globalsettings}" testsigning on
+bcdedit /store $bcd /set "{bootloadersettings}" testsigning on
 bcdedit /store $bcd /set "{default}" bootmenupolicy legacy
 bcdedit /store $bcd /set "{default}" recoveryenabled no
 ```

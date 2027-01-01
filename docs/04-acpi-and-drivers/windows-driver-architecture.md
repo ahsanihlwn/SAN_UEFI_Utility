@@ -81,7 +81,7 @@ If you are porting a **MediaTek MT6789** device — or want a real working ARM64
 - **Board-specific peripheral drivers** (touch IC, pogo dock, charger/PMIC wiring, audio amps, camera sensors): kept directly inside each board's Device Tree repository under `Drivers/` — see [`SAN_Device_Itel_P13001L/Drivers`](https://github.com/ahsanihlwn/SAN_Device_Itel_P13001L/tree/main/Drivers) for a complete working example:
 
 - **Common SoC Windows Drivers:** [github.com/ahsanihlwn/MT6789_Windows_Drivers](https://github.com/ahsanihlwn/MT6789_Windows_Drivers) ([Download `.zip`](https://github.com/ahsanihlwn/MT6789_Windows_Drivers/archive/refs/heads/main.zip))
-- **Dedicated ARM Mali-G57 MC2 GPU Driver (WDDM 2.9 / D3D10-11 / Vulkan 1.3):** [github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) ([Download `.zip`](https://github.com/ahsanihlwn/mt6789-mali-winarm64/archive/refs/heads/main.zip))
+- **Dedicated ARM Mali-G57 MC2 GPU Driver (WDDM 2.9 / Full Native Direct3D 9–12 / OpenGL & GLES 3.2 / OpenCL 3.0 / Vulkan 1.3):** [github.com/ahsanihlwn/mt6789-mali-winarm64](https://github.com/ahsanihlwn/mt6789-mali-winarm64) ([Download `.zip`](https://github.com/ahsanihlwn/mt6789-mali-winarm64/archive/refs/heads/main.zip))
 - **Full MT6789 SoC Reference (ACPI + Windows Drivers):** [Officially Supported SoCs — MediaTek MT6789](../08-supported-socs/mt6789.md)
 
 ```bash
@@ -90,7 +90,7 @@ git clone https://github.com/ahsanihlwn/mt6789-mali-winarm64.git
 ```
 
 > [!NOTE]
-> **`MT6789_Windows_Drivers`** ships **pure source code only** (`MT6789_UFSHCI_Storage`, `MT6789_CPUFreq`, `MT6789_LVTS_Thermal`, `MT6789_DISP_PWM_Buttons`, `MT6789_MUSB20_Host`, `RennsProtocol_Display`, `MT6789_JpgEnc`, `MT6789_ISP6s_CamSys`, `MT6631_WiFi`, `MT6631_Bluetooth`, and `MT6789_Gen97_Modem` — zero prebuilt `.sys`/`.dll` binaries and zero `.pfx` keys), while the **ARM Mali-G57 MC2** GPU stack lives in its dedicated repository [`mt6789-mali-winarm64`](https://github.com/ahsanihlwn/mt6789-mali-winarm64) to avoid duplication. Both have been **tested on the itel VistaTab 30 Pro** running Windows 11 ARM64; **minor board-specific adjustments** may be needed on other MT6789 devices, and discrete board peripherals (touchscreen, battery/charger IC, audio amp) remain board-specific.
+> **`MT6789_Windows_Drivers`** ships **pure source code only** (`MT6789_UFSHCI_Storage`, `MT6789_CPUFreq`, `MT6789_LVTS_Thermal`, `MT6789_DISP_PWM_Buttons`, `MT6789_MUSB20_Host`, `RennsProtocol_Display`, `MT6789_Vcodec`, `MT6789_JpgEnc`, `MT6789_ISP6s_CamSys`, `MT6631_WiFi`, `MT6631_Bluetooth`, and `MT6789_Gen97_Modem` — zero prebuilt `.sys`/`.dll` binaries and zero `.pfx` keys), while the **ARM Mali-G57 MC2** GPU stack lives in its dedicated repository [`mt6789-mali-winarm64`](https://github.com/ahsanihlwn/mt6789-mali-winarm64) to avoid duplication. Both have been **tested on the itel VistaTab 30 Pro** running Windows 11 ARM64; **minor board-specific adjustments** may be needed on other MT6789 devices, and discrete board peripherals (touchscreen, battery/charger IC, audio amp) remain board-specific.
 
 ---
 
