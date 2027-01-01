@@ -35,9 +35,7 @@ The unified **[SAN_UEFI](https://github.com/ahsanihlwn/SAN_UEFI)** repository se
 ### 1. Built-in SAN UEFI I Setup Interface & UEFI Shell
 Every `SAN_UEFI` build includes the graphical **SAN UEFI I Setup UI (`SANIUI2.EFI`)** — featuring Boot Manager (`Boot####`) discovery, Reboot to Fastboot, rotated landscape **Built-in UEFI Shell**, USB Agent mode, and persistent A/B NVRAM settings while keeping the physical GOP unmodified for OS loaders:
 
-| SAN UEFI I Setup UI (Main Screen) | ESC Exit Confirmation Modal |
-|---|---|
-| ![SAN UEFI I Setup UI](/screenshots/san_ui_v2_main.png) | ![ESC Exit Modal](/screenshots/san_ui_v2_exit_modal.png) |
+![SAN UEFI I Setup UI](/screenshots/san_ui_v2_main.png)
 
 ### 2. Declarative OrangeFox-Style Device Trees (`.sancfg`)
 Instead of duplicating sprawling EDK II `.dsc` and `.fdf` files for every phone or tablet, board metadata (`device_name`, `codename`, `manufacturer`, `soc`, `maintainer`), memory layout, display/GOP, SMBIOS chassis identity (e.g. `0x1E` Tablet), and LIFO module ordering are declared cleanly in `.sancfg` files and compiled by a single CLI (`san.py`).
